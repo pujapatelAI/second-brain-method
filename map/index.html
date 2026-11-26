@@ -1708,18 +1708,19 @@ s.parentNode.insertBefore(t,s)})();
     var err=document.getElementById('g-err'), terr=document.getElementById('g-tel-err');
     err.style.display='none'; terr.style.display='none';
     var jc=f.querySelector('input[name="join_250"]:checked'), join=(asks250(rev, revd) && jc) ? jc.value : '';
-    if(!name || !ind || (ind==='Other' && !indo) || !rev || (rev==='Under $10k/mo' && !revd) || (asks250(rev, revd) && !join) || !raw || email.indexOf('@')<1 || email.indexOf('.')<0){ err.style.display='block'; return; }
-    var tel=normPhone(raw);
-    if(!tel){ terr.style.display='block'; f.phone.focus(); return; }
+    if(!name || !ind || (ind==='Other' && !indo) || !rev || (rev==='Under $10k/mo' && !revd) || (asks250(rev, revd) && !join) || (!raw && !window.__ab4phoneOpt) || email.indexOf('@')<1 || email.indexOf('.')<0){ err.style.display='block'; return; }
+    var tel=raw ? normPhone(raw) : '';
+    if(raw && !tel){ terr.style.display='block'; f.phone.focus(); return; }
     if(emailHeld(email)) return;
     if(!f._honey.value){
+      try{ if(window.ppAb4) window.ppAb4.done(rev, tel); }catch(x){}      /* test 4: one event per real sign-up, not the tracker's submit-attempt 'optin' */
       /* so /setup-file/ can hand Stripe their email (Puja, Nov 11 2026) */
       try{ localStorage.setItem('pp_email', email); }catch(x){}
       try{ localStorage.setItem('pp_band', rev); }catch(x){}
       /* Puja, Nov 14 2026: /vip/ fills in what they already answered here (same browser only; nothing goes in a URL). */
       try{ localStorage.setItem('pp_lead', JSON.stringify({ name:name, phone:tel, industry:(ind==='Other' ? indo : ind) })); }catch(x){}
       var params=new URLSearchParams(window.location.search), now=Math.floor(Date.now()/1000);
-      var sms=!!(f.sms_consent && f.sms_consent.checked);
+      var sms=!!(f.sms_consent && f.sms_consent.checked) && !!tel;      /* a tick with no number is not consent we can use (test 4: the number is optional in arm B) */
       try{ clarity('event','systems_map_optin'); }catch(x){}
       /* Meta: MapSignup = every sign-up (reporting + audiences). SubmitApplication =
          only $5k-$30k/mo (since Nov 19; was $10k-$30k), the one event the SBM ads optimize on, so Meta
@@ -1727,7 +1728,8 @@ s.parentNode.insertBefore(t,s)})();
          matching (the pixel hashes them in the browser). */
       try{
         if(window.fbq){
-          fbq('init','1358901016182853',{ em:email, ph:tel.replace(/\D/g,''), fn:name.split(/\s+/)[0].toLowerCase() });
+          var adv={ em:email, fn:name.split(/\s+/)[0].toLowerCase() }; if(tel) adv.ph=tel.replace(/\D/g,'');
+          fbq('init','1358901016182853',adv);
           fbq('trackCustom','MapSignup',{ revenue_band:rev });
           /* Puja, Nov 16 2026: "only do retargeting ... for qualified buyers". Every $10k+/mo answer fires this with
              nothing attached (Meta won't build audiences on revenue_band), for the $77 retarget audience. */
@@ -1760,17 +1762,21 @@ s.parentNode.insertBefore(t,s)})();
           var person={ id:email, email:email, first_name:name.split(/\s+/)[0], full_name:name.slice(0,120),
             industry:(ind==='Other' ? 'Other: '+indo.slice(0,80) : ind), monthly_revenue_band:rev, monthly_revenue_detail:revd, mobile_phone:tel,
             systems_map_lead:true, systems_map_optin_at:now, join_250_answer:join };
+          if(!tel) delete person.mobile_phone;
+          if(window.__ab4arm) person.map_form_arm=window.__ab4arm;      /* test 4: 'a' or 'b', so buyers can be split by arm later */
           /* Text consent is recorded only when ticked; an unticked box never clears an earlier yes. */
           if(sms){ person.sms_consent=true; person.sms_consent_at=now; person.sms_consent_source='map'; person.sms_consent_version='sms-v1-2026-11-20'; }
           _cio.identify(person);
-          _cio.track('systems_map_optin',{ utm_source:params.get('utm_source')||'', utm_medium:params.get('utm_medium')||'',
-            utm_campaign:params.get('utm_campaign')||'', sms_consent:(sms?'yes':'no') });
+          var tprops={ utm_source:params.get('utm_source')||'', utm_medium:params.get('utm_medium')||'',
+            utm_campaign:params.get('utm_campaign')||'', sms_consent:(sms?'yes':'no') };
+          if(window.__ab4arm) tprops.map_form_arm=window.__ab4arm;      /* test 4 only: nothing is added for visitors outside it */
+          _cio.track('systems_map_optin',tprops);
         }
       }catch(x){}
       try{
         var fd=new FormData();
         fd.append('_subject','Systems Map: new sign-up'); fd.append('_captcha','false');
-        fd.append('name',name); fd.append('email',email); fd.append('phone',tel);
+        fd.append('name',name); fd.append('email',email); fd.append('phone',tel || '(none given)');
         fd.append('industry',ind==='Other' ? 'Other: '+indo : ind); fd.append('monthly_revenue',rev); fd.append('revenue_detail',revd);
         fd.append('utm_source',params.get('utm_source')||''); fd.append('join_250',join);
         fd.append('sms_consent', sms ? 'yes (ticked the text box, sms-v1-2026-11-20)' : 'no');
@@ -1806,6 +1812,58 @@ s.parentNode.insertBefore(t,s)})();
     /* Puja, Nov 20 2026 ("i think consulting only", from the December group on): VIP is for consulting firms. Other $50k-$250k/mo owners get the $77 screen like everyone else. */
     if((rev==='$50k to $75k/mo' || rev==='$75k to $250k/mo') && window.ppVipInvite && window.ppConsult && window.ppConsult()){ window.ppVipInvite(rev, true); }
   });
+})();
+</script>
+<script>
+/* Nov 25 2026 (Juno 9, HUB, Puja: "constantly test and iterate" to lower CAC, no new spend): TEST 4, a 50/50 split of the sign-up form itself
+   (the biggest surface: 24% of visitors sign up). A = today's form, unchanged (mobile number required). B = the same form with the mobile
+   number OPTIONAL: the label says so, nothing else moves (the text-me box, the other fields and every answer are the same). Only visitors who see
+   the locked form are in it. Share who get B comes from /assets/ab.json (t4.b, 0 = everyone gets A and nothing is logged; a missing, slow or broken
+   file = A). ?ab4=a or ?ab4=b forces an arm (testing). A visitor keeps the arm they were given. Events (one per visitor each): 'ab-t4-a-shown' /
+   'ab-t4-b-shown' when the form is shown, and after a REAL sign-up (the form passed its checks; the tracker's own 'optin' event also fires on a
+   submit the form then rejects, so it is not used) 'ab-t4-<arm>-signup', 'ab-t4-<arm>-q10k' (a $10K+ answer) and 'ab-t4-b-nophone'.
+   A phone typed in B is still checked the same way. No phone = no mobile_phone sent to Customer.io (a saved one is never blanked) and no ph to the pixel.
+   Auto-stop: apps/command/ab_watch.py sets t4.b to 0 if B does worse (it also stops it if B shows 40 visitors and 0 sign-ups). */
+(function(){
+  var form=document.getElementById('gate-form'); if(!form) return;
+  if(/\bunlocked\b/.test(document.documentElement.className)) return;
+  var ARM='';
+  function ev(label){
+    try{ var m=document.createElement('span'); m.setAttribute('data-track',label); m.style.display='none';
+      document.body.appendChild(m); m.dispatchEvent(new MouseEvent('click',{bubbles:true})); document.body.removeChild(m); }catch(x){}
+  }
+  function pick(j){
+    try{
+      var share=(j && j.t4 && typeof j.t4.b==='number') ? j.t4.b : 0;
+      var q=new URLSearchParams(location.search), f=q.get('ab4');
+      if((f==='a' || f==='b') && q.get('utm_source')==='test') return f;      /* testing only: a pasted ?ab4= link must not change real visitors */
+      if(share<=0) return '';
+      var st=localStorage.getItem('pp_ab_t4'); if(st==='a' || st==='b') return st;
+      var a=Math.random()<share ? 'b' : 'a'; localStorage.setItem('pp_ab_t4',a); return a;
+    }catch(x){ return ''; }
+  }
+  function go(j){
+    ARM=pick(j); if(!ARM) return;
+    window.__ab4arm=ARM;
+    if(ARM==='b'){
+      window.__ab4phoneOpt=true;
+      var lab=form.querySelector('label[for="g-phone"]'); if(lab) lab.textContent='Mobile number (optional)';
+      try{ form.phone.removeAttribute('required'); }catch(x){}
+      var ge=document.getElementById('g-err'); if(ge) ge.textContent='please fill in every field except the optional mobile number.';
+      var te=document.getElementById('g-tel-err'); if(te) te.textContent='that doesn\'t look like a mobile number. outside the US? start with + and your country code. or leave it empty.';
+    }
+    /* the tracker (visits.js) is a deferred script: it only starts listening after the page is parsed, and ab.json can answer before that.
+       Fire the 'shown' event once parsing is done, or it can be lost. */
+    function fire(){ ev('ab-t4-'+ARM+'-shown'); try{ clarity('event','ab_t4_'+ARM); }catch(x){} }
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fire); else fire();
+  }
+  window.ppAb4={ done:function(rev, tel){
+    if(!ARM) return;
+    ev('ab-t4-'+ARM+'-signup');
+    if(rev && rev.indexOf('Under')!==0 && rev.indexOf('Not making')!==0) ev('ab-t4-'+ARM+'-q10k');
+    if(ARM==='b' && !tel) ev('ab-t4-b-nophone');
+  } };
+  try{ fetch('/assets/ab.json',{cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(go).catch(function(){ go(null); }); }catch(x){ go(null); }
 })();
 </script>
 <script>
