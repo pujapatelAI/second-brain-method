@@ -1826,7 +1826,10 @@ s.parentNode.insertBefore(t,s)})();
     if(Date.now() >= Date.parse('2026-12-24T05:00:00Z')) return;
     var b=document.createElement('div'); b.id='vip-invite';
     b.style.cssText='background:#B0532F;color:#FBF7F1;padding:14px 16px;text-align:center;font-weight:600;line-height:1.45';
-    b.innerHTML='At your size, the map is only the start. <a href="/vip/" data-track="map-vip-banner-to-vip" style="color:#FBF7F1;text-decoration:underline">You\'re invited to our special deal &rarr;</a>';
+    /* Puja, Nov 28 2026 ("1 yes"): every VIP link points to the free class through Sun Dec 13 (11:59 PM ET), then /vip/ again by itself. */
+    b.innerHTML = Date.now() < Date.parse('2026-12-14T05:00:00Z')
+      ? 'At your size, the map is only the start. <a href="/class/" data-track="map-vip-banner-to-class" style="color:#FBF7F1;text-decoration:underline">Sign up for the free class, Tue Dec 15 at 2pm ET &rarr;</a>'
+      : 'At your size, the map is only the start. <a href="/vip/" data-track="map-vip-banner-to-vip" style="color:#FBF7F1;text-decoration:underline">You\'re invited to our special deal &rarr;</a>';
     document.body.insertBefore(b, document.body.firstChild);
     try{ fetch('/vip/nov30_cancelled.flag',{method:'HEAD',cache:'no-store'}).then(function(r){ if(r && r.ok){ var e=document.getElementById('vip-invite'); if(e&&e.parentNode) e.parentNode.removeChild(e); } }).catch(function(){}); }catch(x){}
     if(fresh){ try{ if(window._cio) _cio.track('map_vip_route',{ monthly_revenue_band:rev }); }catch(x){} }
@@ -1902,6 +1905,14 @@ s.parentNode.insertBefore(t,s)})();
   }
   function vipBlock(where, full){
     var q=vipQs(), ck=function(t){ return '<li><span class="ck">&#10003;</span>'+t+'</li>'; };
+    /* Puja, Nov 28 2026 ("1 yes"): through Sun Dec 13 (11:59 PM ET) this invites to the free class instead of /vip/; the price
+       comes at the end of the class. Words = her approved class invite (Nov 28 review). From Dec 14 the /vip/ block below comes back. */
+    if(Date.now() < Date.parse('2026-12-14T05:00:00Z')){
+      return '<div class="vipmap"><h2'+(full?' id="oto-h"':'')+'>I\'m teaching a free live class on Tue Dec 15 at 2pm ET.</h2>'+
+        '<p class="vm-who">Small group, online, free.</p>'+
+        '<p class="vm-deal">You leave with your second brain set up and running: how you price, who does what and how you talk to clients, all in one place your AI can read.</p>'+
+        '<a class="btn" data-vipmap="apply" data-where="'+where+'" href="/class/'+q+'" data-track="map-'+where+'-vip-class">Sign up for the free class &rarr;</a></div>';
+    }
     return '<div class="vipmap"><h2'+(full?' id="oto-h"':'')+'>Congratulations! You\'re invited to our special deal.</h2>'+
       '<p class="vm-who">For owners past $50K a month with a team.</p>'+
       (full ? '<ul class="get77">'+ck('Only 10 seats, and they close Dec 23. Join by Dec 9 and your audit is in December and your support starts Jan&nbsp;4.')+
