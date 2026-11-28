@@ -61,7 +61,7 @@ window.CLASS_CONFIG = {
   // Sun Dec 13 11:00 AM ET (= 16:00 UTC): the class sign-up closes (the class is Tue Dec 15 since Nov 26; it was Nov 30, then Dec 8). After it this page sends everyone to the Systems Map.
   CLOSES_AT: "2026-12-13T16:00:00Z",
   // The ONE revenue answer that gets the 3 questions and "you're in". Everyone else goes on to the normal map and the $77.
-  QUAL_BAND: "$75k to $250k/mo",
+  QUAL_BANDS: ["$50k to $75k/mo", "$75k to $250k/mo"],   /* Puja, Nov 28 2026 ("2 yes"): $50-75K owners get in too, to match /vip/ */
   ICS: "/assets/vip_workshop_dec15.ics",
   LEAD_WEBHOOK_URL: "https://formsubmit.co/ajax/info@puja-patel.com"
 };
@@ -410,7 +410,7 @@ window.CLASS_CONFIG = {
       </form>
       <div class="card" id="showup">
         <p style="margin:0"><b>A small room, on purpose.</b></p>
-        <p style="margin:8px 0 0">This is a small class on purpose, under 10 people, so I can actually help you. There's no replay and no other date. If you take a spot, please show up.</p>
+        <p style="margin:8px 0 0">This is a small group on purpose, so I can actually help you. There's no replay and no other date. If you take a spot, please show up.</p>
       </div>
 
       <section class="panel" id="p-in" aria-live="polite">
@@ -419,7 +419,7 @@ window.CLASS_CONFIG = {
         <p><b>Free live class: Tue Dec 15 at 2pm ET, online.</b> <a href="/assets/vip_workshop_dec15.ics" data-track="class-ics">Add it to your calendar</a></p>
         <p>Check your email. Your invite comes with free access to OpMap. Finishing it by <b>Mon Dec 14, noon ET</b> holds your seat in the class.</p>
         <p>At the end of the class, I'll tell you about my January group.</p>
-        <p><b>This is a small room, under 10 people, so I can actually meet you and help with your business. Please only keep your spot if you can be there live.</b></p>
+        <p><b>This is a small group, so I can actually meet you and help with your business. Please only keep your spot if you can be there live.</b></p>
       </section>
       <section class="panel" id="p-other" aria-live="polite">
         <div class="eyebrow">Your free Systems Map</div>
@@ -443,7 +443,7 @@ window.CLASS_CONFIG = {
    in the right revenue bracket - just give 2-3 more questions to complete and say you're in").
    STEP 1 = the Systems Map sign-up, as /map/ does it: same fields, same Customer.io attributes and systems_map_optin event, same Meta Pixel
    events (MapSignup, Qualified10K, MapFit, SubmitApplication), same FormSubmit copy to info@. Phone is stored as mobile_phone (+E.164).
-   Then: the QUAL_BAND answer ($75k to $250k/mo) gets STEP 2 (decision maker, what they want off their plate, can they be there live).
+   Then: a QUAL_BANDS answer ($50k to $75k/mo or $75k to $250k/mo) gets STEP 2 (decision maker, what they want off their plate, can they be there live).
      yes + yes  -> "You're in": writes vip_applicant / vip_cohort / vip_decision_maker / vip_can_attend / vip_revenue_band and
                    vip_apply_page=class_short (apps/command/vip_applications.py approves it without a price question), a vip_application event,
                    the Pixel event ClassQualified, and shows the class date + calendar link. The approval job sends the invite + OpMap access.
@@ -532,7 +532,7 @@ window.CLASS_CONFIG = {
       }catch(e){}
     }
     setFirst(L.first);
-    if(rev===C.QUAL_BAND){
+    if(C.QUAL_BANDS.indexOf(rev)>=0){
       $('cls-step1').style.display='none'; $('cls-step2').style.display='block';
       try{ $('cls-step2').scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){}
       return;
