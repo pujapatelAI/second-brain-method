@@ -1,5 +1,5 @@
 {
- "default": "",
+ "default": "d07",
  "sessions": [
   {
    "code": "n20",
@@ -31,8 +31,8 @@
    "code": "d07",
    "day": "Mon Dec 7",
    "time": "2pm ET",
-   "left": 0,
-   "selling": false,
+   "left": 3,
+   "selling": true,
    "until_ms": 1796446799999,
    "hidden_until_ms": 1795118400000
   }
