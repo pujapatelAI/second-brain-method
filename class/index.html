@@ -301,8 +301,7 @@ window.CLASS_CONFIG = {
         <p style="margin:0"><b>How to join it:</b></p>
         <ol class="how">
           <li>Sign up below. A few quick questions, and if it's a fit, you're in.</li>
-          <li>Your invite comes with free access to OpMap, a 30-minute tool that maps how your business actually runs.</li>
-          <li>Finish your OpMap by Mon Dec 14, noon ET. That holds your seat in the class.</li>
+          <li>Your invite comes by email. That holds your seat in the class.</li>
         </ol>
       </div>
     </section>
@@ -414,7 +413,7 @@ window.CLASS_CONFIG = {
         <div class="eyebrow">You're in</div>
         <h2>You're in, <span data-first>there</span>.</h2>
         <p><b>Free live class: Tue Dec 15 at 2pm ET, online.</b> <a href="/assets/vip_workshop_dec15.ics" data-track="class-ics">Add it to your calendar</a></p>
-        <p>Check your email. Your invite comes with free access to OpMap. Finishing it by <b>Mon Dec 14, noon ET</b> holds your seat in the class.</p>
+        <p>Check your email. Your invite is on its way, and your seat is held.</p>
         <p>At the end of the class, I'll tell you about my January group.</p>
         <p><b>This is a small group, so I can actually meet you and help with your business. Please only keep your spot if you can be there live.</b></p>
       </section>
@@ -443,7 +442,7 @@ window.CLASS_CONFIG = {
    Then: a QUAL_BANDS answer ($50k to $75k/mo or $75k to $250k/mo) gets STEP 2 (decision maker, what they want off their plate, can they be there live).
      yes + yes  -> "You're in": writes vip_applicant / vip_cohort / vip_decision_maker / vip_can_attend / vip_revenue_band and
                    vip_apply_page=class_short (apps/command/vip_applications.py approves it without a price question), a vip_application event,
-                   the Pixel event ClassQualified, and shows the class date + calendar link. The approval job sends the invite + OpMap access.
+                   the Pixel event ClassQualified, and shows the class date + calendar link. The approval job sends the invite (no OpMap since Nov 30 2026).
      yes + no   -> the class is live only, no replay: on to the free Systems Map.     no -> the class is for the person who decides: the map.
    Everyone else goes straight to the normal map (unlocked on this browser) and the $77 path. After CLOSES_AT the page sends everyone to /map/. */
 (function(){
