@@ -217,6 +217,7 @@
   /* Puja, Nov 17 2026: "I'd want to see it work first" gets her project-management demo before the ask */
   .vid77{position:relative;max-width:210px;margin:6px auto 16px;border-radius:10px;overflow:hidden;background:#000;border:1px solid var(--line)}
   .vid77 video{display:block;width:100%;height:auto}
+  .vid77.wide{max-width:100%}   /* Juno 16, Nov 30 2026: VSL #2 is 16:9 */
   .vid77 .vplay{position:absolute;inset:0;width:100%;border:0;background:rgba(42,35,32,.12);cursor:pointer;color:#fff;font:inherit}
   .vid77 .vplay .pc{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--accent-bright)}
   .vid77 .vplay .pc:after{content:"";position:absolute;left:25px;top:19px;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent #fff}
@@ -2124,8 +2125,9 @@ s.parentNode.insertBefore(t,s)})();
           : 'Get your business out of your head in one live session.')+'</h2>'+
         /* Puja, Nov 17 2026: "I'm interested" sees it working first (her Oct 13 TikTok, link-in-bio ending cut).
            Nov 18 2026 ("lets try out both changes"): with the question removed, everyone on this screen gets it. */
-        '<div class="vid77"><video preload="none" playsinline poster="/assets/pm_demo_poster.jpg"><source src="/assets/pm_demo.mp4" type="video/mp4"></video>'+
-          '<button type="button" class="vplay" data-track="'+(join==='maybe' ? 'map-maybe-video-play' : 'map-77-video-play')+'" aria-label="Play: how I use Claude for project management"><span class="pc"></span><span class="pl">how I run 12+ clients &middot; 1:25</span></button></div>'+
+        /* Juno 16, Nov 30 2026 (Puja: 'Approve $77 VSL'): VSL #2 in this slot; was pm_demo.mp4 (how I run 12+ clients, 1:25) */
+        '<div class="vid77 wide"><video preload="none" playsinline poster="/assets/vsl_77_poster.jpg"><source src="/assets/vsl_77.mp4" type="video/mp4"></video>'+
+          '<button type="button" class="vplay" data-track="'+(join==='maybe' ? 'map-maybe-vsl77-play' : 'map-vsl77-play')+'" aria-label="Play: what we do in the live setup"><span class="pc"></span><span class="pl">see the live setup &middot; 4:34</span></button></div>'+
         '<p style="margin:0 0 4px">You leave with:</p>'+
         '<ul class="get77"><li><span class="ck">&#10003;</span>all your data in one place</li><li><span class="ck">&#10003;</span>your business taught to Claude</li><li><span class="ck">&#10003;</span>your second brain set up and running</li></ul>'+
         '<p>'+s.label+', small group. Start tonight with the Systems Setup File.</p>'+
