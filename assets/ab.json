@@ -5,9 +5,9 @@
   "stopped": "2026-11-30 23:23 ET: FAIL: B 3/94 = 3.2% vs A 0/83 = 0.0%: needs 6+ B taps and 1.5x A's rate"
  },
  "t2": {
-  "b": 0.5,
+  "b": 0.0,
   "started": "2026-11-26",
-  "note": "TEST 2: share of PHONE visitors who get arm B of the in-map top offer box (copy and button first, video below). 0 = everyone gets today's box. apps/command/ab_watch.py sets this to 0 if B does worse."
+  "stopped": "2026-12-01 03:24 ET: STOP: B tap rate 0.0% is under half of A's 0.9% (115 / 111 shown)"
  },
  "t4": {
   "b": 0.5,
