@@ -1,4 +1,5 @@
-/* Live Second Brain Setup: $77 until a fixed Friday deadline, then $147 until the session.
+/* Live Second Brain Setup: $77. Puja, Dec 2 2026: "we are not doing 147 for the setup ever - only spot based urgency".
+   The $77 has no end date; the open line and clocks count to the picked session's sign-up cutoff. History below.
    Puja, Nov 11 2026: "keep the fixed deadline friday night", then "for new leads after friday -
    their $77 date is until nov 20". Two windows, chosen per person:
      - first saw the $77 before Fri Nov 13 11:59pm ET  -> $77 until Fri Nov 13 11:59pm ET
@@ -17,10 +18,10 @@
 (function(){
   /* Puja, Nov 16 2026 ("$77 until Dec 4"): after Fri Nov 20 the $77 carries on for the Mon Dec 7 session until
      Fri Dec 4 11:59pm ET. Each window names its session ([data-l77-session] / [data-l77-sday] show it). */
-  var D13=Date.parse('2026-11-13T23:59:00-05:00'), D20=Date.parse('2026-11-20T23:59:00-05:00'), D04=Date.parse('2026-12-04T23:59:00-05:00');
+  var D13=Date.parse('2026-11-13T23:59:00-05:00'), D20=Date.parse('2026-11-20T23:59:00-05:00'), D04=Date.parse('2026-12-04T23:59:00-05:00'), NO_END=Date.parse('2099-12-31T23:59:00-05:00');
   var S23={at:Date.parse('2026-11-23T14:00:00-05:00'), label:'Mon Nov 23, 2pm ET', day:'Mon Nov 23'};
   var S07={at:Date.parse('2026-12-07T14:00:00-05:00'), label:'Mon Dec 7, 2pm ET', day:'Mon Dec 7'};
-  var WINDOWS={'13':{at:D13,label:'Fri Nov 13',s:S23},'20':{at:D20,label:'Fri Nov 20',s:S23},'04':{at:D04,label:'Fri Dec 4',s:S07}};
+  var WINDOWS={'13':{at:D13,label:'Fri Nov 13',s:S23},'20':{at:D20,label:'Fri Nov 20',s:S23},'04':{at:NO_END,label:'',s:S07}};   /* Dec 2 2026: no $77 end date (was D04, then $147) */
   /* Puja, Nov 16 2026: the dates with "X spots left" on /live-setup/ ("Nov 20, 3 spots left / Nov 23, 2 spots left /
      Dec 7, 3 spots left"); buyers pick a date or "default into the nov 20 one", everywhere; Nov 20 stops selling
      Wednesday. Order = default order. Seats come from /assets/seats.json (apps/command/live77_sessions.py pushes it
@@ -67,7 +68,7 @@
     return first<D13 ? WINDOWS['13'] : WINDOWS['20'];
   }
   var L77='https://buy.stripe.com/8x2fZa5KOerpfX47cY6c007';
-  var L147='https://buy.stripe.com/4gM28k4GK6YX26eeFq6c009';
+  var L147=L77;   /* Dec 2 2026: no $147, ever */
   function email(){
     var e=''; try{ e=localStorage.getItem('pp_email')||''; }catch(x){}
     if(e.indexOf('@')<1){ var m=document.cookie.match(/(?:^|;\s*)_cioid=([^;]+)/); e=m?decodeURIComponent(m[1]):''; }
@@ -113,6 +114,7 @@
     return s.day+' at '+s.time;
   }
   function moreLeft(ms){
+    if(ms>=172800000) return Math.floor(ms/86400000)+' more days';
     if(ms>=5400000) return Math.round(ms/3600000)+' more hours';
     if(ms>=3600000) return '1 more hour';
     var m=Math.max(1,Math.ceil(ms/60000)); return m+(m===1?' more minute':' more minutes');
@@ -124,9 +126,9 @@
     if(h>0) return h+'h '+pad(m)+'m '+pad(sec)+'s';
     return pad(m)+':'+pad(sec);
   }
-  function open(){ return Date.now()<win().at; }
+  function open(){ return SESS.some(function(x){ return selling(x) && shown(x); }); }   /* Dec 2 2026: open = a date has a spot */
   function render(){
-    var w=win(), left=Math.max(0,w.at-Date.now()), on=left>0, cs=cutoffSess(), clock=fmt(cs ? Math.max(0,cutoff(cs)-Date.now()) : left);
+    var w=win(), on=open(), cs=cutoffSess(), clock=cs ? fmt(Math.max(0,cutoff(cs)-Date.now())) : '';
     /* Puja, Nov 19 2026 ("Count to 3pm"): the top bar's clock counts to the same cutoff, labelled for that session */
     document.querySelectorAll('[data-l77-clocklbl]').forEach(function(n){
       if(n.__l77o===undefined) n.__l77o=n.textContent;
@@ -156,8 +158,8 @@
       n.hidden=false;
     });
     document.querySelectorAll('[data-l77-clock]').forEach(function(n){ n.textContent=clock; });
-    document.querySelectorAll('[data-l77-price]').forEach(function(n){ n.textContent=on?'$77':'$147'; });
-    document.querySelectorAll('[data-l77-buy]').forEach(function(n){ n.href=withEmail(on?L77:L147); n.setAttribute('data-price',on?'77':'147'); });
+    document.querySelectorAll('[data-l77-price]').forEach(function(n){ n.textContent='$77'; });
+    document.querySelectorAll('[data-l77-buy]').forEach(function(n){ n.href=withEmail(L77); n.setAttribute('data-price','77'); });
     document.querySelectorAll('[data-l77-open]').forEach(function(n){ n.hidden=!on; });
     document.querySelectorAll('[data-l77-closed]').forEach(function(n){ n.hidden=on; });
   }
@@ -177,5 +179,5 @@
     try{ if(window.fbq) fbq('track','InitiateCheckout',{ value:v, currency:'USD', content_name:'live_setup_'+v }); }catch(x){}
     try{ clarity('event','live_setup_checkout_'+v); }catch(x){}
   });
-  window.ppLive77={ start:start, open:open, render:render, deadline:function(){ var c=cutoffSess(); return c ? cutoff(c) : win().at; }, sessionAhead:function(){ return Date.now()<sel().at; }, session:function(){ return sel(); }, sessions:function(){ return SESS; } };
+  window.ppLive77={ start:start, open:open, render:render, deadline:function(){ var c=cutoffSess(); return c ? cutoff(c) : 0; }, sessionAhead:function(){ return Date.now()<sel().at; }, session:function(){ return sel(); }, sessions:function(){ return SESS; } };
 })();
