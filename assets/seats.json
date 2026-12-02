@@ -35,6 +35,14 @@
    "selling": true,
    "until_ms": 1796446799999,
    "hidden_until_ms": 1795118400000
+  },
+  {
+   "code": "d21",
+   "day": "Mon Dec 21",
+   "time": "2pm ET",
+   "left": 5,
+   "selling": true,
+   "until_ms": 1797656399999
   }
  ]
 }
