@@ -27,6 +27,10 @@ body{background:var(--ground);color:var(--ink);font-family:-apple-system,BlinkMa
 .wrap{max-width:1040px;margin:0 auto;padding:44px 16px 40px}
 .narrow{max-width:640px}
 .eyebrow{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;margin-bottom:14px}
+.toprow .eyebrow{margin-bottom:0}
+.withme{font-size:14px;font-weight:700;color:var(--accent);text-decoration:none;border:1.5px solid var(--accent);border-radius:999px;padding:7px 14px;white-space:nowrap}
+.withme:hover{background:var(--accent);color:var(--on-accent)}
 h1{font-family:Georgia,'Iowan Old Style','Times New Roman',serif;font-size:clamp(34px,7.5vw,48px);line-height:1.1;margin-bottom:12px}
 h2.sec{font-family:Georgia,serif;font-size:clamp(24px,5vw,30px);line-height:1.2;margin:38px 0 6px}
 .lead{font-size:18.5px;max-width:640px;margin-bottom:16px}
@@ -76,7 +80,7 @@ body.has-cart{padding-bottom:150px}
 </head>
 <body>
 <div class="wrap">
-  <div class="eyebrow">Puja Patel · Setup Files</div>
+  <div class="toprow"><div class="eyebrow">Puja Patel · Setup Files</div><a class="withme" href="/live-setup/" data-track="shop-top-to-live-setup">Rather get it set up with me? &rarr;</a></div>
   <h1>Setup Files</h1>
   <p class="lead">Each one is a file you hand to Claude. It walks you through the setup, one step at a time, and you talk. Claude does the writing.</p>
   <p class="tip"><b>Buy more, save more.</b> 2 files: 10% off. 3 or 4 files: 15% off. 5 or more: 20% off. Your cart takes it off for you.</p>
