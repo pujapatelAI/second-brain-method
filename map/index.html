@@ -2181,5 +2181,50 @@ s.parentNode.insertBefore(t,s)})();
   var _ls=window.ppLiveScreen; window.ppLiveScreen=function(r, j){ _ls(r, j); tick(); };
 })();
 </script>
+<!-- CLUB-CARD-v1 -->
+<script>
+/* Systems Club card after "no thanks" (Alex 3, Thu Dec 3 2026; goes live only on Puja's yes).
+   A $5K+/mo sign-up (not $250K+) who taps "no thanks" on the $77 screen or the VIP screen sees one more card: the free
+   Systems Club invite (her welcome-email words). The $77 and VIP screens don't change and still come first.
+   Shown once per browser, only through Thu Dec 31 2026 (ET). Taps: map-club-card-shown / -join / -no-thanks. */
+(function(){
+  var END=Date.parse('2027-01-01T00:00:00-05:00');
+  var JOIN='https://second-brain-method.circle.so/join?invitation_token=bea69f1bf22065b2ca302a8ca9a423078b1a1f31-8bd958c0-1cee-4157-9873-b0471a40beab&utm_source=map&utm_medium=site&utm_campaign=club_card';
+  var SKIPS=['map-unlock-no-thanks','map-unlock-no-thanks-b','map-unlock-vip-no-thanks'];
+  function fit(){
+    var r=(document.getElementById('g-rev')||{}).value||'', d=(document.getElementById('g-rev-detail')||{}).value||'';
+    if(!r || r==='$250k to $500k/mo' || r==='$500k+/mo') return false;
+    if(r==='Under $10k/mo') return d==='$5k to $10k/mo';
+    return true;
+  }
+  function mark(t){
+    try{ var m=document.createElement('span'); m.setAttribute('data-track',t); m.style.display='none';
+      document.body.appendChild(m); m.dispatchEvent(new MouseEvent('click',{bubbles:true})); document.body.removeChild(m); }catch(x){}
+  }
+  document.addEventListener('click', function(ev){
+    try{
+      var sk=ev.target && ev.target.closest ? ev.target.closest('#oto .skip') : null;
+      if(!sk || Date.now()>=END || SKIPS.indexOf(sk.getAttribute('data-track')||'')<0 || !fit()) return;
+      try{ if(localStorage.getItem('pp_club_card')) return; localStorage.setItem('pp_club_card','1'); }catch(x){}
+      var oto=document.getElementById('oto'), card=oto && oto.querySelector('.otocard'); if(!card) return;
+      card.innerHTML=
+        '<div class="ok">&#10003; your map is unlocked</div>'+
+        '<h2 id="oto-h">One more thing. You\'re invited to Systems Club.</h2>'+
+        '<p>It\'s my free community for owners who made a map. Each system on your map gets its own short post and a worksheet you fill in for your business. Stuck? Ask in the comments.</p>'+
+        '<p><b>It\'s normally $47 a month. Join in December and it\'s free for life.</b></p>'+
+        '<a class="btn" href="'+JOIN+'" target="_blank" rel="noopener" data-track="map-club-card-join">Join free &rarr;</a>'+
+        '<p style="margin:10px 0 0;font-size:13.5px;line-height:1.45;color:var(--ink-soft)">Circle asks you to make a password (with a capital, a number and a symbol), then emails you a 6-digit code. Keep that page open.<br>Already use Circle? Sign in instead.</p>'+
+        '<button type="button" class="skip" data-track="map-club-card-no-thanks">no thanks, show me my map</button>';
+      oto.hidden=false; oto.scrollTop=0; document.documentElement.style.overflow='hidden';
+      mark('map-club-card-shown');
+      try{ clarity('event','map_club_card_shown'); }catch(x){}
+      function close(){ oto.hidden=true; document.documentElement.style.overflow=''; window.scrollTo(0,0); }
+      card.querySelector('.skip').addEventListener('click', close);
+      card.querySelector('.btn').addEventListener('click', function(){ setTimeout(close, 400); });
+    }catch(x){}
+  });
+})();
+</script>
+<!-- /CLUB-CARD-v1 -->
 </body>
 </html>
