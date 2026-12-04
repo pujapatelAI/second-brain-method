@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
+<!-- Google Analytics 4 (G-Y2JTHK29BD) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y2JTHK29BD"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Y2JTHK29BD');</script>
+<meta name="description" content="Your business file. Claude reads it every time, so it already knows your business.">
+<title>CLAUDE.md Setup · Setup Files · Puja Patel</title>
+<!-- Meta Pixel (dataset "Puja Patel Web") -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1358901016182853');
+fbq('track', 'PageView');
+</script>
+<!-- Link Analyzer: visit + click tracking (assets/visits.js); every card and button has a data-track -->
+<script src="/assets/visits.js" defer></script>
+<style>
+:root{--ground:#EFE8DE;--surface:#FBF7F1;--ink:#2A2320;--ink-soft:#7A6C5F;--line:#DED3C4;--accent:#A24A28;--accent-bright:#B0532F;
+--on-accent:#FBF7F1;--footer-bg:#392C22;--clay:#8A5A3C;--sand:#E6DCCD;--shadow:0 1px 2px rgba(42,35,32,.06),0 8px 24px rgba(42,35,32,.08);
+--serif:Georgia,'Iowan Old Style','Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;margin-bottom:14px}
+.toprow .eyebrow{margin-bottom:0}
+.withme{font-size:14px;font-weight:700;color:var(--accent);text-decoration:none;border:1.5px solid var(--accent);border-radius:999px;padding:7px 14px;white-space:nowrap}
+.withme:hover{background:var(--accent);color:var(--on-accent)}
+h1,h2,h3{font-family:var(--serif);font-weight:normal;line-height:1.15}
+/* header */
+.top{position:sticky;top:0;z-index:30;background:rgba(239,232,222,.94);backdrop-filter:saturate(1.2) blur(8px);-webkit-backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.brand{text-decoration:none;display:flex;align-items:baseline;gap:10px;min-width:0}
+.brand b{font-family:var(--serif);font-weight:normal;font-size:21px;white-space:nowrap}
+.brand span{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap}
+.nav{display:flex;align-items:center;gap:22px}
+.nav a{font-size:14.5px;text-decoration:none;color:var(--ink-soft)}
+.nav a:hover{color:var(--ink)}
+@media(max-width:640px){.nav a{display:none}.brand span{display:none}}
+.cartbtn{position:relative;display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--on-accent);border:0;border-radius:999px;padding:9px 16px 9px 13px;font-size:14.5px;font-weight:600}
+.cartbtn svg{width:18px;height:18px}
+.cartbtn .n{display:inline-block;min-width:20px;height:20px;line-height:20px;border-radius:10px;background:var(--accent-bright);color:#fff;font-size:12px;font-weight:700;text-align:center;padding:0 5px}
+.cartbtn .n.zero{background:#5a4b40}
+.cartbtn.bump{animation:pop .35s ease}
+@keyframes pop{50%{transform:scale(1.08)}}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent-bright);color:var(--on-accent);border:2px solid var(--accent-bright);font-weight:700;font-size:16px;line-height:1.2;padding:12px 18px;border-radius:6px;text-decoration:none;text-align:center;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--accent);border-color:var(--accent)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink);background:transparent}
+.btn.on{background:var(--ink);border-color:var(--ink)}
+.btn.big{font-size:18px;padding:16px 22px;width:100%}
+.btn[disabled]{opacity:.6;cursor:default}
+/* preview mockup: a folder with the real file names stacked like pages */
+.pv{position:relative;aspect-ratio:5/4;border-radius:10px;overflow:hidden;background:var(--sand);isolation:isolate}
+.pv::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 85% 0%,rgba(255,255,255,.55),transparent 60%);z-index:-1}
+.pv .sheet{position:absolute;left:14%;right:10%;top:15%;bottom:-8%;background:var(--surface);border-radius:6px;box-shadow:0 1px 1px rgba(42,35,32,.05),0 6px 18px rgba(42,35,32,.10)}
+.pv .s3{transform:rotate(5deg) translate(14px,-2px);opacity:.7}
+.pv .s2{transform:rotate(2.2deg) translate(7px,0);opacity:.9}
+.pv .front{transform:rotate(-1.2deg);padding:12% 8% 0}
+.pv .fl{display:flex;flex-direction:column;gap:7px;overflow:hidden;height:100%}
+.pv .tab{position:absolute;top:-22px;left:-1px;height:22px;padding:0 14px;border-radius:7px 7px 0 0;background:var(--tone);color:#fff;font-size:11px;font-weight:700;letter-spacing:.4px;line-height:22px;max-width:82%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv .ttl{font-family:var(--serif);font-size:clamp(15px,4.2vw,19px);line-height:1.15;margin-bottom:4px}
+.pv .num{display:block;font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:2px;color:var(--tone);margin-bottom:2px}
+.pv .f{display:flex;align-items:center;gap:7px;font-size:11.5px;line-height:1.25;color:#4a3f38;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px dashed var(--line);padding-bottom:5px}
+.pv .f i{flex:0 0 auto;font-style:normal;font-size:8.5px;font-weight:800;letter-spacing:.3px;color:var(--tone);border:1.5px solid var(--tone);border-radius:3px;padding:1px 3px;min-width:30px;text-align:center}
+.pv .f span{overflow:hidden;text-overflow:ellipsis}
+.pv .more{font-size:11px;color:var(--ink-soft);font-weight:600}
+.pv.lg .sheet{left:12%;right:9%;top:14%}
+.pv.lg .fl{gap:8px}
+.pv.lg .ttl{font-size:clamp(20px,5.2vw,30px)}
+.pv.lg .f{font-size:clamp(11.5px,3.2vw,13.5px);padding-bottom:6px}
+.pv.lg .f i{font-size:9.5px;min-width:34px}
+.pv.lg .tab{font-size:12px;height:26px;line-height:26px;top:-26px}
+@media(min-width:900px){.pv.lg{aspect-ratio:auto;min-height:440px}.pv.lg .sheet{top:11%}.pv.lg .front{padding:9% 8% 0}.pv.lg .fl{gap:9px}}
+.pv.sm{aspect-ratio:1/1;border-radius:8px}
+.pv.sm .sheet{top:22%}
+.pv.sm .front{padding:14% 10% 0}
+.pv.sm .fl{gap:0}
+.pv.sm .tab{font-size:0;padding:0;width:45%;height:5px;top:-5px;border-radius:2px 2px 0 0}
+.pv.sm .f{font-size:0;gap:0;border:0;padding:0;height:4px;background:var(--line);border-radius:2px;margin:2px 0;flex:0 0 auto}
+.pv.sm .f i,.pv.sm .ttl,.pv.sm .more,.pv.sm .num{display:none}
+.hero-in{display:grid;grid-template-columns:1fr;gap:20px}
+.hero-art{display:none;position:relative;height:430px}
+@media(min-width:980px){.hero-in{grid-template-columns:1.3fr 1fr;align-items:center;gap:40px}.hero-art{display:block}}
+.fan{position:absolute;width:260px;border-radius:12px;box-shadow:0 2px 4px rgba(42,35,32,.06),0 18px 40px rgba(42,35,32,.16);border:6px solid var(--surface);background:var(--surface)}
+.fan .pv{border-radius:7px}
+.fan.f1{left:0;top:78px;transform:rotate(-8deg);z-index:1}
+.fan.f2{left:50%;margin-left:-130px;top:18px;transform:rotate(0);z-index:3}
+.fan.f3{right:0;top:78px;transform:rotate(8deg);z-index:2}
+.t0{--tone:var(--accent-bright)}.t1{--tone:var(--footer-bg)}.t2{--tone:var(--clay)}
+/* shop */
+.hero{padding:44px 0 26px}
+.hero h1{font-size:clamp(36px,8vw,60px);max-width:820px;margin:12px 0 14px;letter-spacing:-.5px}
+.hero .lead{font-size:19px;max-width:640px;color:#3d332d}
+.tiers{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tiers span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:14px}
+.tiers b{color:var(--accent)}
+.start{display:grid;gap:12px;grid-template-columns:1fr;margin:28px 0 4px}
+@media(min-width:720px){.start{grid-template-columns:1fr 1fr}}
+.start a{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none}
+.start a:hover{border-color:var(--ink-soft)}
+.start small{display:block;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-soft)}
+.start strong{font-family:var(--serif);font-weight:normal;font-size:19px}
+.start .arr{margin-left:auto;color:var(--accent);font-weight:700}
+.trustrow{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:14px;color:#4a3f38;list-style:none}
+.trustrow li{display:flex;align-items:center;gap:7px}
+.trustrow svg{width:16px;height:16px;color:var(--accent)}
+.sechead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin:40px 0 16px}
+.sechead h2{font-size:clamp(26px,5vw,34px)}
+.sechead p{color:var(--ink-soft);font-size:15px}
+.grid{display:grid;gap:22px;grid-template-columns:1fr}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.card .pvlink{display:block;text-decoration:none}
+@media(max-width:639px){.card .pv{aspect-ratio:16/11}}
+.card .body{padding:14px 8px 6px;display:flex;flex-direction:column;flex:1}
+.card .meta{font-size:12.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
+.card h3{font-size:23px;margin-bottom:6px}
+.card h3 a{text-decoration:none}
+.card .line{font-size:15.5px;color:#3d332d;margin-bottom:10px}
+.card .chip{align-self:flex-start;font-size:12.5px;background:var(--ground);border-radius:999px;padding:3px 10px;color:#5a4b40;margin-bottom:14px}
+.card .row{margin-top:auto;display:flex;align-items:center;gap:8px}
+.card .price{font-family:var(--serif);font-size:26px;margin-right:auto}
+.card .btn{padding:10px 14px;font-size:15px}
+.card.mix{background:var(--footer-bg);border-color:var(--footer-bg);color:#EADFD2;padding:24px 22px}
+.card.mix:hover{transform:none}
+.mix .eyebrow{color:#E0A383}
+.mix h3{color:#fff;font-size:26px;margin:8px 0 14px}
+.ladder{list-style:none;display:flex;flex-direction:column;gap:0;margin-bottom:16px;border-top:1px solid rgba(255,255,255,.14)}
+.ladder li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:15.5px}
+.ladder b{color:#fff}
+.ladder .hot{color:#F2B898;font-weight:700}
+.mix p{font-size:14.5px;margin-bottom:16px}
+.mix .btn{margin-top:auto;background:var(--surface);border-color:var(--surface);color:var(--ink)}
+.mix .btn:hover{background:#fff;border-color:#fff}
+.how{display:grid;gap:14px;grid-template-columns:1fr;counter-reset:s}
+@media(min-width:760px){.how{grid-template-columns:repeat(3,1fr)}}
+.how li{list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px;counter-increment:s;font-size:16px}
+.how li::before{content:counter(s);display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent-bright);color:#fff;font-weight:700;font-size:15px;margin-bottom:10px}
+.how b{display:block;font-family:var(--serif);font-weight:normal;font-size:20px;margin-bottom:2px}
+.help{display:flex;flex-direction:column;gap:10px;background:var(--footer-bg);color:#EADFD2;border-radius:12px;padding:24px 20px;margin:44px 0 8px}
+@media(min-width:760px){.help{flex-direction:row;align-items:center;justify-content:space-between;padding:26px 30px}}
+.help h3{font-size:24px;color:#fff;margin-bottom:4px}
+.help p{font-size:15.5px}
+.help .btn{background:var(--surface);color:var(--ink);border-color:var(--surface);white-space:nowrap}
+.help .btn:hover{background:#fff}
+.foot{border-top:1px solid var(--line);margin-top:48px;padding:22px 0 30px;font-size:13.5px;color:var(--ink-soft)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+/* product page */
+.crumb{font-size:14px;color:var(--ink-soft);padding:18px 0 0}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--ink)}
+.phero{display:grid;gap:26px;grid-template-columns:1fr;padding:16px 0 10px}
+@media(min-width:900px){.phero{grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding:24px 0 20px}}
+.phero h1{font-size:clamp(32px,6.5vw,48px);margin:10px 0 12px;letter-spacing:-.3px}
+.phero .sub{font-size:18px;color:#3d332d;margin-bottom:18px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14.5px;color:#4a3f38;margin-bottom:18px}
+.facts span{display:inline-flex;align-items:center;gap:6px}
+.facts svg{width:16px;height:16px;color:var(--accent)}
+.buy{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.buy .pr{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.buy .pr b{font-family:var(--serif);font-weight:normal;font-size:38px;line-height:1}
+.buy .pr span{font-size:14px;color:var(--ink-soft)}
+.buy .nudge{font-size:14px;color:var(--accent);font-weight:600;margin-top:10px;min-height:1px}
+.trust{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:14px;font-size:14px;color:#4a3f38}
+.trust li{display:flex;align-items:center;gap:8px}
+.trust svg{width:16px;height:16px;flex:0 0 auto;color:var(--accent)}
+.content{max-width:780px;margin:0 auto}
+.sec{padding:34px 0 6px;border-top:1px solid var(--line);margin-top:30px}
+.sec:first-child{border-top:0;margin-top:10px}
+.sec h2{font-size:clamp(25px,5vw,32px);margin-bottom:14px}
+.ticks{list-style:none;display:flex;flex-direction:column;gap:10px}
+.ticks li{position:relative;padding-left:32px}
+.ticks li::before{content:"";position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;background:var(--accent-bright) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.files{list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.files .zipname{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--ink);color:var(--on-accent);font-size:14.5px;font-weight:600;word-break:break-all}
+.files .zipname svg{width:18px;height:18px;flex:0 0 auto}
+.files .zipname small{margin-left:auto;font-weight:400;opacity:.75}
+.files li.f{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;padding:12px 16px;border-top:1px solid var(--line)}
+.files li.f:first-of-type{border-top:0}
+.files i{grid-row:span 2;align-self:start;font-style:normal;font-size:10px;font-weight:800;color:var(--accent);border:1.5px solid var(--accent-bright);border-radius:4px;padding:2px 4px;min-width:38px;text-align:center;margin-top:3px}
+.files code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;word-break:break-word;color:var(--ink)}
+.files span{font-size:14.5px;color:#5a4b40}
+.steps{list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:12px}
+.steps li{counter-increment:s;position:relative;padding:14px 16px 14px 58px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.need{display:grid;grid-template-columns:1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.need div{display:grid;grid-template-columns:1fr;gap:2px;padding:12px 16px;border-top:1px solid var(--line)}
+.need div:first-child{border-top:0}
+@media(min-width:640px){.need div{grid-template-columns:170px 1fr;gap:16px}}
+.need dt{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--ink-soft);padding-top:2px}
+.need dd{font-size:16px}
+.pairs{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:700px){.pairs{grid-template-columns:repeat(3,1fr)}}
+.pair{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.pair .pv{aspect-ratio:16/9}
+.pair .pv .front{padding:9% 8% 0}
+.pair h3{font-size:19px;padding:2px 4px 0}
+.pair h3 a{text-decoration:none}
+.pair p{font-size:14.5px;color:#4a3f38;padding:0 4px}
+.pair .row{display:flex;align-items:center;gap:8px;margin-top:auto;padding:4px}
+.pair .row b{font-family:var(--serif);font-weight:normal;font-size:21px;margin-right:auto}
+.pair .btn{padding:8px 12px;font-size:14px}
+.faq{border-top:1px solid var(--line)}
+.faq:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:16px 36px 16px 0;position:relative;font-weight:600;font-size:17px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:24px;font-weight:400;color:var(--accent);transition:transform .2s}
+.faq[open] summary::after{transform:rotate(45deg)}
+.faq div{padding:0 0 16px;color:#3d332d}
+.endcta{display:grid;gap:14px 18px;grid-template-columns:72px 1fr;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:40px}
+.endcta .pv.sm{width:72px}
+.endcta > div:last-child{grid-column:1 / -1}
+@media(min-width:760px){.endcta{grid-template-columns:88px 1fr auto;padding:22px 26px}.endcta .pv.sm{width:88px}.endcta > div:last-child{grid-column:auto}.endcta .btn.big{width:auto;padding:16px 30px}}
+.endcta h2{font-size:26px;margin-bottom:2px}
+.endcta p{color:var(--ink-soft);font-size:15px}
+.pairs-note{color:var(--ink-soft);font-size:15px;margin:-6px 0 14px}
+.buybar{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(42,35,32,.12);transform:translateY(110%);transition:transform .25s ease;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.buybar.show{transform:none}
+.buybar .wrap{display:flex;align-items:center;gap:12px}
+.buybar .nm{flex:1;min-width:0}
+.buybar .nm b{display:block;font-family:var(--serif);font-weight:normal;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.buybar .nm span{font-size:14px;color:var(--ink-soft)}
+.buybar .btn{padding:12px 20px}
+body.page-product{padding-bottom:84px}
+/* cart drawer */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(42,35,32,.45);opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:50;width:100%;max-width:440px;background:var(--ground);display:flex;flex-direction:column;transform:translateX(102%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s linear .28s;box-shadow:-12px 0 40px rgba(42,35,32,.18)}
+.drawer:focus{outline:none}
+.drawer.show{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s}
+@media(max-width:520px){.drawer{max-width:none}}
+.dr-head{display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 18px;border-bottom:1px solid var(--line);background:var(--surface)}
+.dr-head h2{font-size:23px}
+.dr-head h2 span{font-family:var(--sans);font-size:15px;color:var(--ink-soft)}
+.x{border:0;background:transparent;width:44px;height:44px;border-radius:50%;font-size:28px;line-height:1;color:var(--ink)}
+.x:hover{background:var(--ground)}
+.x:focus-visible,.btn:focus-visible,.cartbtn:focus-visible,.rm:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dr-body{flex:1;overflow-y:auto;padding:12px 16px 16px;-webkit-overflow-scrolling:touch}
+.tierbar{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.tierbar p{font-size:14px;font-weight:600;margin-bottom:8px;line-height:1.35}
+.tierbar p em{font-style:normal;color:var(--accent)}
+.track{position:relative;height:6px;background:var(--sand);border-radius:3px}
+.track .fill{position:absolute;left:0;top:0;bottom:0;background:var(--accent-bright);border-radius:3px;transition:width .3s}
+.marks{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-soft);margin-top:5px}
+.marks span.hit{color:var(--accent);font-weight:700}
+.items{list-style:none;display:flex;flex-direction:column;gap:8px}
+.item{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px 12px 7px 7px}
+.item .pv.sm{width:44px}
+.item b{display:block;font-family:var(--serif);font-weight:normal;font-size:16.5px;line-height:1.2}
+.item .rm{border:0;background:none;color:var(--ink-soft);font-size:13px;text-decoration:underline;padding:2px 0}
+.item .rm:hover{color:var(--accent)}
+.item .ip{font-family:var(--serif);font-size:17px}
+.empty{text-align:center;padding:30px 10px;color:var(--ink-soft)}
+.empty p{margin-bottom:14px}
+.bump{margin-top:12px;border:1.5px dashed var(--accent-bright);border-radius:12px;padding:10px 12px 12px;background:#F7EDE3}
+.bump .lbl{font-size:11px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:var(--accent);margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bump .in{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center}
+.bump .pv.sm{width:44px}
+.bump b{font-family:var(--serif);font-weight:normal;font-size:16.5px;display:block;line-height:1.2}
+.bump p{font-size:13px;color:#4a3f38;margin-top:2px;line-height:1.35}
+.bump .btn{padding:8px 12px;font-size:14px;white-space:nowrap}
+.bump .tierline{font-size:13px;font-weight:700;color:var(--accent);margin-top:8px}
+.dr-foot{border-top:1px solid var(--line);background:var(--surface);padding:12px 16px calc(14px + env(safe-area-inset-bottom))}
+.sum{display:flex;flex-direction:column;gap:2px;font-size:15px;margin-bottom:10px}
+.sum div{display:flex;justify-content:space-between;gap:12px}
+.sum .off{color:var(--accent);font-weight:700}
+.sum .tot{font-family:var(--serif);font-size:22px;margin-top:4px;padding-top:6px;border-top:1px solid var(--line)}
+.err{display:none;background:#F7E1D6;border:1px solid #E3B9A4;color:#6b2c14;border-radius:8px;padding:10px 12px;font-size:14.5px;margin-bottom:10px}
+.err.show{display:block}
+.dr-foot .trust{margin-top:10px;flex-direction:row;flex-wrap:wrap;gap:4px 16px;justify-content:center;font-size:12.5px}
+body.noscroll{overflow:hidden}
+/* thanks */
+.thanks{max-width:720px;margin:0 auto;padding:40px 0 10px}
+.thanks h1{font-size:clamp(34px,7vw,50px);margin:10px 0 10px}
+.thanks .lead{font-size:18.5px;color:#3d332d;margin-bottom:22px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 18px;margin-bottom:16px}
+.panel h2{font-size:24px;margin-bottom:12px}
+.dl{display:flex;flex-direction:column;gap:10px}
+.dl .btn{justify-content:flex-start;text-align:left;gap:12px}
+.dl .btn svg{width:22px;height:22px;flex:0 0 auto}
+.inapp{background:#F7E9DF;border:1px solid #E5C9B6;border-radius:8px;padding:14px 16px;margin-bottom:14px;font-size:16px}
+.inapp p{margin-top:6px}
+.inapp .copy{margin-top:10px;background:var(--ink);color:var(--on-accent);border:0;border-radius:6px;font:700 15px/1 var(--sans);padding:11px 16px}
+.panel ol{padding-left:22px}.panel li{margin-bottom:8px}
+.loading{color:var(--ink-soft);font-size:15px}
+</style>
+</head>
+<body class="page-product">
+<header class="top"><div class="wrap">
+  <a class="brand" href="/shop/" data-track="store-home"><b>Puja Patel</b><span>Setup Files</span></a>
+  <nav class="nav">
+    <a href="/shop/#files" data-track="store-nav-files">All files</a>
+    <a href="/shop/#how" data-track="store-nav-how">How it works</a>
+    <button type="button" class="cartbtn" data-cart-open data-track="store-cart-open" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Cart</span><span class="n zero" data-cart-count>0</span></button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div class="crumb"><a href="/shop/" data-track="store-crumb-shop">Setup Files</a> / CLAUDE.md Setup</div>
+  <section class="phero">
+    <div><div class="pv lg t2" aria-hidden="true"><div class="sheet s3"></div><div class="sheet s2"></div><div class="sheet front"><div class="tab">claude-md-setup.zip</div><div class="fl"><div class="ttl"><span class="num">SETUP FILE 03</span>CLAUDE.md Setup</div><div class="f"><i>MD</i><span>2 - claude md setup.md</span></div><div class="f"><i>MD</i><span>START HERE.md</span></div></div></div></div></div>
+    <div>
+      <div class="eyebrow">Setup file 03 &middot; CLAUDE.md Setup</div>
+      <h1>Claude knows your business before you type a word.</h1>
+      <p class="sub">Claude interviews you and writes your business file, called CLAUDE.md: what your business is, your clients, your offers, your rules. Claude Code reads it every time.</p>
+      <div class="facts"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>About 30 minutes, in one sitting</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>2 files in one zip</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>A paid Claude plan (Pro or higher)</span></div>
+      <div class="buy">
+        <div class="pr"><b>$27</b><span>One-time. Yours to keep.</span></div>
+        <div data-main-buy><button type="button" class="btn big" data-add="claude-md-setup" data-track="store-add-claude-md-setup" data-label="Add to cart">Add to cart</button></div>
+        <p class="nudge" data-nudge></p>
+        <ul class="trust"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Instant download after you pay</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure checkout by Stripe</li></ul>
+      </div>
+    </div>
+  </section>
+  <div class="content">
+    <section class="sec"><h2>Who it's for</h2><ul class="ticks"><li>You have a paid Claude plan.</li><li>You paste the same background into every chat.</li><li>You want a second brain folder the other setup files can build on.</li></ul></section>
+    <section class="sec"><h2>What's inside</h2>
+      <ul class="files"><li class="zipname"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>claude-md-setup.zip<small>2 files</small></li><li class="f"><i>MD</i><code>2 - claude md setup.md</code><span>Written for Claude. It runs the interview and writes your CLAUDE.md.</span></li><li class="f"><i>MD</i><code>START HERE.md</code><span>Read this first. How to start, in 3 steps.</span></li></ul>
+    </section>
+    <section class="sec"><h2>What you'll have when you're done</h2><ul class="ticks"><li>Your CLAUDE.md, saved in your business folder.</li><li>A folder that is now your second brain. The other setup files go in it.</li><li>Claude that starts every chat already knowing your business.</li></ul></section>
+    <section class="sec"><h2>How it works</h2><ol class="steps"><li>Make a folder on your computer for your business. Put &quot;2 - claude md setup.md&quot; in it.</li><li>Open that folder in Claude Code. Type: read &quot;2 - claude md setup.md&quot; and start</li><li>Answer one question at a time. Claude writes your CLAUDE.md and saves it in the folder.</li></ol></section>
+    <section class="sec"><h2>Time and what you need</h2>
+      <dl class="need"><div><dt>Time</dt><dd>About 30 minutes, in one sitting</dd></div><div><dt>Claude plan</dt><dd>A paid Claude plan (Pro or higher)</dd></div><div><dt>Claude Code</dt><dd>Yes. It comes with every paid plan. A normal desktop app. No terminal.</dd></div><div><dt>Computer</dt><dd>Mac or Windows</dd></div></dl>
+    </section>
+    <section class="sec"><h2>Pairs well with</h2>
+      <p class="pairs-note">Add one of these and your cart takes 10% off. 3 files = 15% off. 5 or more = 20% off.</p>
+      <div class="pairs"><div class="pair" data-track="store-pair-card-voice-extractor">
+  <a href="/shop/voice-extractor/" data-track="store-pair-voice-extractor"><div class="pv  t1" aria-hidden="true"><div class="sheet s3"></div><div class="sheet s2"></div><div class="sheet front"><div class="tab">voice-extractor.zip</div><div class="fl"><div class="ttl"><span class="num">SETUP FILE 02</span>Voice Extractor</div><div class="f"><i>MD</i><span>1 - voice extractor.md</span></div><div class="f"><i>MD</i><span>START HERE.md</span></div></div></div></div></a>
+  <h3><a href="/shop/voice-extractor/" data-track="store-pair-voice-extractor">Voice Extractor</a></h3>
+  <p>Do it first. Paste your &quot;How I Write&quot; file in and skip the tone questions.</p>
+  <div class="row"><b>$27</b><a class="btn ghost" href="/shop/voice-extractor/" data-track="store-view-voice-extractor">View</a><button type="button" class="btn " data-add="voice-extractor" data-track="store-add-voice-extractor" data-label="Add to cart">Add to cart</button></div>
+</div><div class="pair" data-track="store-pair-card-systems-extractor">
+  <a href="/shop/systems-extractor/" data-track="store-pair-systems-extractor"><div class="pv  t0" aria-hidden="true"><div class="sheet s3"></div><div class="sheet s2"></div><div class="sheet front"><div class="tab">systems-extractor.zip</div><div class="fl"><div class="ttl"><span class="num">SETUP FILE 04</span>Systems Extractor</div><div class="f"><i>MD</i><span>3 - systems extractor.md</span></div><div class="f"><i>MD</i><span>START HERE.md</span></div></div></div></div></a>
+  <h3><a href="/shop/systems-extractor/" data-track="store-pair-systems-extractor">Systems Extractor</a></h3>
+  <p>Next step. It reads your CLAUDE.md first, so you don&#x27;t repeat yourself.</p>
+  <div class="row"><b>$27</b><a class="btn ghost" href="/shop/systems-extractor/" data-track="store-view-systems-extractor">View</a><button type="button" class="btn " data-add="systems-extractor" data-track="store-add-systems-extractor" data-label="Add to cart">Add to cart</button></div>
+</div><div class="pair" data-track="store-pair-card-simple-crm">
+  <a href="/shop/simple-crm/" data-track="store-pair-simple-crm"><div class="pv  t1" aria-hidden="true"><div class="sheet s3"></div><div class="sheet s2"></div><div class="sheet front"><div class="tab">simple-crm.zip</div><div class="fl"><div class="ttl"><span class="num">SETUP FILE 11</span>Simple CRM</div><div class="f"><i>MD</i><span>supabase-crm-setup.md</span></div></div></div></div></a>
+  <h3><a href="/shop/simple-crm/" data-track="store-pair-simple-crm">Simple CRM</a></h3>
+  <p>One list of everyone you work with, in the same folder.</p>
+  <div class="row"><b>$27</b><a class="btn ghost" href="/shop/simple-crm/" data-track="store-view-simple-crm">View</a><button type="button" class="btn " data-add="simple-crm" data-track="store-add-simple-crm" data-label="Add to cart">Add to cart</button></div>
+</div></div></section>
+    <section class="sec"><h2>Questions</h2><details class="faq"><summary data-track="store-faq-claude-md-setup-1">What is CLAUDE.md?</summary><div>A file about your business that Claude Code reads every time you open your folder. So you stop explaining your business from scratch.</div></details><details class="faq"><summary data-track="store-faq-claude-md-setup-2">Do I need to use the terminal?</summary><div>No. Claude Code is a normal desktop app for Mac and Windows.</div></details><details class="faq"><summary data-track="store-faq-claude-md-setup-3">Can I do it without Claude Code?</summary><div>A regular Claude chat works too, but then you keep pasting the file back in. No Claude Code? The Starter Kit does the same job in a regular chat.</div></details><details class="faq"><summary data-track="store-faq-claude-md-setup-4">What do I do after?</summary><div>That folder is now your second brain. The other setup files go in it.</div></details></section>
+    <section class="endcta">
+      <div class="pv sm t2" aria-hidden="true"><div class="sheet s3"></div><div class="sheet s2"></div><div class="sheet front"><div class="tab">claude-md-setup.zip</div><div class="fl"><div class="ttl"><span class="num">SETUP FILE 03</span>CLAUDE.md Setup</div><div class="f"><i>MD</i><span>2 - claude md setup.md</span></div><div class="f"><i>MD</i><span>START HERE.md</span></div></div></div></div>
+      <div><h2>CLAUDE.md Setup</h2><p>$27 &middot; Your business file. Claude reads it every time, so it already knows your business.</p></div>
+      <div><button type="button" class="btn big" data-add="claude-md-setup" data-track="store-add-claude-md-setup" data-label="Add to cart">Add to cart</button></div>
+    </section>
+    <div class="help" data-track="store-card-sbm">
+      <div><h3>Want my help every month?</h3><p>The Second Brain Method is where I help you build it and keep it running. $250 a month.</p></div>
+      <a class="btn" href="/second-brain-method/" data-track="store-to-sbm">See the Second Brain Method &rarr;</a>
+    </div>
+  </div>
+</main>
+<div class="buybar" id="buybar"><div class="wrap"><div class="nm"><b>CLAUDE.md Setup</b><span>$27</span></div><button type="button" class="btn " data-add="claude-md-setup" data-track="store-add-claude-md-setup" data-label="Add to cart">Add to cart</button></div></div>
+<footer class="foot"><div class="wrap">
+  <span>Puja Patel &middot; Setup Files</span>
+  <span>Prices in USD. Questions? Ask in Systems Club. I answer on weekdays.</span>
+</div></footer>
+<div class="scrim" data-cart-close></div>
+<aside class="drawer" id="cart" role="dialog" aria-modal="true" aria-label="Your cart" aria-hidden="true" tabindex="-1">
+  <div class="dr-head"><h2>Your cart <span id="c-n"></span></h2><button type="button" class="x" data-cart-close data-track="store-cart-close" aria-label="Close cart">&times;</button></div>
+  <div class="dr-body">
+    <div class="tierbar" id="c-tier"><p id="c-tiermsg"></p><div class="track"><div class="fill" id="c-fill"></div></div>
+      <div class="marks"><span data-m="2">2 files: 10%</span><span data-m="3">3 files: 15%</span><span data-m="5">5 files: 20%</span></div></div>
+    <ul class="items" id="c-items"></ul>
+    <div class="empty" id="c-empty"><p>Your cart is empty.</p><a class="btn ghost" href="/shop/#files" data-track="store-cart-browse">See all setup files</a></div>
+    <div id="c-bump"></div>
+  </div>
+  <div class="dr-foot" id="c-foot">
+    <div class="sum">
+      <div><span>Subtotal</span><span id="c-sub">$0</span></div>
+      <div class="off" id="c-offrow"><span id="c-pct"></span><span id="c-off"></span></div>
+      <div class="tot"><span>Total</span><span id="c-tot">$0</span></div>
+    </div>
+    <div class="err" id="c-err" role="alert"></div>
+    <button type="button" class="btn big" id="c-checkout" data-track="store-checkout">Checkout</button>
+    <ul class="trust"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Instant download after you pay</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure checkout by Stripe</li></ul>
+  </div>
+</aside>
+<template id="pv-starter-kit"><div class="pv sm t0" aria-hidden="true"><div class="sheet s3"></div><div class="sheet s2"></div><div class="sheet front"><div class="tab">second-brain-starter-kit.zip</div><div class="fl"><div class="ttl"><span class="num">SETUP FILE 01</span>Second Brain Starter Kit</div><div class="f"><i>TXT</i><span>1 - brain file interview - paste this into claude.txt</span></div><div class="f"><i>TXT</i><span>2 - project instructions - paste into the instructions box.txt</span></div><div class="f"><i>TXT</i><span>3 - brain file template.txt</span></div><div class="f"><i>TXT</i><span>4 - context file template.txt</span></div><div class="more">+ 4 more files</div></div></div></div></template><template id="pv-voice-extractor"><div class="pv sm t1" aria-hidden="true"><div class="sheet s3"></div><div class="sheet s2"></div><div class="sheet front"><div class="tab">voice-extractor.zip</div><div class="fl"><div class="ttl"><span class="num">SETUP FILE 02</span>Voice Extractor</div><div class="f"><i>MD</i><span>1 - voice extractor.md</span></div><div class="f"><i>MD</i><span>START HERE.md</span></div></div></div></div></template><template id="pv-claude-md-setup"><div class="pv sm t2" aria-hidden="true"><div class="sheet s3"></div><div class="sheet s2"></div><div class="sheet front"><div class="tab">claude-md-setup.zip</div><div class="fl"><div class="ttl"><span class="num">SETUP FILE 03</span>CLAUDE.md Setup</div><div class="f"><i>MD</i><span>2 - claude md setup.md</span></div><div class="f"><i>MD</i><span>START HERE.md</span></div></div></div></div></template><template id="pv-systems-extractor"><div class="pv sm t0" aria-hidden="true"><div class="sheet s3"></div><div class="sheet s2"></div><div class="sheet front"><div class="tab">systems-extractor.zip</div><div class="fl"><div class="ttl"><span class="num">SETUP FILE 04</span>Systems Extractor</div><div class="f"><i>MD</i><span>3 - systems extractor.md</span></div><div class="f"><i>MD</i><span>START HERE.md</span></div></div></div></div></template><template id="pv-content-editing"><div class="pv sm t1" aria-hidden="true"><div class="sheet s3"></div><div class="sheet s2"></div><div class="sheet front"><div class="tab">content-editing-setup-file.zip</div><div class="fl"><div class="ttl"><span class="num">SETUP FILE 05</span>Content Editing</div><div class="f"><i>PDF</i><span>0 - START HERE.pdf</span></div><div class="f"><i>MD</i><span>1 - install + check tools.md</span></div><div class="f"><i>MD</i><span>2 - edit my video.md</span></div><div class="f"><i>MD</i><span>3 - brand words + never-say list.md</span></div><div class="more">+ 3 more files</div></div></div></div></template><template id="pv-judgment-vault"><div class="pv sm t2" aria-hidden="true"><div class="sheet s3"></div><div class="sheet s2"></div><div class="sheet front"><div class="tab">judgment-extraction-vault.zip</div><div class="fl"><div class="ttl"><span class="num">SETUP FILE 06</span>Judgment Extraction Vault</div><div class="f"><i>TXT</i><span>1 - how to find your rules.txt</span></div><div class="f"><i>TXT</i><span>2 - rule template.txt</span></div><div class="f"><i>TXT</i><span>3 - make it actually work.txt</span></div><div class="f"><i>TXT</i><span>4 - about the six starter rules.txt</span></div><div class="more">+ 8 more files</div></div></div></div></template><template id="pv-decisions-with-data"><div class="pv sm t0" aria-hidden="true"><div class="sheet s3"></div><div class="sheet s2"></div><div class="sheet front"><div class="tab">decisions_with_data.zip</div><div class="fl"><div class="ttl"><span class="num">SETUP FILE 07</span>Decisions with Data</div><div class="f"><i>MD</i><span>README.md</span></div><div class="f"><i>MD</i><span>analyze-data/SKILL.md</span></div><div class="f"><i>MD</i><span>clean-data/SKILL.md</span></div><div class="f"><i>MD</i><span>client-profitability/SKILL.md</span></div><div class="more">+ 2 more files</div></div></div></div></template><template id="pv-data-visualization"><div class="pv sm t1" aria-hidden="true"><div class="sheet s3"></div><div class="sheet s2"></div><div class="sheet front"><div class="tab">data_visualization.zip</div><div class="fl"><div class="ttl"><span class="num">SETUP FILE 08</span>Data Visualization</div><div class="f"><i>MD</i><span>README.md</span></div><div class="f"><i>MD</i><span>build-dashboard/SKILL.md</span></div><div class="f"><i>MD</i><span>chart-check/SKILL.md</span></div></div></div></div></template><template id="pv-command-center"><div class="pv sm t2" aria-hidden="true"><div class="sheet s3"></div><div class="sheet s2"></div><div class="sheet front"><div class="tab">command_center.zip</div><div class="fl"><div class="ttl"><span class="num">SETUP FILE 09</span>Command Center</div><div class="f"><i>MD</i><span>README.md</span></div><div class="f"><i>MD</i><span>build-command-center/SKILL.md</span></div></div></div></div></template><template id="pv-telegram-assistant"><div class="pv sm t0" aria-hidden="true"><div class="sheet s3"></div><div class="sheet s2"></div><div class="sheet front"><div class="tab">telegram-bot.zip</div><div class="fl"><div class="ttl"><span class="num">SETUP FILE 10</span>Telegram Assistant</div><div class="f"><i>ENV</i><span>.env.example</span></div><div class="f"><i>GIT</i><span>.gitignore</span></div><div class="f"><i>MD</i><span>KEEP_IT_RUNNING.md</span></div><div class="f"><i>MD</i><span>README.md</span></div><div class="more">+ 11 more files</div></div></div></div></template><template id="pv-simple-crm"><div class="pv sm t1" aria-hidden="true"><div class="sheet s3"></div><div class="sheet s2"></div><div class="sheet front"><div class="tab">simple-crm.zip</div><div class="fl"><div class="ttl"><span class="num">SETUP FILE 11</span>Simple CRM</div><div class="f"><i>MD</i><span>supabase-crm-setup.md</span></div></div></div></div></template>
+<script>
+/* Setup Files cart (front end only). Cart = localStorage pp_cart, an array of slugs. Tiers on the whole cart:
+   2 files 10% off, 3-4 files 15%, 5+ files 20%. This math is for showing only: the shop-checkout function sets the
+   real prices and tiers. Checkout POSTs {items:[slugs], email} and follows the {url} it returns (Stripe Checkout). */
+window.ppShopEmail=function(){
+  var em=''; try{ em=localStorage.getItem('pp_email')||''; }catch(x){}
+  if(em.indexOf('@')<1){ try{ var m=document.cookie.match(/(?:^|;\s*)_cioid=([^;]+)/); em=m?decodeURIComponent(m[1]):''; }catch(x){ em=''; } }
+  return em.indexOf('@')>0?em:'';
+};
+(function(){
+  var CAT={"starter-kit": {"name": "Second Brain Starter Kit", "price": 27, "url": "/shop/starter-kit/", "n": 0, "pairs": [["judgment-vault", "Your rules go in the same Claude Project as your brain file."], ["voice-extractor", "So what Claude writes sounds like you."], ["claude-md-setup", "The same job in Claude Code, if you're on a paid plan."]]}, "voice-extractor": {"name": "Voice Extractor", "price": 27, "url": "/shop/voice-extractor/", "n": 1, "pairs": [["claude-md-setup", "Paste your \"How I Write\" file in when it asks. It skips the tone questions."], ["content-editing", "Captions and posts in your own words."], ["starter-kit", "Add your \"How I Write\" file to the same Claude Project."]]}, "claude-md-setup": {"name": "CLAUDE.md Setup", "price": 27, "url": "/shop/claude-md-setup/", "n": 2, "pairs": [["voice-extractor", "Do it first. Paste your \"How I Write\" file in and skip the tone questions."], ["systems-extractor", "Next step. It reads your CLAUDE.md first, so you don't repeat yourself."], ["simple-crm", "One list of everyone you work with, in the same folder."]]}, "systems-extractor": {"name": "Systems Extractor", "price": 27, "url": "/shop/systems-extractor/", "n": 3, "pairs": [["claude-md-setup", "Do it first. Claude reads your CLAUDE.md, so you don't repeat yourself."], ["judgment-vault", "Systems are the steps. Rules are the calls you make. Get both out of your head."], ["voice-extractor", "Part 1 of the same 3-part interview. Claude learns how you write."]]}, "content-editing": {"name": "Content Editing", "price": 77, "url": "/shop/content-editing/", "n": 4, "pairs": [["claude-md-setup", "Content Editing goes in the folder with your CLAUDE.md."], ["voice-extractor", "Captions and posts in your own words."], ["telegram-assistant", "Send it TikToks you like. It saves them and breaks down the hook."]]}, "judgment-vault": {"name": "Judgment Extraction Vault", "price": 47, "url": "/shop/judgment-vault/", "n": 5, "pairs": [["starter-kit", "Your rules go in the same Claude Project as your brain file."], ["systems-extractor", "Rules are the calls. Systems are the steps. Get both out of your head."], ["claude-md-setup", "Point your CLAUDE.md at your rules folder."]]}, "decisions-with-data": {"name": "Decisions with Data", "price": 47, "url": "/shop/decisions-with-data/", "n": 6, "pairs": [["claude-md-setup", "Needed first: it makes the folder these skills go in."], ["data-visualization", "Put the answer on one screen."], ["command-center", "Your whole business on one page."]]}, "data-visualization": {"name": "Data Visualization", "price": 27, "url": "/shop/data-visualization/", "n": 7, "pairs": [["decisions-with-data", "Works best after it. Your first-Monday numbers come from there."], ["claude-md-setup", "Needed first: it makes the folder these skills go in."], ["command-center", "From one question to your whole business on one page."]]}, "command-center": {"name": "Command Center", "price": 77, "url": "/shop/command-center/", "n": 8, "pairs": [["claude-md-setup", "Needed first: it makes the folder this skill goes in."], ["data-visualization", "Works best with its chart check."], ["decisions-with-data", "Works best with your decision rules and monthly numbers."]]}, "telegram-assistant": {"name": "Telegram Assistant", "price": 77, "url": "/shop/telegram-assistant/", "n": 9, "pairs": [["claude-md-setup", "The bot reads your second brain folder to answer."], ["content-editing", "Turn the links you save into your own videos."], ["simple-crm", "One list of everyone you work with, in the same second brain folder."]]}, "simple-crm": {"name": "Simple CRM", "price": 27, "url": "/shop/simple-crm/", "n": 10, "pairs": [["claude-md-setup", "Needed first: it makes the folder the CRM is taught to."], ["telegram-assistant", "A bot that texts you what you need, in the same second brain folder."], ["decisions-with-data", "Then check which clients really pay you best."]]}}, ENDPOINT='https://elfcasizjccgjrwgebvv.supabase.co/functions/v1/shop-checkout/checkout', KEY='pp_cart', TIERS=[[5, 20], [3, 15], [2, 10]];
+  var $=function(id){ return document.getElementById(id); };
+  function load(){ try{ var v=JSON.parse(localStorage.getItem(KEY)||'[]'); if(!Array.isArray(v)) return [];
+    var out=[]; v.forEach(function(s){ if(CAT[s] && out.indexOf(s)<0) out.push(s); }); return out; }catch(x){ return []; } }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(cart)); }catch(x){} }
+  function pct(n){ for(var i=0;i<TIERS.length;i++) if(n>=TIERS[i][0]) return TIERS[i][1]; return 0; }
+  function money(c){ return '$'+(c%100?(c/100).toFixed(2):String(c/100)); }
+  function math(list){ var sub=0; list.forEach(function(s){ sub+=CAT[s].price*100; }); var p=pct(list.length), off=Math.round(sub*p/100);
+    return {sub:sub, pct:p, off:off, total:sub-off}; }
+  window.ppCartMath=function(list){ return math(list); };
+  var cart=load();
+  function el(tag, attrs, html){ var e=document.createElement(tag); for(var k in attrs) e.setAttribute(k, attrs[k]); if(html!=null) e.innerHTML=html; return e; }
+  function escH(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function thumb(s){ var t=document.querySelector('template#pv-'+s); return t? t.innerHTML : ''; }
+  function nextMsg(n){
+    if(n===0) return 'Buy 2 or more files and save up to <em>20%</em> on your cart.';
+    if(n===1) return 'Add 1 more file for <em>10% off</em> your cart.';
+    if(n===2) return 'You get 10% off. Add 1 more file for <em>15% off</em>.';
+    if(n<5) return 'You get 15% off. Add '+(5-n)+' more file'+(5-n===1?'':'s')+' for <em>20% off</em>.';
+    return 'You get <em>20% off</em>, the best price.';
+  }
+  function bumpPick(){
+    if(!cart.length) return null;
+    for(var i=cart.length-1;i>=0;i--){ var pr=CAT[cart[i]].pairs;
+      for(var j=0;j<pr.length;j++){ if(cart.indexOf(pr[j][0])<0) return {slug:pr[j][0], why:pr[j][1], from:cart[i]}; } }
+    for(var s in CAT){ if(cart.indexOf(s)<0) return {slug:s, why:'', from:''}; }
+    return null;
+  }
+  function bumpLine(n){ var a=pct(n), b=pct(n+1);
+    if(b>a) return 'Add it: '+(n+1)+' files = '+b+'% off your whole cart';
+    if(n+1<5) return 'Add it: '+(n+1)+' files, then 1 more = 20% off';
+    return 'Add it: still 20% off your whole cart'; }
+  function render(){
+    var n=cart.length, m=math(cart);
+    [].forEach.call(document.querySelectorAll('[data-cart-count]'), function(c){ c.textContent=n; c.classList.toggle('zero',!n); });
+    [].forEach.call(document.querySelectorAll('[data-add]'), function(b){
+      var on=cart.indexOf(b.getAttribute('data-add'))>=0;
+      b.classList.toggle('on',on); b.textContent= on ? 'In cart ✓' : b.getAttribute('data-label');
+      b.setAttribute('aria-pressed', on?'true':'false'); });
+    [].forEach.call(document.querySelectorAll('[data-nudge]'), function(x){ x.innerHTML = nextMsg(n); });
+    $('c-n').textContent = n ? '('+n+')' : '';
+    var ul=$('c-items'); ul.innerHTML='';
+    cart.forEach(function(s){
+      var li=el('li',{'class':'item'});
+      li.innerHTML='<a href="'+CAT[s].url+'" data-track="store-cart-item-'+s+'">'+thumb(s)+'</a><div><b>'+escH(CAT[s].name)+'</b>'
+        +'<button type="button" class="rm" data-rm="'+s+'" data-track="store-remove-'+s+'">Remove</button></div><span class="ip">'+money(CAT[s].price*100)+'</span>';
+      ul.appendChild(li); });
+    $('c-empty').style.display = n ? 'none' : 'block';
+    $('c-foot').style.display = n ? 'block' : 'none';
+    $('c-tiermsg').innerHTML = nextMsg(n);
+    $('c-fill').style.width = Math.min(100, n/5*100)+'%';
+    [].forEach.call(document.querySelectorAll('.marks span'), function(x){ x.classList.toggle('hit', n>=+x.getAttribute('data-m')); });
+    $('c-sub').textContent=money(m.sub);
+    $('c-offrow').style.display = m.pct ? 'flex' : 'none';
+    $('c-pct').textContent = m.pct+'% off';
+    $('c-off').textContent = '-'+money(m.off);
+    $('c-tot').textContent = money(m.total);
+    $('c-checkout').textContent = n ? 'Checkout · '+money(m.total) : 'Checkout';
+    var bx=$('c-bump'), b=bumpPick(); bx.innerHTML='';
+    if(b){ var d=CAT[b.slug];
+      bx.innerHTML='<div class="bump"><div class="lbl">'+(b.from?'Pairs well with '+escH(CAT[b.from].name):'You might also like')+'</div>'
+        +'<div class="in"><a href="'+d.url+'" data-track="store-bump-view-'+b.slug+'">'+thumb(b.slug)+'</a>'
+        +'<div><b>'+escH(d.name)+' &middot; '+money(d.price*100)+'</b>'+(b.why?'<p>'+escH(b.why)+'</p>':'')+'</div>'
+        +'<button type="button" class="btn" data-bump="'+b.slug+'" data-track="store-bump-'+b.slug+'" aria-label="Add '+escH(d.name)+' to cart">+ Add</button></div>'
+        +'<div class="tierline">'+escH(bumpLine(n))+'</div></div>'; }
+  }
+  var drawerEl=$('cart'), scrim=document.querySelector('.scrim'), lastFocus=null;
+  function open(){ lastFocus=document.activeElement; drawerEl.classList.add('show'); scrim.classList.add('show'); drawerEl.setAttribute('aria-hidden','false');
+    document.body.classList.add('noscroll'); setTimeout(function(){ drawerEl.focus({preventScroll:true}); }, 50); }
+  function close(){ drawerEl.classList.remove('show'); scrim.classList.remove('show'); drawerEl.setAttribute('aria-hidden','true');
+    document.body.classList.remove('noscroll'); if(lastFocus && lastFocus.focus) lastFocus.focus(); }
+  window.ppCartOpen=open;
+  function add(s, src){ if(!CAT[s]) return; if(cart.indexOf(s)<0){ cart.push(s); save();
+      try{ fbq('track','AddToCart',{value:CAT[s].price, currency:'USD', content_ids:[s], content_type:'product', content_name:'setup_files_'+s}); }catch(x){} }
+    $('c-err').classList.remove('show'); render();
+    [].forEach.call(document.querySelectorAll('.cartbtn'), function(c){ c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); });
+    if(src!=='bump') open(); }
+  document.addEventListener('click', function(e){
+    var t=e.target.closest ? e.target : null; if(!t) return;
+    var a=t.closest('[data-add]'); if(a){ e.preventDefault(); var s=a.getAttribute('data-add'); if(cart.indexOf(s)>=0) open(); else add(s,'add'); return; }
+    var bm=t.closest('[data-bump]'); if(bm){ e.preventDefault(); add(bm.getAttribute('data-bump'),'bump'); return; }
+    var rm=t.closest('[data-rm]'); if(rm){ e.preventDefault(); var i=cart.indexOf(rm.getAttribute('data-rm')); if(i>=0){ cart.splice(i,1); save(); } $('c-err').classList.remove('show'); render(); return; }
+    if(t.closest('[data-cart-open]')){ e.preventDefault(); open(); return; }
+    if(t.closest('[data-cart-close]')){ e.preventDefault(); close(); return; }
+  });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && drawerEl.classList.contains('show')) close(); });
+  window.addEventListener('storage', function(e){ if(e.key===KEY){ cart=load(); render(); } });
+  window.addEventListener('pageshow', function(){ cart=load(); render(); var b=$('c-checkout'); b.removeAttribute('disabled'); });
+  $('c-checkout').addEventListener('click', function(){
+    var btn=this, err=$('c-err'); if(!cart.length || btn.hasAttribute('disabled')) return;
+    err.classList.remove('show');
+    function fail(msg){ btn.removeAttribute('disabled'); render(); err.textContent=msg; err.classList.add('show'); }
+    if(!ENDPOINT) return fail("Checkout isn't open yet. Your cart is saved, so you can come back to it.");
+    btn.setAttribute('disabled',''); btn.textContent='Opening secure checkout...';
+    var m=math(cart);
+    try{ fbq('track','InitiateCheckout',{value:m.total/100, currency:'USD', num_items:cart.length, content_ids:cart.slice(), content_name:'setup_files_cart'}); }catch(x){}
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:cart.slice(), email:window.ppShopEmail()})})
+      .then(function(r){ return r.json().catch(function(){ return {}; }); })
+      .then(function(d){ if(d && typeof d.url==='string' && d.url.indexOf('https://')===0){ location.href=d.url; } else { throw 0; } })
+      .catch(function(){ fail("Checkout didn't open. Please try again in a minute. Your cart is saved."); });
+  });
+  /* product page: show the sticky Add to cart bar once the main button scrolls away */
+  var main=document.querySelector('[data-main-buy]'), bar=$('buybar');
+  if(main && bar && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(x){ bar.classList.toggle('show', !x.isIntersecting && x.boundingClientRect.top<0 || !x.isIntersecting && x.boundingClientRect.top>window.innerHeight); }); }).observe(main);
+  } else if(bar){ bar.classList.add('show'); }
+  render();
+})();
+</script>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","xni1glpbqz");</script>
+</body>
+</html>
