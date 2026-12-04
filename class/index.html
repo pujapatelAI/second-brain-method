@@ -482,6 +482,48 @@ window.CLASS_CONFIG = {
   f.monthly_revenue.addEventListener('change', function(){ var on=this.value==='Under $10k/mo'; low.style.display=on?'block':'none'; if(!on) f.revenue_detail.value=''; });
   function radio(n){ return (f.querySelector('input[name='+n+']:checked')||{}).value||''; }
 
+  /* Alex 5, Dec 4 2026 (Puja's 4 lanes, HUB #7): a map sign-up never answers twice. Same browser: what /map/ saved
+     (pp_email, pp_band, pp_band_detail, pp_lead). Another device: ?k=<band code> for revenue and ?t=<private code> for name,
+     email and phone (Supabase map_prefill_get, the same lookup /vip/ and /book/ use). Nothing personal goes in a URL.
+     Same browser, every answer saved and $50k-$250k: straight to the 3 class questions. A known map lead (same email) never
+     re-fires the map sign-up (no second welcome email, first sign-up date kept); only the class_page_lead fields are added. */
+  var KNOWN='';
+  (function(){
+    var KB={m1:'Under $10k/mo',m2:'$10k to $15k/mo',m3:'$15k to $30k/mo',m4:'$30k to $50k/mo',m5:'$50k to $75k/mo',m6:'$75k to $250k/mo',m7:'$250k to $500k/mo',m8:'$500k+/mo'};
+    function g(k){ try{ return localStorage.getItem(k)||''; }catch(x){ return ''; } }
+    var lead={}; try{ lead=JSON.parse(g('pp_lead')||'{}')||{}; }catch(x){ lead={}; }
+    var q=new URLSearchParams(location.search), em=g('pp_email'), band=KB[q.get('k')]||g('pp_band'), det=g('pp_band_detail');
+    function put(el, v){ if(el && v && !el.value) el.value=v; }
+    function setInd(v){
+      if(!v || f.industry.value) return;
+      var names=[].map.call(f.industry.options, function(o){ return o.text; });
+      if(names.indexOf(v)>0) f.industry.value=v; else { f.industry.value='Other'; oth.style.display='block'; put(f.industry_other, v.replace(/^Other:\s*/,'')); }
+    }
+    put(f.name, lead.name); put(f.email, em.indexOf('@')>0 ? em : ''); put(f.phone, lead.phone); setInd(lead.industry);
+    if(band && !f.monthly_revenue.value){ f.monthly_revenue.value=band; if(band==='Under $10k/mo'){ low.style.display='block'; put(f.revenue_detail, det); } }
+    if(g('systems_map_unlocked') && em.indexOf('@')>0) KNOWN=em.toLowerCase();
+    var tel=normPhone(f.phone.value), ind=f.industry.value, rev=f.monthly_revenue.value;
+    if(KNOWN && f.name.value.trim() && tel && ind && (ind!=='Other' || f.industry_other.value.trim()) && C.QUAL_BANDS.indexOf(rev)>=0){
+      var name=f.name.value.trim();
+      L={ name:name, email:KNOWN, tel:tel, ind:(ind==='Other' ? 'Other: '+f.industry_other.value.trim().slice(0,80) : ind), rev:rev, revd:'', first:first(name), sms:false };
+      setFirst(L.first); $('cls-step1').style.display='none'; $('cls-step2').style.display='block';
+      try{ clarity('event','class_prefill_skip'); }catch(x){}
+      return;
+    }
+    var tok=q.get('t');
+    if(tok && tok.length>=20){
+      try{
+        fetch('https://elfcasizjccgjrwgebvv.supabase.co/rest/v1/rpc/map_prefill_get',{ method:'POST',
+          headers:{'apikey':'sb_publishable_01CM_h2wN3ysZN52BcO1Sw_SDAatM00','Content-Type':'application/json'},
+          body:JSON.stringify({p_token:tok}) }).then(function(r){ return r.ok ? r.json() : []; }).then(function(rows){
+          var x=rows && rows[0]; if(!x) return;
+          put(f.name, x.name); put(f.email, x.email); put(f.phone, x.phone);
+          if(x.email) KNOWN=String(x.email).toLowerCase();
+        }).catch(function(){});
+      }catch(x){}
+    }
+  })();
+
   /* ---------- step 1: the Systems Map sign-up */
   function step1(){
     var name=f.name.value.trim(), email=f.email.value.trim().toLowerCase(), ind=f.industry.value, indo=f.industry_other.value.trim(),
@@ -493,7 +535,11 @@ window.CLASS_CONFIG = {
     var now=Math.floor(Date.now()/1000), u=utms(), sms=!!(f.sms_consent && f.sms_consent.checked);
     L={ name:name, email:email, tel:tel, ind:(ind==='Other' ? 'Other: '+indo.slice(0,80) : ind), rev:rev, revd:revd, first:first(name), sms:sms };
     $('c-go1').disabled=true;
-    if(!f._honey.value){
+    if(!f._honey.value && KNOWN && email===KNOWN){
+      /* a map lead we already have (see above): add the class fields only, no second map sign-up */
+      try{ if(window._cio) _cio.identify({ id:email, email:email, class_page_lead:true, class_page_lead_at:now, class_campaign:cut(u.utm_campaign,60), class_content:cut(u.utm_content,60) }); }catch(e){}
+    }
+    else if(!f._honey.value){
       try{ localStorage.setItem('pp_email', email); localStorage.setItem('pp_band', rev); localStorage.setItem('systems_map_unlocked','1'); }catch(e){}
       try{ localStorage.setItem('pp_lead', JSON.stringify({ name:name, phone:tel, industry:(ind==='Other' ? indo : ind) })); }catch(e){}
       try{ clarity('event','systems_map_optin'); }catch(e){}
