@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Analytics 4 (G-Y2JTHK29BD) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y2JTHK29BD"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Y2JTHK29BD');</script>
+<meta name="description" content="Setup files you hand to Claude. From $27.">
+<title>Setup Files · Puja Patel</title>
+<!-- Meta Pixel (dataset "Puja Patel Web") -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1358901016182853');
+fbq('track', 'PageView');
+</script>
+<!-- Link Analyzer: visit + click tracking (assets/visits.js); every card and button has a data-track -->
+<script src="/assets/visits.js" defer></script>
+<style>
+:root{--ground:#EFE8DE;--surface:#FBF7F1;--ink:#2A2320;--ink-soft:#8A7C6E;--line:#DED3C4;--accent:#A24A28;--accent-bright:#B0532F;--on-accent:#FBF7F1;--footer-bg:#392C22}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ground);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:44px 16px 40px}
+.narrow{max-width:640px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-family:Georgia,'Iowan Old Style','Times New Roman',serif;font-size:clamp(34px,7.5vw,48px);line-height:1.1;margin-bottom:12px}
+h2.sec{font-family:Georgia,serif;font-size:clamp(24px,5vw,30px);line-height:1.2;margin:38px 0 6px}
+.lead{font-size:18.5px;max-width:640px;margin-bottom:16px}
+.sub{color:var(--ink-soft);font-size:15.5px;max-width:640px;margin-bottom:18px}
+.tip{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent-bright);border-radius:6px;padding:12px 14px;font-size:15.5px;max-width:640px;margin-bottom:10px}
+.jump{font-size:15px;font-weight:700;color:var(--accent);text-decoration:none}
+.grid{display:grid;gap:16px;grid-template-columns:1fr;margin-top:16px}
+@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.grid.three{grid-template-columns:1fr 1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent-bright);border-radius:8px;padding:20px 18px 18px;display:flex;flex-direction:column}
+.card h3{font-family:Georgia,serif;font-size:21px;line-height:1.2;margin-bottom:6px}
+.card .what{margin-bottom:12px}
+.meta{font-size:14.5px;color:var(--ink-soft);margin-bottom:4px}
+.meta b{color:var(--ink);font-weight:600}
+.card ul{margin:4px 0 10px 20px;font-size:15.5px}
+.buyrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:14px}
+.price{font-family:Georgia,serif;font-size:26px;line-height:1}
+.price small{display:block;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;font-size:13px;color:var(--ink-soft);margin-top:4px}
+.btn{display:inline-block;background:var(--accent-bright);color:var(--on-accent);font-weight:700;font-size:16.5px;padding:13px 20px;border-radius:3px;text-decoration:none;text-align:center}
+.btn:hover{background:var(--accent)}
+.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent-bright)}
+.soon{display:none;font-size:13px;color:var(--ink-soft);margin-top:6px}
+.more{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px 18px;margin-top:16px}
+.more h3{font-family:Georgia,serif;font-size:21px;margin-bottom:6px}
+.more p{margin-bottom:12px}
+.muted{color:var(--ink-soft);font-size:15px;margin-top:12px}
+ol{padding-left:22px} li{margin-bottom:8px}
+.inapp{background:#F7E9DF;border:1px solid #E5C9B6;border-radius:4px;padding:14px 16px;margin-bottom:16px;font-size:16px}
+.inapp p{margin-top:6px}
+.inapp .copy{margin-top:10px;background:var(--ink);color:var(--on-accent);border:0;border-radius:3px;font:700 15px/1 -apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;padding:11px 16px;cursor:pointer}
+.dl{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.btn.add{border:0;cursor:pointer;font-family:inherit}
+.btn.add.on{background:var(--ink)}
+body.has-cart{padding-bottom:150px}
+.cartbar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:3px solid var(--accent-bright);box-shadow:0 -6px 20px rgba(42,35,32,.12);z-index:20}
+.cartin{max-width:1040px;margin:0 auto;padding:10px 16px 12px;display:flex;gap:14px;align-items:center;justify-content:space-between}
+.cartsum{flex:1;min-width:0;font-size:15px}
+.crow{display:flex;justify-content:space-between;gap:10px;line-height:1.45}
+.crow.off{color:var(--accent);font-weight:700}
+.crow.tot{font-family:Georgia,serif;font-size:19px;font-weight:700}
+.nudge{font-size:13px;color:var(--ink-soft)}
+.cartgo{flex:0 0 auto;text-align:right}
+@media(min-width:720px){.cartsum{max-width:360px}}
+.foot{background:var(--footer-bg);color:#A99A8B;font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-top:28px}
+.foot .wrap{padding:24px 16px 28px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Puja Patel · Setup Files</div>
+  <h1>Setup Files</h1>
+  <p class="lead">Each one is a file you hand to Claude. It walks you through the setup, one step at a time, and you talk. Claude does the writing.</p>
+  <p class="tip"><b>Buy more, save more.</b> 2 files: 10% off. 3 or 4 files: 15% off. 5 or more: 20% off. Your cart takes it off for you.</p>
+  <p class="tip"><b>New to this?</b> Start with 1 (a free Claude account) or 3 (Claude Code). Most of the others build on it.</p>
+  <div class="grid">
+<div class="card" data-track="shop-card-starter-kit">
+  <h3>1. Second Brain Starter Kit</h3>
+  <p class="what">Your business in a few text files Claude reads, so you stop explaining it every time.</p>
+  <p class="meta"><b>You need:</b> A free Claude account</p>
+  <p class="meta"><b>Time:</b> About 1 hour</p>
+  <div class="buyrow"><div class="price">$27</div><button type="button" class="btn add" data-add="starter-kit" data-price="2700" data-name="Second Brain Starter Kit" data-track="shop-add-starter-kit">Add to cart</button></div>
+</div>
+<div class="card" data-track="shop-card-voice-extractor">
+  <h3>2. Voice Extractor</h3>
+  <p class="what">Claude learns how you write, so what it drafts sounds like you.</p>
+  <p class="meta"><b>You need:</b> Any Claude account + 3 things you wrote</p>
+  <p class="meta"><b>Time:</b> 15 minutes</p>
+  <div class="buyrow"><div class="price">$27</div><button type="button" class="btn add" data-add="voice-extractor" data-price="2700" data-name="Voice Extractor" data-track="shop-add-voice-extractor">Add to cart</button></div>
+</div>
+<div class="card" data-track="shop-card-claude-md-setup">
+  <h3>3. CLAUDE.md Setup</h3>
+  <p class="what">Your business file. Claude reads it every time, so it already knows your business.</p>
+  <p class="meta"><b>You need:</b> A paid Claude plan + Claude Code</p>
+  <p class="meta"><b>Time:</b> 30 minutes</p>
+  <div class="buyrow"><div class="price">$27</div><button type="button" class="btn add" data-add="claude-md-setup" data-price="2700" data-name="CLAUDE.md Setup" data-track="shop-add-claude-md-setup">Add to cart</button></div>
+</div>
+<div class="card" data-track="shop-card-systems-extractor">
+  <h3>4. Systems Extractor</h3>
+  <p class="what">Scores 29 business systems, then writes your top 3 down, step by step.</p>
+  <p class="meta"><b>You need:</b> Claude Code is best</p>
+  <p class="meta"><b>Time:</b> 30 minutes</p>
+  <div class="buyrow"><div class="price">$27</div><button type="button" class="btn add" data-add="systems-extractor" data-price="2700" data-name="Systems Extractor" data-track="shop-add-systems-extractor">Add to cart</button></div>
+</div>
+<div class="card" data-track="shop-card-content-editing">
+  <h3>5. Content Editing</h3>
+  <p class="what">Claude cuts your video, adds captions, and schedules the post.</p>
+  <p class="meta"><b>You need:</b> A Mac, a paid Claude plan, Claude Code, Metricool</p>
+  <p class="meta"><b>Time:</b> About 70 minutes the first time</p>
+  <div class="buyrow"><div class="price">$77</div><button type="button" class="btn add" data-add="content-editing" data-price="7700" data-name="Content Editing" data-track="shop-add-content-editing">Add to cart</button></div>
+</div>
+<div class="card" data-track="shop-card-judgment-vault">
+  <h3>6. Judgment Extraction Vault</h3>
+  <p class="what">The calls you make in your head, written down as rules your team or Claude can use.</p>
+  <p class="meta"><b>You need:</b> A free Claude account</p>
+  <p class="meta"><b>Time:</b> 5 minutes, then 1 week of notes</p>
+  <div class="buyrow"><div class="price">$47</div><button type="button" class="btn add" data-add="judgment-vault" data-price="4700" data-name="Judgment Extraction Vault" data-track="shop-add-judgment-vault">Add to cart</button></div>
+</div>
+<div class="card" data-track="shop-card-decisions-with-data">
+  <h3>7. Decisions with Data</h3>
+  <p class="what">Your real numbers before a big call, like which clients really pay you best.</p>
+  <p class="meta"><b>You need:</b> Claude Code + your payment tools connected</p>
+  <p class="meta"><b>Time:</b> Depends on your tools</p>
+  <div class="buyrow"><div class="price">$47</div><button type="button" class="btn add" data-add="decisions-with-data" data-price="4700" data-name="Decisions with Data" data-track="shop-add-decisions-with-data">Add to cart</button></div>
+</div>
+<div class="card" data-track="shop-card-data-visualization">
+  <h3>8. Data Visualization</h3>
+  <p class="what">“Am I on track this month?” on one screen.</p>
+  <p class="meta"><b>You need:</b> Claude Code + the tool that holds your numbers</p>
+  <p class="meta"><b>Time:</b> Depends on your tools</p>
+  <div class="buyrow"><div class="price">$27</div><button type="button" class="btn add" data-add="data-visualization" data-price="2700" data-name="Data Visualization" data-track="shop-add-data-visualization">Add to cart</button></div>
+</div>
+<div class="card" data-track="shop-card-command-center">
+  <h3>9. Command Center</h3>
+  <p class="what">Your whole business on one page: offers, clients, pipeline, tasks.</p>
+  <p class="meta"><b>You need:</b> Claude Code + your tools connected</p>
+  <p class="meta"><b>Time:</b> Depends on your tools</p>
+  <div class="buyrow"><div class="price">$77</div><button type="button" class="btn add" data-add="command-center" data-price="7700" data-name="Command Center" data-track="shop-add-command-center">Add to cart</button></div>
+</div>
+<div class="card" data-track="shop-card-telegram-assistant">
+  <h3>10. Telegram Assistant</h3>
+  <p class="what">A bot that texts you what you need, when you need it, and saves links you send it.</p>
+  <p class="meta"><b>You need:</b> Telegram, a paid Claude plan, Python, Mac or Windows</p>
+  <p class="meta"><b>Time:</b> About 25 minutes</p>
+  <div class="buyrow"><div class="price">$77</div><button type="button" class="btn add" data-add="telegram-assistant" data-price="7700" data-name="Telegram Assistant" data-track="shop-add-telegram-assistant">Add to cart</button></div>
+</div>
+<div class="card" data-track="shop-card-simple-crm">
+  <h3>11. Simple CRM</h3>
+  <p class="what">One list of everyone you work with. Claude keeps it up to date.</p>
+  <p class="meta"><b>You need:</b> Claude Code + a free Supabase account</p>
+  <p class="meta"><b>Time:</b> 9 short parts, stop any time</p>
+  <div class="buyrow"><div class="price">$27</div><button type="button" class="btn add" data-add="simple-crm" data-price="2700" data-name="Simple CRM" data-track="shop-add-simple-crm">Add to cart</button></div>
+</div>
+  </div>
+  <div class="grid">
+    <div class="more" data-track="shop-card-live-setup">
+      <h3>Rather do it with me?</h3>
+      <p>In the live setup, I set up your second brain with you in a small group. The Foundation files come with it.</p>
+      <a class="btn ghost" href="/live-setup/" data-track="shop-to-live-setup">See the live setup &rarr;</a>
+    </div>
+    <div class="more" data-track="shop-card-sbm">
+      <h3>Want my help every month?</h3>
+      <p>The Second Brain Method is where I help you build it and keep it running. $250 a month.</p>
+      <a class="btn ghost" href="/second-brain-method/" data-track="shop-to-sbm">See the Second Brain Method &rarr;</a>
+    </div>
+  </div>
+  <p class="muted">After you pay, you go straight to your download. Unzip it and open START HERE first.</p>
+</div>
+<div class="foot"><div class="wrap">Puja Patel · Setup Files</div></div>
+<div class="cartbar" id="cartbar" hidden>
+  <div class="cartin">
+    <div class="cartsum">
+      <div class="crow"><span id="c-count">0 files</span><span id="c-sub">$0</span></div>
+      <div class="crow off" id="c-offrow"><span id="c-pct">0% off</span><span id="c-off">-$0</span></div>
+      <div class="crow tot"><span>Total</span><span id="c-tot">$0</span></div>
+      <div class="nudge" id="c-nudge"></div>
+    </div>
+    <div class="cartgo">
+      <a class="btn" href="#" data-checkout data-track="shop-checkout">Checkout &rarr;</a>
+      <p class="soon" id="c-soon">Checkout isn't live yet.</p>
+    </div>
+  </div>
+</div>
+<script>
+/* ppShopEmail() = the email the map saved (or the Customer.io cookie), so Stripe prefills it. The cart uses it. */
+window.ppShopEmail=function(){
+  var em=''; try{ em=localStorage.getItem('pp_email')||''; }catch(x){}
+  if(em.indexOf('@')<1){ try{ var m=document.cookie.match(/(?:^|;\s*)_cioid=([^;]+)/); em=m?decodeURIComponent(m[1]):''; }catch(x){ em=''; } }
+  return em.indexOf('@')>0?em:'';
+};
+</script>
+<script>
+/* Cart (Puja Dec 3 ~7:05 PM: "build the cart"). Kept in localStorage. Each file's own price (data-price, cents);
+   tiers on the whole cart by number of files: 2 files 10% off, 3-4 15%, 5+ 20%.
+   This math is for showing only: the server makes the Stripe Checkout Session from its own prices and tiers. */
+(function(){
+  var KEY='pp_cart', ENDPOINT='https://elfcasizjccgjrwgebvv.supabase.co/functions/v1/shop-checkout/checkout';
+  var btns=[].slice.call(document.querySelectorAll('[data-add]')), known={};
+  btns.forEach(function(b){ known[b.getAttribute('data-add')]=+b.getAttribute('data-price')||0; });
+  function load(){ try{ var v=JSON.parse(localStorage.getItem(KEY)||'[]'); if(!Array.isArray(v)) return [];
+    var out=[]; v.forEach(function(s){ if(known[s] && out.indexOf(s)<0) out.push(s); }); return out; }catch(x){ return []; } }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(cart)); }catch(x){} }
+  function pct(n){ return n>=5?20:(n>=3?15:(n===2?10:0)); }
+  function money(c){ return '$'+(c%100?(c/100).toFixed(2):String(c/100)); }
+  var cart=load();
+  function render(){
+    btns.forEach(function(b){ var on=cart.indexOf(b.getAttribute('data-add'))>=0; b.textContent=on?'In cart \u2713':'Add to cart'; b.classList.toggle('on',on); });
+    var n=cart.length, bar=document.getElementById('cartbar');
+    bar.hidden=!n; document.body.classList.toggle('has-cart', !!n);
+    if(!n) return;
+    var sub=0; cart.forEach(function(s){ sub+=known[s]; });
+    var p=pct(n), off=Math.round(sub*p/100);
+    document.getElementById('c-count').textContent=n+(n===1?' file':' files');
+    document.getElementById('c-sub').textContent=money(sub);
+    document.getElementById('c-offrow').style.display=p?'flex':'none';
+    document.getElementById('c-pct').textContent=p+'% off';
+    document.getElementById('c-off').textContent='-'+money(off);
+    document.getElementById('c-tot').textContent=money(sub-off);
+    document.getElementById('c-nudge').textContent = n===1?'Add 1 more file for 10% off':(n===2?'Add 1 more for 15% off':(n<5?'Add '+(5-n)+' more for 20% off':'Best price: 20% off'));
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ var s=b.getAttribute('data-add'), i=cart.indexOf(s);
+    if(i>=0) cart.splice(i,1); else cart.push(s); save(); render(); }); });
+  document.querySelector('[data-checkout]').addEventListener('click', function(e){
+    e.preventDefault();
+    if(!ENDPOINT){ document.getElementById('c-soon').style.display='block'; return; }
+    var a=this; if(a.getAttribute('data-busy')) return; a.setAttribute('data-busy','1'); a.textContent='One moment...';
+    try{ fbq('track','InitiateCheckout',{num_items:cart.length, currency:'USD', content_name:'setup_files_cart'}); }catch(x){}
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:cart, email:window.ppShopEmail?ppShopEmail():''})})
+      .then(function(r){ return r.json(); }).then(function(d){ if(d && d.url) location.href=d.url; else throw 0; })
+      .catch(function(){ a.removeAttribute('data-busy'); a.innerHTML='Checkout &rarr;'; alert('Checkout did not open. Please try again.'); });
+  });
+  render();
+})();
+</script>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","xni1glpbqz");</script>
+</body>
+</html>

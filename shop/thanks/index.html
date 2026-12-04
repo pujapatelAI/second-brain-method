@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Analytics 4 (G-Y2JTHK29BD) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y2JTHK29BD"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Y2JTHK29BD');</script>
+<meta name="robots" content="noindex, nofollow">
+<title>Your Setup Files · Puja Patel</title>
+<!-- Meta Pixel (dataset "Puja Patel Web") -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1358901016182853');
+fbq('track', 'PageView');
+</script>
+<!-- Link Analyzer: visit + click tracking (assets/visits.js); every card and button has a data-track -->
+<script src="/assets/visits.js" defer></script>
+<style>
+:root{--ground:#EFE8DE;--surface:#FBF7F1;--ink:#2A2320;--ink-soft:#8A7C6E;--line:#DED3C4;--accent:#A24A28;--accent-bright:#B0532F;--on-accent:#FBF7F1;--footer-bg:#392C22}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ground);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:44px 16px 40px}
+.narrow{max-width:640px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-family:Georgia,'Iowan Old Style','Times New Roman',serif;font-size:clamp(34px,7.5vw,48px);line-height:1.1;margin-bottom:12px}
+h2.sec{font-family:Georgia,serif;font-size:clamp(24px,5vw,30px);line-height:1.2;margin:38px 0 6px}
+.lead{font-size:18.5px;max-width:640px;margin-bottom:16px}
+.sub{color:var(--ink-soft);font-size:15.5px;max-width:640px;margin-bottom:18px}
+.tip{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent-bright);border-radius:6px;padding:12px 14px;font-size:15.5px;max-width:640px;margin-bottom:10px}
+.jump{font-size:15px;font-weight:700;color:var(--accent);text-decoration:none}
+.grid{display:grid;gap:16px;grid-template-columns:1fr;margin-top:16px}
+@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.grid.three{grid-template-columns:1fr 1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent-bright);border-radius:8px;padding:20px 18px 18px;display:flex;flex-direction:column}
+.card h3{font-family:Georgia,serif;font-size:21px;line-height:1.2;margin-bottom:6px}
+.card .what{margin-bottom:12px}
+.meta{font-size:14.5px;color:var(--ink-soft);margin-bottom:4px}
+.meta b{color:var(--ink);font-weight:600}
+.card ul{margin:4px 0 10px 20px;font-size:15.5px}
+.buyrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:14px}
+.price{font-family:Georgia,serif;font-size:26px;line-height:1}
+.price small{display:block;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;font-size:13px;color:var(--ink-soft);margin-top:4px}
+.btn{display:inline-block;background:var(--accent-bright);color:var(--on-accent);font-weight:700;font-size:16.5px;padding:13px 20px;border-radius:3px;text-decoration:none;text-align:center}
+.btn:hover{background:var(--accent)}
+.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent-bright)}
+.soon{display:none;font-size:13px;color:var(--ink-soft);margin-top:6px}
+.more{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px 18px;margin-top:16px}
+.more h3{font-family:Georgia,serif;font-size:21px;margin-bottom:6px}
+.more p{margin-bottom:12px}
+.muted{color:var(--ink-soft);font-size:15px;margin-top:12px}
+ol{padding-left:22px} li{margin-bottom:8px}
+.inapp{background:#F7E9DF;border:1px solid #E5C9B6;border-radius:4px;padding:14px 16px;margin-bottom:16px;font-size:16px}
+.inapp p{margin-top:6px}
+.inapp .copy{margin-top:10px;background:var(--ink);color:var(--on-accent);border:0;border-radius:3px;font:700 15px/1 -apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;padding:11px 16px;cursor:pointer}
+.dl{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.btn.add{border:0;cursor:pointer;font-family:inherit}
+.btn.add.on{background:var(--ink)}
+body.has-cart{padding-bottom:150px}
+.cartbar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:3px solid var(--accent-bright);box-shadow:0 -6px 20px rgba(42,35,32,.12);z-index:20}
+.cartin{max-width:1040px;margin:0 auto;padding:10px 16px 12px;display:flex;gap:14px;align-items:center;justify-content:space-between}
+.cartsum{flex:1;min-width:0;font-size:15px}
+.crow{display:flex;justify-content:space-between;gap:10px;line-height:1.45}
+.crow.off{color:var(--accent);font-weight:700}
+.crow.tot{font-family:Georgia,serif;font-size:19px;font-weight:700}
+.nudge{font-size:13px;color:var(--ink-soft)}
+.cartgo{flex:0 0 auto;text-align:right}
+@media(min-width:720px){.cartsum{max-width:360px}}
+.foot{background:var(--footer-bg);color:#A99A8B;font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-top:28px}
+.foot .wrap{padding:24px 16px 28px}
+</style>
+</head>
+<body>
+<div class="wrap narrow">
+  <div class="eyebrow">Puja Patel · Setup Files</div>
+  <h1 id="t-h1">One moment...</h1>
+  <p class="lead" id="t-lead">Getting your files.</p>
+  <div class="card">
+    <h3>1. Download</h3>
+    <div class="inapp" id="inapp" hidden>
+      <b>You're in <span data-inapp-app>this app</span>'s browser, and it can't download files.</b>
+      <p>Tap <b>&bull;&bull;&bull;</b> at the top right and choose the option to open in your browser. Or copy this page's link and paste it into Safari or Chrome.</p>
+      <button type="button" class="copy" data-copy-link data-track="copy-thanks-link">Copy link</button>
+    </div>
+    <div class="dl" id="t-dl"></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>2. How to start</h3>
+    <ol>
+      <li>Unzip it and open START HERE first.</li>
+      <li>You hand the file to Claude and type "start." Claude asks one question at a time.</li>
+      <li>Stuck? Ask in Systems Club. I answer on weekdays.</li>
+    </ol>
+  </div>
+  <p class="muted"><a class="jump" href="/shop/" data-track="thanks-to-shop">See all setup files &rarr;</a></p>
+</div>
+<script>
+/* In-app browsers (Instagram, Facebook, TikTok...) can't download: say so, and copy this page's own link
+   (it carries the session id, so it opens the same order in Safari or Chrome). */
+(function(){
+  var ua=navigator.userAgent||"", apps=[[/Instagram/i,"Instagram"],[/FBAN|FBAV|FB_IAB|FBIOS|FB4A/i,"Facebook"],[/Messenger/i,"Messenger"],
+    [/musical_ly|Bytedance|TikTok/i,"TikTok"],[/LinkedInApp/i,"LinkedIn"],[/Snapchat/i,"Snapchat"],[/Pinterest/i,"Pinterest"]], app=null;
+  for(var i=0;i<apps.length;i++) if(apps[i][0].test(ua)){ app=apps[i][1]; break; }
+  if(!app && /[?&]inapp=1/.test(location.search)) app="Facebook";
+  if(!app) return;
+  var box=document.getElementById("inapp"); box.hidden=false; box.querySelector("[data-inapp-app]").textContent=app;
+  var btn=box.querySelector("[data-copy-link]"), url=location.href;
+  btn.addEventListener("click", function(){ var done=function(){ btn.textContent="Copied. Now paste it into Safari or Chrome"; };
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done,function(){prompt("Copy this link:",url);});
+    else prompt("Copy this link:",url); });
+})();
+</script>
+<script>
+/* The order: ask the shop-checkout function which files this Stripe Checkout Session paid for. It answers only for
+   a paid Setup Files session, and the same way on every visit, so this page can be bookmarked.
+   Meta Purchase fires once per session id (eventID cs-<id>, same as the server-side send), with the server's total. */
+(function(){
+  var ORDER='https://elfcasizjccgjrwgebvv.supabase.co/functions/v1/shop-checkout/order', ZIP=location.origin+'/setup-files/', tries=0;
+  var h1=document.getElementById('t-h1'), lead=document.getElementById('t-lead'), dl=document.getElementById('t-dl');
+  var sid=(location.search.match(/[?&]session_id=(cs_(?:test|live)_[A-Za-z0-9]+)/)||[])[1];
+  function say(a,b){ h1.textContent=a; lead.textContent=b; }
+  function fail(){ say("We couldn't load your files.", "Refresh this page. If it still doesn't work, email info@puja-patel.com with your Stripe receipt and I'll send them."); }
+  if(!ORDER){ say("you're in.", "Checkout isn't live yet, so there's no order to show here."); return; }
+  if(!sid){ say("We couldn't find your order.", "This link is missing its order number. Email info@puja-patel.com with your Stripe receipt and I'll send your files."); return; }
+  function show(d){
+    var got=[];
+    dl.innerHTML='';
+    d.files.forEach(function(f){
+      if(!f || typeof f.url!=='string' || f.url.indexOf(ZIP)!==0) return;
+      var a=document.createElement('a'); a.className='btn'; a.href=f.url; a.setAttribute('download','');
+      a.setAttribute('data-track','download-'+String(f.slug).replace(/[^a-z0-9-]/g,''));
+      a.textContent='Download '+String(f.name)+' \u2192'; dl.appendChild(a); got.push(String(f.slug));
+    });
+    if(!got.length) return fail();
+    var one=got.length===1;
+    say("you're in.", 'Your '+(one?'file is':'files are')+' ready. Download '+(one?'it':'them')+' now. Bookmark this page to download again.');
+    try{ var c=JSON.parse(localStorage.getItem('pp_cart')||'[]');
+      if(Array.isArray(c)) localStorage.setItem('pp_cart', JSON.stringify(c.filter(function(s){ return got.indexOf(s)<0; }))); }catch(x){}
+    var k='pp_purchase_'+sid, seen=false;
+    try{ seen=!!localStorage.getItem(k); localStorage.setItem(k,'1'); }
+    catch(x){ try{ seen=!!sessionStorage.getItem(k); sessionStorage.setItem(k,'1'); }catch(y){} }
+    if(!seen){ try{ fbq('track','Purchase',{value:(+d.amount_total||0)/100, currency:String(d.currency||'usd').toUpperCase(),
+      content_name:'setup_files_shop', content_ids:got, num_items:got.length}, {eventID:'cs-'+sid}); }catch(x){} }
+  }
+  function load(){
+    fetch(ORDER+'?session_id='+encodeURIComponent(sid))
+      .then(function(r){ return r.json().then(function(d){ return {s:r.status, d:d}; }); })
+      .then(function(x){
+        if(x.s===200 && x.d && x.d.files && x.d.files.length) return show(x.d);
+        if(x.s===409 && tries<6){ tries++; say('One moment...', 'Your payment is still going through.'); setTimeout(load, 3000); return; }
+        if(x.s===409) return say('Your payment is still going through.', 'Bookmark this page and open it again in a few minutes. Your files show here once it clears.');
+        fail();
+      })
+      .catch(function(){ if(tries<2){ tries++; setTimeout(load, 2000); return; } fail(); });
+  }
+  load();
+})();
+</script>
+<div class="foot"><div class="wrap">Puja Patel · Setup Files</div></div>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","xni1glpbqz");</script>
+</body>
+</html>
