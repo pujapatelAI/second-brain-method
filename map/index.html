@@ -2226,5 +2226,85 @@ s.parentNode.insertBefore(t,s)})();
 })();
 </script>
 <!-- /CLUB-CARD-v1 -->
+<!-- MAP-SHOP-v1 -->
+<style>
+/* "Shop my digital products" under the map (Alex 4, Thu Dec 3 2026). Only the script below adds the section. */
+#pp-map-shop{max-width:730px;margin:0 0 40px}
+#pp-map-shop h2{font-family:Georgia,serif;font-size:22px;line-height:1.2;margin-bottom:6px}
+#pp-map-shop .ms-line{color:var(--ink-soft);font-size:16px;margin-bottom:14px}
+#pp-map-shop .ms-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+#pp-map-shop a.ms-card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 14px 12px;color:var(--ink);text-decoration:none}
+#pp-map-shop a.ms-card:hover{border-color:var(--accent)}
+#pp-map-shop .ms-name{display:block;font-weight:700;font-size:16px;line-height:1.3;margin-bottom:4px}
+#pp-map-shop .ms-one{display:block;flex:1;font-size:14.5px;line-height:1.45;color:var(--ink-soft);margin-bottom:10px}
+#pp-map-shop .ms-price{display:block;font-weight:700;font-size:15.5px;color:var(--accent)}
+#pp-map-shop a.ms-all{font-weight:700;font-size:15.5px;color:var(--accent)}
+@media(max-width:640px){#pp-map-shop .ms-cards{grid-template-columns:1fr}}
+</style>
+<script>
+/* Shop section under the map for SBM-size sign-ups (Alex 4, Thu Dec 3 2026; Puja yes Dec 3 via the HUB).
+   Who: the sign-up answered "Under $10k/mo" + "$5k to $10k/mo", or $10k to $50k a month. Nobody else.
+   Where: under the map, right after the bottom $77 box. Not a popup. The $77, VIP and club card screens come first.
+   Same browser later (map unlocked): shows if this browser signed up in that band, or if pp_band says $10k to $50k
+   (older sign-ups and ?k=m2/m3/m4 links). A later sign-up outside the band, or a $50k+ pp_band, takes it away.
+   Prices: the live shop catalog (Dec 3). Taps: map-shop-shown (once per browser, when it scrolls into view) / map-shop-click. */
+(function(){
+  var IN=['$10k to $15k/mo','$15k to $30k/mo','$30k to $50k/mo'];
+  var OUT=['$50k to $75k/mo','$75k to $250k/mo','$250k to $500k/mo','$500k+/mo'];
+  var FLAG='pp_map_shop', SEEN='pp_map_shop_seen', SHOP='https://puja-patel.com/shop/';
+  var Q='utm_source=map&amp;utm_medium=site&amp;utm_campaign=map_shop';
+  var FILES=[
+    ['starter-kit','Second Brain Starter Kit','Your business in a few text files Claude reads, so you stop explaining it every time.','$27'],
+    ['simple-crm','Simple CRM','One list of everyone you work with. Claude keeps it up to date. Needs Claude Code and a free Supabase account.','$27'],
+    ['judgment-vault','Judgment Extraction Vault','The calls you make in your head, written down as rules your team or Claude can use.','$47']];
+  function get(k){ try{ return localStorage.getItem(k); }catch(x){ return null; } }
+  function set(k,v){ try{ if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(x){} }
+  function fitForm(){
+    var r=(document.getElementById('g-rev')||{}).value||'', d=(document.getElementById('g-rev-detail')||{}).value||'';
+    return (r==='Under $10k/mo' && d==='$5k to $10k/mo') || IN.indexOf(r)>=0;
+  }
+  function mark(t){
+    try{ var m=document.createElement('span'); m.setAttribute('data-track',t); m.style.display='none';
+      document.body.appendChild(m); m.dispatchEvent(new MouseEvent('click',{bubbles:true})); document.body.removeChild(m); }catch(x){}
+  }
+  function hide(){ var n=document.getElementById('pp-map-shop'); if(n) n.parentNode.removeChild(n); }
+  function watch(n){
+    if(get(SEEN) || !window.IntersectionObserver) return;
+    var io=new IntersectionObserver(function(es){ es.forEach(function(en){
+      var oto=document.getElementById('oto');
+      if(!en.isIntersecting || (oto && !oto.hidden) || get(SEEN)) return;   /* only counts once the screen on top is closed */
+      io.disconnect(); set(SEEN,'1'); mark('map-shop-shown');
+      try{ clarity('event','map_shop_shown'); }catch(x){}
+    }); },{threshold:[0.3]});
+    io.observe(n);
+  }
+  function show(){
+    if(document.getElementById('pp-map-shop')) return;
+    var cta=document.querySelector('.wrap .cta'); if(!cta) return;
+    var h='<h2>Shop my digital products</h2>'+
+      '<p class="ms-line">Rather build it yourself? Grab a setup file and hand it to Claude.</p><div class="ms-cards">';
+    FILES.forEach(function(f){
+      h+='<a class="ms-card" href="'+SHOP+f[0]+'/?'+Q+'&amp;utm_content='+f[0]+'" data-track="map-shop-click">'+
+        '<span class="ms-name">'+f[1]+'</span><span class="ms-one">'+f[2]+'</span><span class="ms-price">'+f[3]+'</span></a>';
+    });
+    h+='</div><a class="ms-all" href="'+SHOP+'?'+Q+'" data-track="map-shop-click">See all setup files &rarr;</a>';
+    var n=document.createElement('div'); n.id='pp-map-shop'; n.innerHTML=h;
+    cta.insertAdjacentElement('afterend', n);
+    watch(n);
+  }
+  try{
+    /* right after a real sign-up: the page calls ppLiveScreen once the map unlocks */
+    var _ls=window.ppLiveScreen;
+    window.ppLiveScreen=function(r, j){
+      try{ if(_ls) _ls(r, j); }catch(x){}
+      try{ if(fitForm()){ set(FLAG,'1'); show(); } else { set(FLAG,null); hide(); } }catch(x){}
+    };
+    /* a later visit on the same browser, map already unlocked */
+    var b=get('pp_band')||'';
+    if(get('systems_map_unlocked') && OUT.indexOf(b)<0 && (get(FLAG)==='1' || IN.indexOf(b)>=0)) show();
+  }catch(x){}
+})();
+</script>
+<!-- /MAP-SHOP-v1 -->
 </body>
 </html>
