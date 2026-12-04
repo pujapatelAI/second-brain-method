@@ -297,6 +297,15 @@ body.noscroll{overflow:hidden}
 .inapp .copy{margin-top:10px;background:var(--ink);color:var(--on-accent);border:0;border-radius:6px;font:700 15px/1 var(--sans);padding:11px 16px}
 .panel ol{padding-left:22px}.panel li{margin-bottom:8px}
 .loading{color:var(--ink-soft);font-size:15px}
+.next .nx{display:grid;grid-template-columns:72px 1fr;gap:14px 16px;align-items:center}
+.next .nx-pv{display:block;width:72px;text-decoration:none}
+.next h3{font-size:22px;margin-bottom:4px}
+.next h3 a{text-decoration:none}
+.next .nx-tx p{font-size:15.5px;color:#3d332d;line-height:1.45}
+.next .nx-buy{grid-column:1 / -1;display:flex;align-items:center;gap:12px}
+.next .nx-buy b{font-family:var(--serif);font-weight:normal;font-size:26px;margin-right:auto}
+@media(min-width:640px){.next .nx{grid-template-columns:88px 1fr auto;gap:12px 20px}.next .nx-pv{width:88px}
+.next .nx-buy{grid-column:auto;flex-direction:column;align-items:flex-end;gap:8px}.next .nx-buy b{margin-right:0}}
 </style>
 </head>
 <body class="page-thanks">
@@ -331,6 +340,7 @@ body.noscroll{overflow:hidden}
       <li>Stuck? Ask in Systems Club. I answer on weekdays.</li>
     </ol>
   </section>
+  <section class="panel next" id="t-next" hidden></section>
   <p><a class="btn ghost" href="/shop/" data-track="store-thanks-to-shop">&larr; Back to all setup files</a></p>
 </div></main>
 <footer class="foot"><div class="wrap">
@@ -498,7 +508,7 @@ window.ppShopEmail=function(){
 /* The order: ask the shop-checkout function which files this Stripe Checkout Session paid for (GET /order).
    Meta Purchase fires once per session id (eventID cs-<id>), with the server's total. */
 (function(){
-  var ORDER='https://elfcasizjccgjrwgebvv.supabase.co/functions/v1/shop-checkout/order', BASES=["https://puja-patel.com"], DLICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>', tries=0;
+  var ORDER='https://elfcasizjccgjrwgebvv.supabase.co/functions/v1/shop-checkout/order', BASES=["https://puja-patel.com"], DLICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>', NEXT={"starter-kit": {"name": "Second Brain Starter Kit", "line": "Your business in a few text files Claude reads, so you stop explaining it every time.", "price": 27, "pairs": ["judgment-vault", "voice-extractor", "claude-md-setup"]}, "voice-extractor": {"name": "Voice Extractor", "line": "Claude learns how you write, so what it drafts sounds like you.", "price": 27, "pairs": ["claude-md-setup", "content-editing", "starter-kit"]}, "claude-md-setup": {"name": "CLAUDE.md Setup", "line": "Your business file. Claude reads it every time, so it already knows your business.", "price": 27, "pairs": ["voice-extractor", "systems-extractor", "simple-crm"]}, "systems-extractor": {"name": "Systems Extractor", "line": "Scores 29 business systems, then writes your top 3 down, step by step.", "price": 27, "pairs": ["claude-md-setup", "judgment-vault", "voice-extractor"]}, "content-editing": {"name": "Content Editing", "line": "Claude cuts your video, adds captions, and schedules the post.", "price": 77, "pairs": ["claude-md-setup", "voice-extractor", "telegram-assistant"]}, "judgment-vault": {"name": "Judgment Extraction Vault", "line": "The calls you make in your head, written down as rules your team or Claude can use.", "price": 47, "pairs": ["starter-kit", "systems-extractor", "claude-md-setup"]}, "decisions-with-data": {"name": "Decisions with Data", "line": "Your real numbers before a big call, like which clients really pay you best.", "price": 47, "pairs": ["claude-md-setup", "data-visualization", "command-center"]}, "data-visualization": {"name": "Data Visualization", "line": "“Am I on track this month?” on one screen.", "price": 27, "pairs": ["decisions-with-data", "claude-md-setup", "command-center"]}, "command-center": {"name": "Command Center", "line": "Your whole business on one page: offers, clients, pipeline, tasks.", "price": 77, "pairs": ["claude-md-setup", "data-visualization", "decisions-with-data"]}, "telegram-assistant": {"name": "Telegram Assistant", "line": "A bot that texts you what you need, when you need it, and saves links you send it.", "price": 77, "pairs": ["claude-md-setup", "content-editing", "simple-crm"]}, "simple-crm": {"name": "Simple CRM", "line": "One list of everyone you work with. Claude keeps it up to date.", "price": 27, "pairs": ["claude-md-setup", "telegram-assistant", "decisions-with-data"]}}, tries=0;
   var h1=document.getElementById('t-h1'), lead=document.getElementById('t-lead'), dl=document.getElementById('t-dl');
   var sid=(location.search.match(/[?&]session_id=(cs_(?:test|live)_[A-Za-z0-9]+)/)||[])[1];
   var NOTFOUND="We couldn't find your order.", NOTFOUND2="Check your email receipt or ask in Systems Club.";
@@ -528,6 +538,27 @@ window.ppShopEmail=function(){
     catch(x){ try{ seen=!!sessionStorage.getItem(k); sessionStorage.setItem(k,'1'); }catch(y){} }
     if(!seen){ try{ fbq('track','Purchase',{value:(+d.amount_total||0)/100, currency:String(d.currency||'usd').toUpperCase(),
       content_name:'setup_files_shop', content_ids:got, num_items:got.length}, {eventID:'cs-'+sid}); }catch(x){} }
+    try{ next(got); }catch(x){}
+  }
+  /* Next step: ONE card, "Pairs well with what you got". It is the first file in the first bought file's
+     "Pairs well with" list that isn't in this order. Nothing left = no card. No discount or cart-tier lines. */
+  function next(got){
+    var box=document.getElementById('t-next'), from=null, pick=null, i;
+    box.hidden=true; box.innerHTML='';
+    for(i=0;i<got.length;i++){ if(NEXT[got[i]]){ from=got[i]; break; } }
+    if(!from) return;
+    for(i=0;i<NEXT[from].pairs.length;i++){ var s=NEXT[from].pairs[i]; if(got.indexOf(s)<0 && NEXT[s]){ pick=s; break; } }
+    if(!pick) return;
+    var p=NEXT[pick], url='/shop/'+pick+'/?utm_source=thanks&utm_medium=site&utm_campaign=next_step',
+        tr=' href="'+url+'" data-track="store-thanks-next-'+pick+'"', t=document.querySelector('template#pv-'+pick);
+    box.innerHTML='<h2>Pairs well with what you got</h2><div class="nx">'
+      +'<a class="nx-pv"'+tr+' tabindex="-1" aria-hidden="true">'+(t?t.innerHTML:'')+'</a>'
+      +'<div class="nx-tx"><h3><a'+tr+'></a></h3><p></p></div>'
+      +'<div class="nx-buy"><b></b><a class="btn"'+tr+'>See what\'s inside &rarr;</a></div></div>';
+    box.querySelector('h3 a').textContent=p.name;
+    box.querySelector('.nx-tx p').textContent=p.line;
+    box.querySelector('.nx-buy b').textContent='$'+p.price;
+    box.hidden=false;
   }
   function load(){
     fetch(ORDER+'?session_id='+encodeURIComponent(sid))
