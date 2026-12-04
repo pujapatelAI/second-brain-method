@@ -5,7 +5,7 @@
    "code": "n20",
    "day": "Fri Nov 20",
    "time": "11am ET",
-   "left": 3,
+   "left": 8,
    "selling": false,
    "until_ms": 1795185059999,
    "hidden_until_ms": 1795190400000
@@ -14,7 +14,7 @@
    "code": "n23",
    "day": "Mon Nov 23",
    "time": "2pm ET",
-   "left": 4,
+   "left": 9,
    "selling": false,
    "until_ms": 1795388459999,
    "hidden_until_ms": 1795460400000
@@ -23,7 +23,7 @@
    "code": "n30",
    "day": "Mon Nov 30",
    "time": "4pm ET",
-   "left": 5,
+   "left": 10,
    "selling": false,
    "until_ms": 1795841999999
   },
@@ -40,7 +40,7 @@
    "code": "d21",
    "day": "Mon Dec 21",
    "time": "2pm ET",
-   "left": 5,
+   "left": 10,
    "selling": true,
    "until_ms": 1797656399999
   }
