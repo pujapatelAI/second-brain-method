@@ -21,7 +21,7 @@ fbq('track', 'PageView');
 /* Purchase, once per session. The payment link adds ?v=77 or ?v=147; anything else counts as 77.
    The Meta custom conversion "Live setup purchase" = Purchase on a URL containing /live-setup/thanks. */
 try{
-  var v = /[?&]v=147\b/.test(location.search) ? 147 : 77;
+  var v = /[?&]v=147\b/.test(location.search) ? 147 : /[?&]v=57\b/.test(location.search) ? 57 : /[?&]v=47\b/.test(location.search) ? 47 : 77;  /* Dec 4: $57 + $47 club member links */
   if(!sessionStorage.getItem('ls_purchase_fired')){
     sessionStorage.setItem('ls_purchase_fired','1');
     /* eventID = 'cs-' + Stripe checkout session; matches the server-side copy (apps/command/meta_capi_purchases.py). */
