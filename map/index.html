@@ -2195,7 +2195,7 @@ s.parentNode.insertBefore(t,s)})();
     var r=(document.getElementById('g-rev')||{}).value||'', d=(document.getElementById('g-rev-detail')||{}).value||'';
     if(!r || r==='$250k to $500k/mo' || r==='$500k+/mo') return false;
     if(r==='Under $10k/mo') return d==='$5k to $10k/mo';
-    return true;
+    return r==='$10k to $15k/mo' || r==='$15k to $30k/mo' || r==='$30k to $50k/mo';   /* SBM leads only = $5K-$50K (Puja Dec 3) */
   }
   function mark(t){
     try{ var m=document.createElement('span'); m.setAttribute('data-track',t); m.style.display='none';
