@@ -2219,51 +2219,112 @@ s.parentNode.insertBefore(t,s)})();
   var _ls=window.ppLiveScreen; window.ppLiveScreen=function(r, j){ _ls(r, j); seats(); };
 })();
 </script>
-<!-- CLUB-CARD-v1 -->
+<!-- CLUB-CARD-v2 -->
 <script>
-/* Systems Club card after "no thanks" (Alex 3, Thu Dec 3 2026; goes live only on Puja's yes).
-   A $5K+/mo sign-up (not $250K+) who taps "no thanks" on the $77 screen or the VIP screen sees one more card: the free
-   Systems Club invite (her welcome-email words). The $77 and VIP screens don't change and still come first.
-   Shown once per browser, only through Thu Dec 31 2026 (ET). Taps: map-club-card-shown / -join / -no-thanks. */
+/* Systems Club card after "no thanks" (Alex 3, Thu Dec 3 2026; v2 Alex 5, Fri Dec 4 2026: Puja's club plan, fixes 2 + 4).
+   A $5K-$50K/mo sign-up who taps "no thanks" on the $77 screen (or the VIP screen) sees one more card: the free Systems Club
+   invite. The $77 and VIP screens don't change and still come first (Puja Dec 4: "$77 first, club after a no").
+   FIX 2 (test): /assets/ab.json t5.b = share of these people who get card B (new words, Circle's password help shown AFTER the
+   tap instead of before). 0, missing or broken file = everyone gets card A (the Dec 3 card, unchanged). ?abc=a or ?abc=b forces
+   an arm (testing). A visitor keeps their arm. Taps: A = map-club-card-shown / -join / -no-thanks (as before);
+   B = map-club-card-shown-b / -join-b / -no-thanks-b.
+   FIX 4: /assets/ab.json club_return.on = true shows the card ONE more time when a $5K-$50K lead who said no comes back to
+   their map: map unlocked in this browser, 60+ minutes after their first card or their sign-up, never tapped Join here, never
+   reached the $77 thank-you page here (pp_bought77). Once per browser. Taps: map-club-return-shown / -join / -no-thanks.
+   Everything ends Thu Dec 31 2026 (ET), when the free-for-life December offer ends. */
 (function(){
   var END=Date.parse('2027-01-01T00:00:00-05:00');
   var JOIN='https://second-brain-method.circle.so/join?invitation_token=bea69f1bf22065b2ca302a8ca9a423078b1a1f31-8bd958c0-1cee-4157-9873-b0471a40beab&utm_source=map&utm_medium=site&utm_campaign=club_card';
   var SKIPS=['map-unlock-no-thanks','map-unlock-no-thanks-b','map-unlock-vip-no-thanks'];
-  function fit(){
-    var r=(document.getElementById('g-rev')||{}).value||'', d=(document.getElementById('g-rev-detail')||{}).value||'';
-    if(!r || r==='$250k to $500k/mo' || r==='$500k+/mo') return false;
-    if(r==='Under $10k/mo') return d==='$5k to $10k/mo';
-    return r==='$10k to $15k/mo' || r==='$15k to $30k/mo' || r==='$30k to $50k/mo';   /* SBM leads only = $5K-$50K (Puja Dec 3) */
-  }
+  var IN=['$10k to $15k/mo','$15k to $30k/mo','$30k to $50k/mo'];
+  var WAIT=3600000, AB=null;
+  function get(k){ try{ return localStorage.getItem(k); }catch(x){ return null; } }
+  function set(k,v){ try{ localStorage.setItem(k,v); }catch(x){} }
+  function sbm(r, d){ return IN.indexOf(r)>=0 || (r==='Under $10k/mo' && d==='$5k to $10k/mo'); }   /* SBM leads only = $5K-$50K (Puja Dec 3) */
+  function fitForm(){ return sbm((document.getElementById('g-rev')||{}).value||'', (document.getElementById('g-rev-detail')||{}).value||''); }
+  function fitStored(){ return sbm(get('pp_band')||'', get('pp_band_detail')||''); }
   function mark(t){
     try{ var m=document.createElement('span'); m.setAttribute('data-track',t); m.style.display='none';
       document.body.appendChild(m); m.dispatchEvent(new MouseEvent('click',{bubbles:true})); document.body.removeChild(m); }catch(x){}
   }
+  function arm(){
+    try{
+      var f=new URLSearchParams(location.search).get('abc'); if(f==='a' || f==='b') return f;
+      var share=(AB && AB.t5 && typeof AB.t5.b==='number') ? AB.t5.b : 0;
+      if(share<=0) return 'a';
+      var st=get('pp_ab_t5'); if(st==='a' || st==='b') return st;
+      var a=Math.random()<share ? 'b' : 'a'; set('pp_ab_t5',a); return a;
+    }catch(x){ return 'a'; }
+  }
+  var HELP_A='<p style="margin:10px 0 0;font-size:13.5px;line-height:1.45;color:var(--ink-soft)">Circle asks you to make a password (with a capital, a number and a symbol), then emails you a 6-digit code. Keep that page open.<br>Already use Circle? Sign in instead.</p>';
+  function html(a, back, tr){
+    var head=back ? 'Welcome back. Systems Club is still free for you.' : (a==='b' ? 'One more thing. You\'re invited to Systems Club, free.' : 'One more thing. You\'re invited to Systems Club.');
+    var body=a==='b'
+      ? '<p>Start tonight with the systems on your map. Each one has my questions, the mistakes I see most, and a lesson where you do yours.</p>'+
+        '<p><b>Over 20 owners are in already. It\'s normally $47 a month. Join in December and it\'s free for life. No card.</b></p>'
+      : '<p>It\'s my free community for owners who made a map. Each system on your map gets its own short post and a worksheet you fill in for your business. Stuck? Ask in the comments.</p>'+
+        '<p><b>It\'s normally $47 a month. Join in December and it\'s free for life.</b></p>';
+    var after=a==='b' ? '<p style="margin:10px 0 0;font-size:13.5px;line-height:1.45;color:var(--ink-soft)">It opens a Second Brain Method sign-up page. That\'s where the club lives.</p>' : HELP_A;
+    return '<div class="ok">&#10003; your map is unlocked</div>'+
+      '<h2 id="oto-h">'+head+'</h2>'+body+
+      '<a class="btn" href="'+JOIN+'" target="_blank" rel="noopener" data-track="'+tr.join+'">Join free &rarr;</a>'+after+
+      '<button type="button" class="skip" data-track="'+tr.no+'">no thanks, show me my map</button>';
+  }
+  function show(back){
+    var oto=document.getElementById('oto'), card=oto && oto.querySelector('.otocard'); if(!card) return;
+    var a=arm(), sfx=a==='b' ? '-b' : '';
+    var tr=back ? {shown:'map-club-return-shown', join:'map-club-return-join', no:'map-club-return-no-thanks'}
+                : {shown:'map-club-card-shown'+sfx, join:'map-club-card-join'+sfx, no:'map-club-card-no-thanks'+sfx};
+    card.innerHTML=html(a, back, tr);
+    oto.hidden=false; oto.scrollTop=0; document.documentElement.style.overflow='hidden';
+    mark(tr.shown);
+    try{ clarity('event', back ? 'map_club_return_shown' : 'map_club_card_shown'+(a==='b' ? '_b' : '')); }catch(x){}
+    function close(){ oto.hidden=true; document.documentElement.style.overflow=''; window.scrollTo(0,0); }
+    card.querySelector('.skip').addEventListener('click', close);
+    card.querySelector('.btn').addEventListener('click', function(){
+      set('pp_club_join_tap', String(Date.now()));
+      if(a!=='b'){ setTimeout(close, 400); return; }
+      /* card B: Circle's steps show at the moment they need them, while Circle opens in a new tab */
+      setTimeout(function(){
+        card.innerHTML='<div class="ok">&#10003; your map is unlocked</div>'+
+          '<h2 id="oto-h">Circle is open in a new tab.</h2>'+
+          '<p>Make a password (with a capital, a number and a symbol). Then type the 6-digit code Circle emails you. Keep that tab open until you\'re in.</p>'+
+          '<p>Already use Circle? Sign in there instead.</p>'+
+          '<button type="button" class="skip" data-track="map-club-card-after-join-b">show me my map</button>';
+        card.querySelector('.skip').addEventListener('click', close);
+      }, 400);
+    });
+  }
+  try{ fetch('/assets/ab.json',{cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ AB=j; ret(); }).catch(function(){}); }catch(x){}
+  /* right after a real sign-up: remember when (fix 4 waits 60 minutes from it) */
+  try{
+    var _ls=window.ppLiveScreen;
+    window.ppLiveScreen=function(r, j){ if(!get('pp_signup_at')) set('pp_signup_at', String(Date.now())); if(_ls) return _ls(r, j); };
+  }catch(x){}
   document.addEventListener('click', function(ev){
     try{
       var sk=ev.target && ev.target.closest ? ev.target.closest('#oto .skip') : null;
-      if(!sk || Date.now()>=END || SKIPS.indexOf(sk.getAttribute('data-track')||'')<0 || !fit()) return;
-      try{ if(localStorage.getItem('pp_club_card')) return; localStorage.setItem('pp_club_card','1'); }catch(x){}
-      var oto=document.getElementById('oto'), card=oto && oto.querySelector('.otocard'); if(!card) return;
-      card.innerHTML=
-        '<div class="ok">&#10003; your map is unlocked</div>'+
-        '<h2 id="oto-h">One more thing. You\'re invited to Systems Club.</h2>'+
-        '<p>It\'s my free community for owners who made a map. Each system on your map gets its own short post and a worksheet you fill in for your business. Stuck? Ask in the comments.</p>'+
-        '<p><b>It\'s normally $47 a month. Join in December and it\'s free for life.</b></p>'+
-        '<a class="btn" href="'+JOIN+'" target="_blank" rel="noopener" data-track="map-club-card-join">Join free &rarr;</a>'+
-        '<p style="margin:10px 0 0;font-size:13.5px;line-height:1.45;color:var(--ink-soft)">Circle asks you to make a password (with a capital, a number and a symbol), then emails you a 6-digit code. Keep that page open.<br>Already use Circle? Sign in instead.</p>'+
-        '<button type="button" class="skip" data-track="map-club-card-no-thanks">no thanks, show me my map</button>';
-      oto.hidden=false; oto.scrollTop=0; document.documentElement.style.overflow='hidden';
-      mark('map-club-card-shown');
-      try{ clarity('event','map_club_card_shown'); }catch(x){}
-      function close(){ oto.hidden=true; document.documentElement.style.overflow=''; window.scrollTo(0,0); }
-      card.querySelector('.skip').addEventListener('click', close);
-      card.querySelector('.btn').addEventListener('click', function(){ setTimeout(close, 400); });
+      if(!sk || Date.now()>=END || SKIPS.indexOf(sk.getAttribute('data-track')||'')<0 || !fitForm()) return;
+      if(get('pp_club_card')) return;
+      set('pp_club_card','1'); set('pp_club_card_at', String(Date.now()));
+      show(false);
     }catch(x){}
   });
+  /* FIX 4: a later visit, after a "no" */
+  function ret(){
+    try{
+      if(!(AB && AB.club_return && AB.club_return.on===true) || Date.now()>=END) return;
+      if(!get('systems_map_unlocked') || !fitStored() || get('pp_club_return') || get('pp_club_join_tap') || get('pp_bought77')) return;
+      var oto=document.getElementById('oto'); if(!oto || !oto.hidden) return;
+      var first=parseInt(get('pp_club_card_at')||get('pp_signup_at')||'0',10);
+      if(first && Date.now()-first<WAIT) return;   /* no time saved = an older sign-up: long past the 60 minutes */
+      set('pp_club_return', String(Date.now()));
+      show(true);
+    }catch(x){}
+  }
 })();
 </script>
-<!-- /CLUB-CARD-v1 -->
+<!-- /CLUB-CARD-v2 -->
 <!-- MAP-SHOP-v1 -->
 <style>
 /* "Shop my digital products" under the map (Alex 4, Thu Dec 3 2026). Only the script below adds the section. */
