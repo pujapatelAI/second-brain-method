@@ -324,7 +324,7 @@ window.VIP_CONFIG = {
       <!-- Puja, Nov 28 2026 ("4 yes"): the public join button, now instead of Dec 9. The $2,500 VIP checkout only (6 x $2,500 or
            $13,500 once, checked Nov 28), the same link her approved January email uses. -->
       <a class="btnlink" href="https://second-brain-method.circle.so/checkout/vip-second-brain-method" data-track="vip-hero-join" style="background:transparent;color:var(--ink);border:1px solid var(--line);margin-left:8px">Hold your spot <span aria-hidden="true">&rarr;</span></a>
-      <p class="under">Only 10 seats, and they close Wed Dec 23. Join by Wed Dec 9 and your audit is in December. The group starts Mon Jan 4.</p>
+      <p class="under">Only 10 seats, and they close Wed Dec 23. <span data-d9="before">Join by Wed Dec 9 and your audit is in December. The group starts Mon Jan 4.</span><span data-d9="after" hidden>Join now and your audit call is Jan 5 to 8. Your support starts Mon Jan 11.</span></p>
     </div>
 
     <section class="blk" id="secondbrain">
@@ -466,7 +466,7 @@ window.VIP_CONFIG = {
         </ul>
         <p class="src">Salary: U.S. Bureau of Labor Statistics median for general and operations managers, $102,950 a year, May 2024.</p>
       </div>
-      <p class="sub"><b>Limited-time deal:</b> seats close Wed Dec 23. Your audit, normally $5,000, is included. Your first payment holds your seat. Join by Wed Dec 9 and your audit is in December. The group starts Mon Jan 4.</p>
+      <p class="sub"><b>Limited-time deal:</b> seats close Wed Dec 23. Your audit, normally $5,000, is included. Your first payment holds your seat. <span data-d9="before">Join by Wed Dec 9 and your audit is in December. The group starts Mon Jan 4.</span><span data-d9="after" hidden>Join now and your audit call is Jan 5 to 8. Your support starts Mon Jan 11.</span></p>
       <p class="sub">The price is on this page so you never need a call to find it out.</p>
       <script>/* Nov 20 2026: the Black Friday line hides itself after Fri Dec 4 (ET) */
       (function(){ document.querySelectorAll('[data-until]').forEach(function(n){ if(Date.now()>=Date.parse(n.getAttribute('data-until'))) n.hidden=true; }); })();</script>
@@ -680,7 +680,7 @@ window.VIP_CONFIG = {
         <div class="eyebrow">Application received</div>
         <h2>Got it, <span data-first>there</span>.</h2>
         <p data-done="dec15 jan"><b>You'll hear from me by email within one business day</b>, with the January group details and, if it's a fit, your link to join.</p>
-        <p data-done="jan">Join by Wed Dec 9 and your audit is in December.</p>
+        <p data-done="jan"><span data-d9="before">Join by Wed Dec 9 and your audit is in December.</span><span data-d9="after" hidden>Join by Wed Dec 23 and your audit call is Jan 5 to 8.</span></p>
         <p data-done="dec15">Seats in the January group close Wed Dec 23.</p>
         <p data-done="dec15">You also said yes to the free live class on Tue Dec 15 at 2pm ET. If it's a fit, your invite comes by email. That holds your seat.</p>
         <p data-done="waitlist">Thank you for applying. Right now you're on the waitlist for the January group. Keep an eye out for an email from me.</p>
@@ -999,6 +999,12 @@ window.VIP_CONFIG = {
     if(Object.keys(u).length && !localStorage.getItem('sbm_utm')) localStorage.setItem('sbm_utm', JSON.stringify(u));
   }catch(e){}
 })();
+</script>
+<script>
+/* Alex 5, Dec 4 2026 (Puja's 4 lanes, HUB #9): "Join by Wed Dec 9 and your audit is in December" stops being true on Thu Dec 10
+   (00:00 ET). From then on the late-join words show instead (same facts as the FAQ: audit call Jan 5 to 8). Seats still close Dec 23. */
+(function(){ var after=Date.now()>=Date.parse('2026-12-10T05:00:00Z');
+  document.querySelectorAll('[data-d9]').forEach(function(n){ n.hidden=(n.getAttribute('data-d9')==='after')!==after; }); })();
 </script>
 </body>
 </html>

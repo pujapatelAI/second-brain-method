@@ -323,7 +323,7 @@ s.parentNode.insertBefore(t,s)})();
       <a href="/map/">Free Systems Map</a>
     </nav>
     <div class="bar-right">
-      <a class="btn sm" href="#fit" data-fit="bar">See my best fit</a>
+      <a class="btn sm" href="/map/" data-fit="bar">See my best fit</a>
     </div>
   </div>
 </div>
@@ -335,7 +335,7 @@ s.parentNode.insertBefore(t,s)})();
       <h1>Get your business out of your head.</h1>
       <p class="sub">Most AI content teaches tools. The real work is underneath them: <b>your systems, your operations and your data.</b> When all of that lives in your head, AI has nothing to run on, and every question still comes back to you. I help you fix it in the right order, at your size.</p>
       <div class="hero-cta">
-        <a class="btn" href="#fit" data-fit="hero">See what's the best fit for me <span class="arw">&rarr;</span></a>
+        <a class="btn" href="/map/" data-fit="hero">See what's the best fit for me <span class="arw">&rarr;</span></a>
         <a class="btn ghost" href="/map/" data-door="map-hero">Get the free Systems Map</a>
       </div>
       <p class="hero-alt">Four quick questions. You get the one place I'd start.</p>
@@ -561,58 +561,15 @@ s.parentNode.insertBefore(t,s)})();
   </div>
 </section>
 
-<section class="alt" id="fit">
-  <div class="wrap fitwrap">
-    <div>
-      <div class="eyebrow">Find your fit</div>
-      <h2>See what's the best fit for you.</h2>
-      <p class="lead">Tell me a little about your business and I'll show you the one place I'd start. No call needed.</p>
-      <form id="fitform" class="fitform" novalidate>
-        <label>Your name<input name="name" autocomplete="name" required></label>
-        <label>Email<input name="email" type="email" autocomplete="email" required></label>
-        <label>What kind of business?
-          <select name="industry" required>
-            <option value="">Select&hellip;</option>
-            <option>Coaching</option>
-            <option>Consulting</option>
-            <option>Agency (marketing, creative, web)</option>
-            <option>Bookkeeping, accounting, or tax</option>
-            <option>Real estate or mortgage</option>
-            <option>Health, wellness, or fitness</option>
-            <option>Legal</option>
-            <option>Design, photo, or video</option>
-            <option>Other</option>
-          </select>
-        </label>
-        <label class="other" hidden>Tell me the industry<input name="industry_other" maxlength="80"></label>
-        <label>Monthly revenue
-          <select name="revenue" required>
-            <option value="">Select&hellip;</option>
-            <option>Not making money yet</option>
-            <option>Under $10k/mo</option>
-            <option>$10k to $30k/mo</option>
-            <option>$30k to $50k/mo</option>
-            <option>$50k to $75k/mo</option>
-            <option>$75k to $250k/mo</option>
-            <option>$250k to $500k/mo</option>
-            <option>$500k+/mo</option>
-          </select>
-        </label>
-        <p class="ferr" id="ferr" hidden>Please fill in all four.</p>
-        <button class="btn" type="submit">Show me my best fit <span class="arw">&rarr;</span></button>
-      </form>
-    </div>
-    <div id="result" class="result" aria-live="polite">
-    </div>
-  </div>
-</section>
-
+<!-- Alex 5, Dec 4 2026 (Puja: "Yes, match my plan"): the best-fit form that was here sent $10k-$50k to /second-brain-method/
+     and $50k+ to /vip/ or /owner-independence/. Now every best-fit button goes to /map/: the map's own form is the one
+     form, and the screen after it shows each revenue level its own next step (shop, $77, free class, call). -->
 <section class="final" id="start">
   <div class="wrap">
     <h2>Not sure where to start?</h2>
-    <p>Four questions, and I'll show you the one place I'd begin for a business your size.</p>
+    <p>A few quick questions, and I'll show you the one place I'd begin for a business your size.</p>
     <div class="final-cta">
-      <a class="btn" href="#fit" data-fit="final">See what's the best fit for me <span class="arw">&rarr;</span></a>
+      <a class="btn" href="/map/" data-fit="final">See what's the best fit for me <span class="arw">&rarr;</span></a>
       <a href="/map/" data-door="map-final">Or get the free Systems Map</a>
     </div>
   </div>
@@ -670,70 +627,7 @@ s.parentNode.insertBefore(t,s)})();
     if(Object.keys(utm).length && !localStorage.getItem('sbm_utm')) localStorage.setItem('sbm_utm', JSON.stringify(utm));
   }catch(e){}
 
-  /* ---------- best-fit router ---------- */
-  /* Puja, Nov 9 2026: under $10k -> marketing first (+ free map); $10k-50k -> SBM; $50k-75k -> VIP SBM;
-     $75k-250k -> VIP SBM (Nov 20 2026: the Business Systems Audit is retired, Puja's VIP plan has SBM, VIP and premium consulting only); $250k+ -> Owner Independence Program. */
-  var ROUTES = {
-    'Not making money yet':'marketing', 'Under $10k/mo':'marketing',
-    '$10k to $30k/mo':'sbm', '$30k to $50k/mo':'sbm',
-    '$50k to $75k/mo':'vip', '$75k to $250k/mo':'vip',
-    '$250k to $500k/mo':'oip', '$500k+/mo':'oip'
-  };
-  function card(o){
-    return '<div class="rcard'+(o.hi?' hi':'')+'"><div class="band">'+o.band+'</div><h3>'+o.title+'</h3><p>'+o.body+'</p>'+
-      (o.href ? '<a class="btn" href="'+o.href+'" data-route="'+o.id+'">'+o.cta+' <span class="arw">&rarr;</span></a>' : '<p class="rnote">'+o.cta+'</p>')+'</div>';
-  }
-  var CARDS = {
-    marketing: card({id:'marketing', band:'Start here', title:'Focus on marketing first.', hi:true,
-      body:'Under $10k a month, more clients will move your business further than more systems. Get your marketing working first. When you are ready to build, the free Systems Map shows you which systems to get out of your head first.',
-      href:'/map/', cta:'Get the free Systems Map'}),
-    sbm: card({id:'sbm', band:'Done with you · $250/mo', title:'The Second Brain Method', hi:true,
-      body:'You build your second brain with me and a small group: everything in your head, out and into one place your AI can read and run from. Cancel anytime.',
-      href:'/second-brain-method/', cta:'See the program'}),
-    vip: card({id:'vip', band:'Done with you · $2,500/mo', title:'VIP Second Brain Method', hi:true,
-      body:'For consulting firms past $50k a month: your AI operations team, put in place in six months, with 20 hours a week back in 90 days, guaranteed. Your team does the work, with my weekly workshops and a monthly 1:1.',
-      href:'/vip/', cta:'See the program and apply'}),
-    oip: card({id:'oip', band:'Done for you · from $100,000', title:'The Owner Independence Program', hi:true,
-      body:'4 to 6 months, built around the managers already in place, until your company can run 14 days without you.',
-      href:'/owner-independence/', cta:'See the program'})
-  };
-  function render(route, first){
-    var r=document.getElementById('result'), h='<div class="rhead"><div class="proof-k">Your best fit</div><p>'+(first?first+', here':'Here')+'\'s where I\'d start.</p></div>';
-    h+= CARDS[route];
-    r.innerHTML=h; r.classList.add('done');
-    r.querySelectorAll('[data-route]').forEach(function(a){ a.addEventListener('click', function(){ hit('fit_route_click',{route:a.getAttribute('data-route')}); }); });
-    if(window.innerWidth<860) r.scrollIntoView({behavior:'smooth', block:'start'});
-  }
-  var f=document.getElementById('fitform'), oth=f.querySelector('.other');
-  f.industry.addEventListener('change', function(){ oth.hidden = f.industry.value!=='Other'; });
-  f.addEventListener('submit', function(e){
-    e.preventDefault();
-    var name=f.name.value.trim(), email=f.email.value.trim().toLowerCase(), ind=f.industry.value, rev=f.revenue.value;
-    var indo=f.industry_other.value.trim(), err=document.getElementById('ferr');
-    if(!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !ind || !rev){ err.hidden=false; return; }
-    err.hidden=true;
-    var route=ROUTES[rev], industry=(ind==='Other' && indo ? 'Other: '+indo.slice(0,80) : ind), now=Math.floor(Date.now()/1000);
-    /* Puja, Nov 20 2026 ("i think consulting only", from the December group on): VIP is for consulting firms. Other $50k-$250k/mo businesses get the Second Brain Method card. */
-    if(route==='vip' && !/consult/i.test(industry)) route='sbm';
-    try{ localStorage.setItem('sbm_email', email); }catch(x){}
-    try{ if(window._cio){
-      _cio.identify({ id:email, email:email, first_name:name.split(/\s+/)[0], full_name:name.slice(0,120),
-        industry:industry, monthly_revenue_band:rev, fit_route:route, fit_check_at:now });
-      _cio.track('fit_check',{ route:route, monthly_revenue_band:rev, industry:industry,
-        utm_source:params.get('utm_source')||'', utm_medium:params.get('utm_medium')||'', utm_campaign:params.get('utm_campaign')||'' });
-    } }catch(x){}
-    try{ if(window.fbq){ fbq('init','1358901016182853',{ em:email, fn:name.split(/\s+/)[0].toLowerCase() }); fbq('track','Lead',{ content_name:'fit_check', revenue_band:rev, route:route }); } }catch(x){}
-    try{ if(window.gtag){ gtag('event','generate_lead',{ revenue_band:rev, route:route, form:'fit_check' }); } }catch(x){}
-    try{ if(window.clarity){ clarity('event','fit_check_'+route); } }catch(x){}
-    try{
-      var fd=new FormData();
-      fd.append('_subject','Best fit: '+route.replace('_',' + ').toUpperCase()+' · '+name+' ('+rev+')'); fd.append('_captcha','false');
-      fd.append('name',name); fd.append('email',email); fd.append('industry',industry); fd.append('monthly_revenue',rev); fd.append('route',route);
-      fd.append('utm_source',params.get('utm_source')||'');
-      fetch('https://formsubmit.co/ajax/info@puja-patel.com',{ method:'POST', headers:{'Accept':'application/json'}, body:fd, keepalive:true }).catch(function(){});
-    }catch(x){}
-    render(route, name.split(/\s+/)[0]);
-  });
+  /* The best-fit router and its form were removed Dec 4 2026 (Alex 5, Puja's 4 lanes): every best-fit button now opens /map/. */
 
   /* Section-reach signals for Clarity. */
   if('IntersectionObserver' in window){

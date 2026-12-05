@@ -1718,6 +1718,8 @@ s.parentNode.insertBefore(t,s)})();
       /* so /setup-file/ can hand Stripe their email (Puja, Nov 11 2026) */
       try{ localStorage.setItem('pp_email', email); }catch(x){}
       try{ localStorage.setItem('pp_band', rev); }catch(x){}
+      /* Alex 5, Dec 4 2026 (Puja's 4 lanes: under $5K a month gets the shop, not the $77): keep the detail answer too. */
+      try{ localStorage.setItem('pp_band_detail', rev==='Under $10k/mo' ? (revd||'') : ''); }catch(x){}
       /* Puja, Nov 14 2026: /vip/ fills in what they already answered here (same browser only; nothing goes in a URL). */
       try{ localStorage.setItem('pp_lead', JSON.stringify({ name:name, phone:tel, industry:(ind==='Other' ? indo : ind) })); }catch(x){}
       var params=new URLSearchParams(window.location.search), now=Math.floor(Date.now()/1000);
@@ -1925,13 +1927,22 @@ s.parentNode.insertBefore(t,s)})();
      which had no pp_band and showed the $27). Codes, not revenue text, go in the URL. */
   var KCODE={m1:'Under $10k/mo',m2:'$10k to $15k/mo',m3:'$15k to $30k/mo',m4:'$30k to $50k/mo',m5:'$50k to $75k/mo',
              m6:'$75k to $250k/mo',m7:'$250k to $500k/mo',m8:'$500k+/mo'};
-  try{ var kc=new URLSearchParams(location.search).get('k'); if(KCODE[kc]) localStorage.setItem('pp_band', KCODE[kc]); }catch(x){}
+  /* Alex 5, Dec 4 2026 (Puja's 4 lanes): ?k=m0 = under $5K a month (the shop lane). m1 keeps the detail this browser already has. */
+  try{ var kc=new URLSearchParams(location.search).get('k');
+    if(kc==='m0'){ localStorage.setItem('pp_band','Under $10k/mo'); localStorage.setItem('pp_band_detail','Under $5k/mo'); }
+    else if(KCODE[kc]){ localStorage.setItem('pp_band', KCODE[kc]); if(kc!=='m1') localStorage.removeItem('pp_band_detail'); } }catch(x){}
   /* until = last moment to buy for that session at $77 (Puja, Nov 16 2026: "$77 until Dec 4" for Mon Dec 7) */
   var SESSIONS=[{at:'2026-11-20T11:00:00-05:00', until:'2026-11-18T23:59:00-05:00', label:'Fri Nov 20, 11am ET'},
                 {at:'2026-12-07T14:00:00-05:00', until:'2026-12-04T23:59:00-05:00', label:'Mon Dec 7, 2pm ET'},
                 {at:'2026-12-21T14:00:00-05:00', until:'2026-12-18T23:59:00-05:00', label:'Mon Dec 21, 2pm ET'}];
   var LINK='https://buy.stripe.com/8x2fZa5KOerpfX47cY6c007';
   function band(){ try{ return localStorage.getItem('pp_band')||''; }catch(x){ return ''; } }
+  function detail(){ try{ return localStorage.getItem('pp_band_detail')||''; }catch(x){ return ''; } }
+  /* Alex 5, Dec 4 2026 (Puja: "Yes, match my plan", her 4 lanes): 'u5' = under $5K a month (setup-files shop), 'big' = $250K+
+     (book a call), 'mid' = $50K-$250K (free class, then VIP), '' = $5K-$50K or not known yet (the $77). "Under $10k" with no
+     detail answer on this browser stays on the $77, since it may be a $5K-$10K owner. */
+  var BIG=['$250k to $500k/mo','$500k+/mo'];
+  function lane(b, d){ if(b==='Under $10k/mo' && d && d!=='$5k to $10k/mo') return 'u5'; if(BIG.indexOf(b)>=0) return 'big'; if(MID.indexOf(b)>=0) return 'mid'; return ''; }
   function session(){
     /* Puja, Nov 16 2026: buyers pick a date or default into Fri Nov 20 (assets/live77.js holds the dates + seats) */
     if(window.ppLive77 && ppLive77.session){ var x=ppLive77.session(); if(x && Date.now()<x.until) return {label:x.label, at:x.at, until:x.until}; }
@@ -1948,7 +1959,7 @@ s.parentNode.insertBefore(t,s)})();
   /* Puja, Nov 17 2026 ("should i remove the $27 overall?" -> "Yes, draft it"): the $27 is off sale, so no
      "or do it yourself for $27" line under the $77 buttons. The $77 includes the setup file the same day. */
   var alt=function(href,track){ return ''; };
-  var timed='<p data-l77-open style="margin:10px 0 0"><b>Small group.</b> Spots are limited.<span data-l77-until hidden></span></p><div class="t77" data-t77><span><b data-t="d">0</b><i>days</i></span><span><b data-t="h">00</b><i>hrs</i></span><span><b data-t="m">00</b><i>min</i></span><span><b data-t="s">00</b><i>sec</i></span></div>'+
+  var timed='<p data-l77-open style="margin:10px 0 0"><b>Small group.</b> <span data-map-left>Spots are limited.</span></p>'+
     '<p data-l77-closed hidden style="margin:10px 0 0"></p>';
   var how='<p style="margin:10px 0 0;font-size:14.5px"><a href="/live-setup/" data-track="map-to-live-setup" style="color:inherit;text-decoration:underline">what\'s a second brain? see how I use mine &rarr;</a></p>';
   /* Puja, Nov 25 2026 ("a different map page for VIP ... the VIP free application or book a call instead of the $77 offer"):
@@ -1974,11 +1985,24 @@ s.parentNode.insertBefore(t,s)})();
     }
     return '<div class="vipmap"><h2'+(full?' id="oto-h"':'')+'>Congratulations! You\'re invited to our special deal.</h2>'+
       '<p class="vm-who">For owners past $50K a month with a team.</p>'+
-      (full ? '<ul class="get77">'+ck('Only 10 seats, and they close Dec 23. Join by Dec 9 and your audit is in December and your support starts Jan&nbsp;4.')+
+      (full ? '<ul class="get77">'+ck('Only 10 seats, and they close Dec 23. Your audit call is Jan 5 to 8, and your support starts Jan&nbsp;11.')+
         ck('Your audit comes with 6 months of support.')+
         ck('We guarantee to free up a minimum of 20 hrs/week by day&nbsp;90.')+'</ul>'
-            : '<p class="vm-deal">Limited time, 10 seats: join by Dec 9 and your audit is in December. 6 months of support, and we guarantee at least 20 hrs/week freed up by day&nbsp;90.</p>')+
+            : '<p class="vm-deal">Limited time, 10 seats, and they close Dec 23. 6 months of support, and we guarantee at least 20 hrs/week freed up by day&nbsp;90.</p>')+
       '<a class="btn" data-vipmap="apply" data-where="'+where+'" href="/vip/'+q+'#apply" data-track="map-'+where+'-vip-apply">Apply free (3 minutes)</a></div>';
+  }
+  /* Alex 5, Dec 4 2026 (Puja's 4 lanes). Under $5K: the setup-files shop (her approved shop line, Dec 3). $250K+: a call with
+     her about the 14-Day Owner Absence Test (the words of the screen after sign-up, Nov 18). Neither shows the $77. */
+  var SHOPQ='utm_source=map&amp;utm_medium=site&amp;utm_campaign=map_shop';
+  function shopBlock(where, full){
+    return '<div class="vipmap"><h2'+(full?' id="oto-h"':'')+'>Start with my setup files.</h2>'+
+      '<p class="vm-who">Grab a setup file and hand it to Claude.</p>'+
+      '<a class="btn" href="https://puja-patel.com/shop/?'+SHOPQ+'&amp;utm_content='+where+'" data-track="map-'+where+'-shop">See the setup files &rarr;</a></div>';
+  }
+  function bigBlock(where){
+    return '<div class="vipmap"><h2>Step out for 14 days. Does your company keep running?</h2>'+
+      '<p class="vm-who">Book a call with me about the 14-Day Owner Absence Test.</p>'+
+      '<a class="btn" href="/book/" data-track="map-'+where+'-oip-book">book a call with me &rarr;</a></div>';
   }
   /* Meta: one custom event per button, nothing revenue-related attached (same as VIPFit, OIPFit, Join250Yes). */
   document.addEventListener('click', function(e){
@@ -1988,7 +2012,15 @@ s.parentNode.insertBefore(t,s)})();
   });
   window.ppLiveOffer=function(){
     try{
-      var b=band(), s=session();
+      var b=band(), s=session(), ln=lane(b, detail()), ut=document.querySelector('.offer'), uc=document.querySelector('.cta');
+      if(uc) uc.style.display='';
+      /* Alex 5, Dec 4 2026 (Puja's 4 lanes): under $5K gets the shop and $250K+ a call, never the $77. Under $5K: the top box
+         points to the shop and the bottom box gives its place to the shop section under the map (MAP-SHOP-v1). */
+      if(ln==='u5' || ln==='big'){
+        if(ut){ ut.className='offer offer-live'; ut.innerHTML= ln==='u5' ? shopBlock('top', false) : bigBlock('top'); }
+        if(uc){ uc.className='cta'; if(ln==='u5'){ uc.innerHTML=''; uc.style.display='none'; } else { uc.innerHTML=bigBlock('bottom'); } }
+        return;
+      }
       if(MID.indexOf(b)>=0){
         var vt=document.querySelector('.offer'), vc=document.querySelector('.cta');
         if(vt){ vt.className='offer offer-live'; vt.innerHTML=vipBlock('top', false); }
@@ -2079,7 +2111,7 @@ s.parentNode.insertBefore(t,s)})();
     }
     try{ fetch('/assets/ab.json',{cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(go).catch(function(){ go(null); }); }catch(x){}
   })();
-  /* Puja, Nov 13 2026: the today-only bonus card on this screen is built only before Sat Nov 14 00:00 ET; tick() hides it at that moment */
+  /* Puja, Nov 13 2026: the today-only bonus card on this screen is built only before Sat Nov 14 00:00 ET (long past, so it no longer shows) */
   var BONUS77=Date.parse('2026-11-14T00:00:00-05:00');
   /* The screen right after sign-up (Puja, Nov 11 2026: "would you rather do it WITH me ... $77 now"). */
   window.ppLiveScreen=function(rev, join){
@@ -2094,7 +2126,7 @@ s.parentNode.insertBefore(t,s)})();
         oto.querySelector('.otocard').innerHTML=
           '<div class="ok">&#10003; your map is unlocked</div>'+
           '<h2 id="oto-h">Step out for 14 days. Does your company keep running?</h2>'+
-          '<p>That\'s the 14-Day Owner Absence Test, and it\'s what my Owner Independence Program is built to pass. Book 45 minutes with me: where your company routes through you today, and what it would take to pass.</p>'+
+          '<p>That\'s the 14-Day Owner Absence Test, and it\'s what my Owner Independence Program is built to pass. Book 30 minutes with me: where your company routes through you today, and what it would take to pass.</p>'+
           '<a class="btn" href="/book/" data-track="map-unlock-oip-to-book">book a call with me &rarr;</a>'+
           '<p style="margin:10px 0 0;font-size:14.5px;text-align:center">Four quick questions, then pick a time. Your answers carry over.</p>'+
           '<button type="button" class="skip" data-track="map-unlock-oip-no-thanks">not now, show me my map</button>';
@@ -2112,6 +2144,16 @@ s.parentNode.insertBefore(t,s)})();
           '<button type="button" class="skip" data-track="map-unlock-vip-no-thanks">not now, show me my map</button>';
         oto.hidden=false; document.documentElement.style.overflow='hidden';
         try{ clarity('event','map_vip_screen_shown'); }catch(x){}
+        oto.querySelector('.skip').addEventListener('click', function(){ oto.hidden=true; document.documentElement.style.overflow=''; window.scrollTo(0,0); });
+        return;
+      }
+      /* Alex 5, Dec 4 2026 (Puja's 4 lanes): under $5K a month sees the setup-files shop here, not the $77. */
+      if(lane(rev, detail())==='u5' && oto){
+        oto.querySelector('.otocard').innerHTML=
+          '<div class="ok">&#10003; your map is unlocked</div>'+shopBlock('unlock', true)+
+          '<button type="button" class="skip" data-track="map-unlock-shop-no-thanks">not now, show me my map</button>';
+        oto.hidden=false; document.documentElement.style.overflow='hidden';
+        try{ clarity('event','map_shop_screen_shown'); }catch(x){}
         oto.querySelector('.skip').addEventListener('click', function(){ oto.hidden=true; document.documentElement.style.overflow=''; window.scrollTo(0,0); });
         return;
       }
@@ -2134,7 +2176,7 @@ s.parentNode.insertBefore(t,s)})();
         '<p>'+s.label+', small group. Start tonight with the Systems Setup File.</p>'+
         '<p data-l77-note hidden style="color:#A24A28;font-weight:600;margin:6px 0 10px"></p>'+  /* Puja, Nov 19 2026 ("Yes, add it"): Monday filled at 4, so the screen says so and names the next slot (live77.js fills it) */
         '<p class="pp-one">One of my members, an events-planning co-owner with an 11-person team, set hers up live with me. Once Claude read her own files, it showed her things about her own clients she didn\'t even know had happened.</p>'+
-        '<p data-l77-open><b>Small group.</b> Spots are limited.<span data-l77-until hidden></span></p><div class="t77" data-t77><span><b data-t="d">0</b><i>days</i></span><span><b data-t="h">00</b><i>hrs</i></span><span><b data-t="m">00</b><i>min</i></span><span><b data-t="s">00</b><i>sec</i></span></div>'+
+        '<p data-l77-open><b>Small group.</b> <span data-map-left>Spots are limited.</span></p>'+
         '<p data-l77-closed hidden></p>'+
         (Date.now()<BONUS77 ? '<div class="bonus77" data-bonus77><p class="b77-h">Everything you get today for $77:</p><ul><li><span class="ck">&#10003;</span>The live setup with me, Mon Nov 23, 2pm ET</li><li><span class="ck">&#10003;</span>The Systems Setup File, so you can start tonight</li><li class="hot"><span class="ck">&#10003;</span><b>TODAY ONLY BONUS:</b> my members-only content editing workshop, Thu Dec 3. Claude edits your videos for you, built right on top of your new second brain.</li></ul></div>' : '')+
         '<a class="btn" data-l77-buy href="'+LINK+'" data-track="map-unlock-to-live">save my spot, <span data-l77-price>$77</span> &rarr;</a>'+
@@ -2164,21 +2206,17 @@ s.parentNode.insertBefore(t,s)})();
       oto.querySelector('.skip').addEventListener('click', function(){ oto.hidden=true; document.documentElement.style.overflow=''; window.scrollTo(0,0); });
     }catch(x){}
   };
-  /* the boxes tick every second toward this person's deadline (assets/live77.js); hidden once $77 ends */
-  function tick(){
-    if(Date.now()>=BONUS77) document.querySelectorAll('[data-bonus77]').forEach(function(n){ n.hidden=true; });
-    if(!window.ppLive77) return;
-    var left=Math.max(0,ppLive77.deadline()-Date.now()), s=Math.floor(left/1000), p=function(n){ return (n<10?'0':'')+n; };
-    var v={d:Math.floor(s/86400), h:p(Math.floor(s%86400/3600)), m:p(Math.floor(s%3600/60)), s:p(s%60)};
-    document.querySelectorAll('[data-t77]').forEach(function(t){
-      t.hidden=left<=0;
-      t.querySelectorAll('[data-t]').forEach(function(n){ n.textContent=v[n.getAttribute('data-t')]; });
-      var dl=t.querySelector('[data-t="d"]+i'); if(dl) dl.textContent=v.d===1?'day':'days';
-    });
+  /* Alex 5, Dec 4 2026 (Puja since Dec 2: "only spot based urgency"): no countdown clock any more (it ticked here every second).
+     The small-group line says how many spots are left in this person's session (assets/seats.json, read by live77.js),
+     or "Spots are limited." until the seats load. */
+  function seats(){
+    if(!window.ppLive77 || !ppLive77.session) return;
+    var x=ppLive77.session(), n=x && x.left;
+    var w=(typeof n==='number' && n>0) ? n+(n===1?' spot left.':' spots left.') : 'Spots are limited.';
+    document.querySelectorAll('[data-map-left]').forEach(function(el){ if(el.textContent!==w) el.textContent=w; });
   }
-  setInterval(tick,1000);
-  window.ppLiveOffer(); tick();
-  var _ls=window.ppLiveScreen; window.ppLiveScreen=function(r, j){ _ls(r, j); tick(); };
+  window.ppLiveOffer(); seats(); setTimeout(seats, 1500); setTimeout(seats, 4000);
+  var _ls=window.ppLiveScreen; window.ppLiveScreen=function(r, j){ _ls(r, j); seats(); };
 })();
 </script>
 <!-- CLUB-CARD-v1 -->
@@ -2244,6 +2282,7 @@ s.parentNode.insertBefore(t,s)})();
 <script>
 /* Shop section under the map for SBM-size sign-ups (Alex 4, Thu Dec 3 2026; Puja yes Dec 3 via the HUB).
    Who: the sign-up answered "Under $10k/mo" + "$5k to $10k/mo", or $10k to $50k a month. Nobody else.
+   Alex 5, Dec 4 2026 (Puja: "Yes, match my plan"): under $5K a month too (their lane is the shop); so every "Under $10k/mo".
    Where: under the map, right after the bottom $77 box. Not a popup. The $77, VIP and club card screens come first.
    Same browser later (map unlocked): shows if this browser signed up in that band, or if pp_band says $10k to $50k
    (older sign-ups and ?k=m2/m3/m4 links). A later sign-up outside the band, or a $50k+ pp_band, takes it away.
@@ -2261,12 +2300,14 @@ s.parentNode.insertBefore(t,s)})();
   function set(k,v){ try{ if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(x){} }
   function fitForm(){
     var r=(document.getElementById('g-rev')||{}).value||'', d=(document.getElementById('g-rev-detail')||{}).value||'';
-    return (r==='Under $10k/mo' && d==='$5k to $10k/mo') || IN.indexOf(r)>=0;
+    return r==='Under $10k/mo' || IN.indexOf(r)>=0;
   }
   function mark(t){
     try{ var m=document.createElement('span'); m.setAttribute('data-track',t); m.style.display='none';
       document.body.appendChild(m); m.dispatchEvent(new MouseEvent('click',{bubbles:true})); document.body.removeChild(m); }catch(x){}
   }
+  /* under $5K (Alex 5, Dec 4): no $77 sits above the shop for them, so no "rather" */
+  function u5(){ var d=get('pp_band_detail')||''; return get('pp_band')==='Under $10k/mo' && !!d && d!=='$5k to $10k/mo'; }
   function hide(){ var n=document.getElementById('pp-map-shop'); if(n) n.parentNode.removeChild(n); }
   function watch(n){
     if(get(SEEN) || !window.IntersectionObserver) return;
@@ -2282,7 +2323,7 @@ s.parentNode.insertBefore(t,s)})();
     if(document.getElementById('pp-map-shop')) return;
     var cta=document.querySelector('.wrap .cta'); if(!cta) return;
     var h='<h2>Shop my digital products</h2>'+
-      '<p class="ms-line">Rather build it yourself? Grab a setup file and hand it to Claude.</p><div class="ms-cards">';
+      '<p class="ms-line">'+(u5() ? '' : 'Rather build it yourself? ')+'Grab a setup file and hand it to Claude.</p><div class="ms-cards">';
     FILES.forEach(function(f){
       h+='<a class="ms-card" href="'+SHOP+f[0]+'/?'+Q+'&amp;utm_content='+f[0]+'" data-track="map-shop-click">'+
         '<span class="ms-name">'+f[1]+'</span><span class="ms-one">'+f[2]+'</span><span class="ms-price">'+f[3]+'</span></a>';
@@ -2301,7 +2342,7 @@ s.parentNode.insertBefore(t,s)})();
     };
     /* a later visit on the same browser, map already unlocked */
     var b=get('pp_band')||'';
-    if(get('systems_map_unlocked') && OUT.indexOf(b)<0 && (get(FLAG)==='1' || IN.indexOf(b)>=0)) show();
+    if(get('systems_map_unlocked') && OUT.indexOf(b)<0 && (get(FLAG)==='1' || IN.indexOf(b)>=0 || b==='Under $10k/mo')) show();
   }catch(x){}
 })();
 </script>

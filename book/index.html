@@ -7,7 +7,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y2JTHK29BD"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Y2JTHK29BD');</script>
 <title>Book a call · Puja Patel</title>
-<meta name="description" content="45 minutes with Puja Patel on the 14-Day Owner Absence Test: where your company routes through you, what it would take to pass, and whether the Owner Independence Program is the right fit.">
+<meta name="description" content="30 minutes with Puja Patel on the 14-Day Owner Absence Test: where your company routes through you, what it would take to pass, and whether the Owner Independence Program is the right fit.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://puja-patel.com/book/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
@@ -157,7 +157,7 @@ s.parentNode.insertBefore(t,s)})();
       <div class="eyebrow" data-for="oip">Owner Independence Program · done for you</div>
       <h1>Book a call with me.</h1>
       <p class="lead" data-for="vip" hidden>30 minutes on <b>where your business still runs through you, what six months of building it into a second brain would change for your margins and your team's capacity, and whether VIP is the right fit.</b></p>
-      <p class="lead" data-for="oip">45 minutes on the 14-Day Owner Absence Test: <b>where your company routes through you today, what it would take to pass, and whether we're a fit.</b></p>
+      <p class="lead" data-for="oip">30 minutes on the 14-Day Owner Absence Test: <b>where your company routes through you today, what it would take to pass, and whether we're a fit.</b></p>
       <p class="note" id="prefill-note" hidden>I filled in what you told me on your map. Check it and answer the four questions below.</p>
     </div>
 
@@ -218,13 +218,21 @@ s.parentNode.insertBefore(t,s)})();
       <div class="eyebrow">Last step</div>
       <h2>Thanks, <span data-first>there</span>. Pick a time.</h2>
       <p data-for="vip" hidden>30 minutes, just us. <b>Come with the one thing you want running without you.</b> If someone else decides with you, bring them too.</p>
-      <p data-for="oip">45 minutes. We look at where your company routes through you and what it would take to pass the 14-Day Owner Absence Test. <b>If someone else decides with you, have them on the call too.</b></p>
+      <p data-for="oip">30 minutes. We look at where your company routes through you and what it would take to pass the 14-Day Owner Absence Test. <b>If someone else decides with you, have them on the call too.</b></p>
       <div class="cal" id="cal"></div>
       <a class="btnlink" id="cal-link" href="#" target="_blank" rel="noopener">Open the calendar in a new tab <span aria-hidden="true">&rarr;</span></a>
       <div class="booked" id="booked"><b>Booked.</b> A confirmation is on its way to your inbox. Talk soon.</div>
     </section>
 
-    <!-- Under $50k, or not ready to invest: where I'd start instead -->
+    <!-- "Not right now" (Alex 5, Dec 4 2026, Puja's 4 lanes): no $250 page; back to their map -->
+    <section class="panel" id="p-later" aria-live="polite">
+      <div class="eyebrow">No rush</div>
+      <h2>Thanks, <span data-first>there</span>. No rush.</h2>
+      <p>When the timing is right, come back here and pick a time.</p>
+      <a class="btnlink" href="/map/?from=book">Back to your Systems Map <span aria-hidden="true">&rarr;</span></a>
+    </section>
+
+    <!-- Under $50k: where I'd start instead -->
     <section class="panel" id="p-start" aria-live="polite">
       <div class="eyebrow">Where I'd start</div>
       <h2>Thanks, <span data-first>there</span>. Start with the Second Brain Method.</h2>
@@ -244,7 +252,7 @@ s.parentNode.insertBefore(t,s)})();
 <script>
 /* /book/ (Puja, Nov 18 2026: "Yes, build it"): the call booking for $50K+/mo map sign-ups. VIP ($50k-$250k/mo)
    and Owner Independence ($250k+/mo) share it; the page reads the revenue answer and shows that program's words.
-   Four questions, then Calendly (the same 45-minute event /apply/ uses). Under $50k or "Not right now" ->
+   Four questions, then Calendly (the same 30-minute event /apply/ uses; it said 45 until Dec 4 2026). Under $50k or "Not right now" ->
    the Second Brain Method panel instead of a calendar.
    Prefill, like /vip/: same browser = what /map/ saved (pp_email, pp_band, pp_lead); another device = ?k=<band code>
    for revenue and ?t=<private code> for name, email and phone (Supabase map_prefill_get). Nothing personal in a URL.
@@ -381,7 +389,8 @@ s.parentNode.insertBefore(t,s)})();
     var tel=normPhone(raw);
     if(!tel){ terr.classList.add('on'); f.phone.focus(); return; }
     /* A VIP applicant (APPLIED) who isn't "Not right now" gets the calendar too; everyone else keeps the old rule. */
-    var t=track(band), fit=((!!OIPB[band] || (APPLIED && t==='vip')) && invest!=='not_now'), route=fit ? 'call' : 'sbm';
+    /* Alex 5, Dec 4 2026 (Puja's 4 lanes, HUB #12): "Not right now" gets a no-rush note and their map, not the $250 page. */
+    var t=track(band), fit=((!!OIPB[band] || (APPLIED && t==='vip')) && invest!=='not_now'), route=fit ? 'call' : (invest==='not_now' ? 'later' : 'sbm');
     if(t==='vip' && band!=='Under $50k/mo' && toVip()) return;
     var first=name.split(/\s+/)[0], utm=utms(), now=Math.floor(Date.now()/1000);
     var sms=!!(f.sms_consent && f.sms_consent.checked);
@@ -405,7 +414,7 @@ s.parentNode.insertBefore(t,s)})();
       }catch(x){}
       try{
         var fd=new FormData();
-        fd.append('_subject','Call request ('+t.toUpperCase()+'): '+band+(route==='call'?' (picking a time)':' (sent to SBM)')); fd.append('_captcha','false');
+        fd.append('_subject','Call request ('+t.toUpperCase()+'): '+band+(route==='call'?' (picking a time)':(route==='later'?' (not right now)':' (sent to SBM)'))); fd.append('_captcha','false');
         fd.append('name',name); fd.append('email',email); fd.append('phone',tel); fd.append('monthly_revenue',band);
         fd.append('team_size',team); fd.append('wants_running_without_them',goal); fd.append('investment',invest); fd.append('route',route);
         fd.append('sms_consent', sms ? 'yes (ticked the text box, sms-v1-2026-11-20)' : 'no');
@@ -415,6 +424,7 @@ s.parentNode.insertBefore(t,s)})();
       try{ localStorage.setItem('sbm_email', email); }catch(x){}
     }
     if(route==='call'){ show('p-call', first); mountCalendar(d); }
+    else if(route==='later'){ show('p-later', first); }
     else { show('p-start', first); }
   });
   try{
