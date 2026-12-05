@@ -2229,8 +2229,8 @@ s.parentNode.insertBefore(t,s)})();
    an arm (testing). A visitor keeps their arm. Taps: A = map-club-card-shown / -join / -no-thanks (as before);
    B = map-club-card-shown-b / -join-b / -no-thanks-b.
    FIX 4: /assets/ab.json club_return.on = true shows the card ONE more time when a $5K-$50K lead who said no comes back to
-   their map: map unlocked in this browser, 60+ minutes after their first card or their sign-up, never tapped Join here, never
-   reached the $77 thank-you page here (pp_bought77). Once per browser. Taps: map-club-return-shown / -join / -no-thanks.
+   their map: signed up in this browser after this code went live, 60+ minutes after their first card or their sign-up, never
+   tapped Join here, never reached the $77 thank-you page here (pp_bought77). Once per browser. Taps: map-club-return-shown / -join / -no-thanks.
    Everything ends Thu Dec 31 2026 (ET), when the free-for-life December offer ends. */
 (function(){
   var END=Date.parse('2027-01-01T00:00:00-05:00');
@@ -2315,9 +2315,13 @@ s.parentNode.insertBefore(t,s)})();
     try{
       if(!(AB && AB.club_return && AB.club_return.on===true) || Date.now()>=END) return;
       if(!get('systems_map_unlocked') || !fitStored() || get('pp_club_return') || get('pp_club_join_tap') || get('pp_bought77')) return;
-      var oto=document.getElementById('oto'); if(!oto || !oto.hidden) return;
+      /* Tess, Dec 4: only a browser where THIS code saw the sign-up or the card. The Dec 3 card never saved a Join tap, so
+         anyone who saw it (pp_club_card without pp_club_card_at) is skipped, and a map opened from an email or text link on
+         another device (no sign-up here) never gets it. */
+      if(get('pp_club_card') && !get('pp_club_card_at')) return;
       var first=parseInt(get('pp_club_card_at')||get('pp_signup_at')||'0',10);
-      if(first && Date.now()-first<WAIT) return;   /* no time saved = an older sign-up: long past the 60 minutes */
+      if(!first || Date.now()-first<WAIT) return;
+      var oto=document.getElementById('oto'); if(!oto || !oto.hidden) return;
       set('pp_club_return', String(Date.now()));
       show(true);
     }catch(x){}
