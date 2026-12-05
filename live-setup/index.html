@@ -399,11 +399,6 @@ s.parentNode.insertBefore(t,s)})();
   #proof .pp-eye{margin-bottom:18px; font-size:.72rem; letter-spacing:.13em}
   #proof .pp-lead{margin-top:12px}
 </style>
-<style>/* Puja, Nov 12 2026: "do the same timer on /live-setup/" (same as /map/) */
-.t77{display:flex;gap:8px;margin:10px 0 14px}.t77[hidden]{display:none}.final .t77{justify-content:center}
-.t77 span{flex:0 0 auto;min-width:58px;text-align:center;background:var(--ink,#2A2320);color:var(--surface,#FBF7F1);border-radius:6px;padding:8px 6px 6px}
-.t77 b{display:block;font-family:Georgia,serif;font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
-.t77 i{display:block;font-style:normal;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-top:4px}</style>
 <style>/* Puja, Nov 13 2026: today-only bonus card for $77 buyers, hidden from Sat Nov 14 00:00 ET */
 .bonus77{margin:0 0 16px;background:var(--surface);background:color-mix(in srgb,var(--accent-bright) 6%,var(--surface));border:2px solid var(--accent-bright);border-radius:6px;padding:14px 16px}
 .bonus77[hidden]{display:none}
@@ -423,7 +418,7 @@ s.parentNode.insertBefore(t,s)})();
     <div class="bar-in">
       <div class="brand">Live Second&nbsp;<b>Brain</b>&nbsp;Setup</div>
       <div class="bar-right">
-        <span class="bar-price" data-l77-open><span data-l77-clock>9d</span> <span data-l77-clocklbl>left to sign up</span></span>
+        <span class="bar-price" data-l77-open data-ls-left>Small group</span>
         <a class="btn sm" data-l77-buy href="https://buy.stripe.com/8x2fZa5KOerpfX47cY6c007" data-track="live-setup-bar">Save my spot</a>
       </div>
     </div>
@@ -447,7 +442,7 @@ s.parentNode.insertBefore(t,s)})();
           <div class="bonus77" id="bonus77" hidden><p class="b77-h">Everything you get today for $77:</p><ul><li><span class="ck">✓</span>The live setup with me, <span data-l77-session>Mon Dec 7, 2pm ET</span></li><li><span class="ck">✓</span>The Systems Setup File, so you can start tonight</li><li class="hot"><span class="ck">✓</span><b>TODAY ONLY BONUS:</b> my members-only content editing workshop, Thu Dec 3. Claude edits your videos for you, built right on top of your new second brain.</li></ul></div>
           <script>/* shown only before Sat Nov 14 00:00 ET (starts hidden, so it never flashes after), hides itself at that moment */
           (function(){ var n=document.getElementById('bonus77'), END=Date.parse('2026-11-14T00:00:00-05:00'); function c(){ var on=Date.now()<END; n.hidden=!on; return on; } if(c()){ var t=setInterval(function(){ if(!c()) clearInterval(t); },1000); } })();</script>
-          <p class="p" data-l77-open><b>Small group.</b> Spots are limited.<span data-l77-until hidden></span></p><div class="t77" data-t77><span><b data-t="d">0</b><i>days</i></span><span><b data-t="h">00</b><i>hrs</i></span><span><b data-t="m">00</b><i>min</i></span><span><b data-t="s">00</b><i>sec</i></span></div>
+          <p class="p" data-l77-open><b>Small group.</b> Spots are limited.</p>
           <p class="p" data-l77-closed hidden></p>
           <p class="p l77-note" data-l77-note hidden style="color:var(--accent,#A24A28);font-size:1.02rem"></p><div class="l77-dates" data-l77-dates></div>
           <p class="p l77-48" style="margin:-4px 0 12px;font-size:.85rem;color:var(--ink-soft)">Plans change? Email info@puja-patel.com 48 hours before your session and I can move you if another date has a seat.</p>
@@ -533,7 +528,7 @@ s.parentNode.insertBefore(t,s)})();
       <h2>Do it with me.</h2>
       <p style="text-align:center;margin:0 0 18px;max-width:52ch;font-size:1.05rem;line-height:1.55;color:var(--ink-soft)"><b>Includes the Systems Setup File today, so you can start tonight.</b> Then we finish it together, live, on <span data-l77-sday>Mon Dec 7</span>.</p>
       <div class="deal">
-          <p class="p" data-l77-open><b>Small group.</b> Spots are limited.<span data-l77-until hidden></span></p><div class="t77" data-t77><span><b data-t="d">0</b><i>days</i></span><span><b data-t="h">00</b><i>hrs</i></span><span><b data-t="m">00</b><i>min</i></span><span><b data-t="s">00</b><i>sec</i></span></div>
+          <p class="p" data-l77-open><b>Small group.</b> Spots are limited.</p>
           <p class="p" data-l77-closed hidden></p>
           <p class="p l77-note" data-l77-note hidden style="color:var(--accent,#A24A28);font-size:1.02rem"></p><div class="l77-dates" data-l77-dates></div>
           <p class="p l77-48" style="margin:-4px 0 12px;font-size:.85rem;color:var(--ink-soft)">Plans change? Email info@puja-patel.com 48 hours before your session and I can move you if another date has a seat.</p>
@@ -553,21 +548,16 @@ s.parentNode.insertBefore(t,s)})();
 </div>
 <script src="/assets/live77.js?v=1123n30"></script>
 <script>
-  /* Puja, Nov 11 2026: the live setup page. $77 until Fri Nov 13, or Fri Nov 20 for new leads after it, 11:59pm ET (assets/live77.js). */
+  /* Puja, Nov 11 2026: the live setup page. Always $77 (Dec 2 2026); dates and spots come from assets/live77.js. */
   if(window.ppLive77) ppLive77.start();
-  /* the timer boxes tick every second toward this person's deadline; hidden once $77 ends */
+  /* Puja, Dec 4 2026 ("Yes, with your picks"): no countdown clocks, only spots. The top bar shows the picked date's open spots. */
   (function(){
-    function tick(){
-      if(!window.ppLive77) return;
-      var left=Math.max(0,ppLive77.deadline()-Date.now()), s=Math.floor(left/1000), p=function(n){ return (n<10?'0':'')+n; };
-      var v={d:Math.floor(s/86400), h:p(Math.floor(s%86400/3600)), m:p(Math.floor(s%3600/60)), s:p(s%60)};
-      document.querySelectorAll('[data-t77]').forEach(function(t){
-        t.hidden=left<=0;
-        t.querySelectorAll('[data-t]').forEach(function(n){ n.textContent=v[n.getAttribute('data-t')]; });
-        var dl=t.querySelector('[data-t="d"]+i'); if(dl) dl.textContent=v.d===1?'day':'days';
-      });
+    function seats(){
+      if(!window.ppLive77 || !ppLive77.session) return;
+      var n=ppLive77.session().left, w=(typeof n==='number' && n>0) ? n+(n===1?' spot left':' spots left') : 'Small group';
+      document.querySelectorAll('[data-ls-left]').forEach(function(el){ if(el.textContent!==w) el.textContent=w; });
     }
-    tick(); setInterval(tick,1000);
+    seats(); setInterval(seats,1000);
   })();
   try{ if(window.fbq) fbq('track','ViewContent',{ content_name:'live_setup' }); }catch(x){}
 </script>
