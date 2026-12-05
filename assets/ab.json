@@ -13,5 +13,13 @@
   "b": 0.5,
   "started": "2026-11-30",
   "note": "TEST 4: share of the visitors who see the locked sign-up form and get arm B (the mobile number is optional). 0 = everyone gets today's form. apps/command/ab_watch.py sets this to 0 if B does worse."
+ },
+ "t5": {
+  "b": 0.0,
+  "note": "TEST 5 (Puja's club plan, fix 2): share of $5K-$50K sign-ups who tap no thanks and get club card B (new words, Circle help after the tap). 0 = everyone gets card A (the Dec 3 card)."
+ },
+ "club_return": {
+  "on": false,
+  "note": "FIX 4 (Puja's club plan): true = show the club card once more when a $5K-$50K lead who said no comes back to their map (60+ min later, never tapped Join, never bought the $77 here). false = off."
  }
 }
