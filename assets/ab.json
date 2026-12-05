@@ -15,8 +15,8 @@
   "note": "TEST 4: share of the visitors who see the locked sign-up form and get arm B (the mobile number is optional). 0 = everyone gets today's form. apps/command/ab_watch.py sets this to 0 if B does worse."
  },
  "t5": {
-  "b": 0.0,
-  "note": "TEST 5 (Puja's club plan, fix 2): share of $5K-$50K sign-ups who tap no thanks and get club card B (new words, Circle help after the tap). 0 = everyone gets card A (the Dec 3 card)."
+  "b": 1.0,
+  "note": "Club card B for everyone (Puja Sat Dec 5: 'lets use the new one'; was a 50/50 test). 1.0 = every $5K-$50K 'no thanks' tapper gets card B. 0 = everyone gets card A (the Dec 3 card). Undo: club_card_go.sh --off card."
  },
  "club_return": {
   "on": true,
