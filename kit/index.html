@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puja Patel · Media Kit</title>
+<meta name="robots" content="noindex, nofollow">
+<!--
+  Unlisted media kit page for brand pitches (PREPARED Dec 6 2026, NOT LIVE until Puja picks "Gmail + link").
+  Link format: https://puja-patel.com/kit/?b=<brand-id>   e.g. /kit/?b=wise-business
+  Tracking: reuses /assets/visits.js (views + link clicks to Supabase). The script below turns ?b= into
+  utm_source=brand_pitch, utm_medium=email, utm_campaign=media_kit, utm_content=<brand-id> before visits.js runs,
+  so each brand's opens and PDF clicks show up per brand in the Link Analyzer. No Meta pixel on purpose
+  (brands are not an ad audience). Not in sitemap.xml, nothing links here.
+-->
+<script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search);
+    var b = (q.get("b") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 60);
+    if (b && !q.get("utm_content")) {
+      q.set("utm_source", "brand_pitch");
+      q.set("utm_medium", "email");
+      q.set("utm_campaign", "media_kit");
+      q.set("utm_content", b);
+      history.replaceState(null, "", location.pathname + "?" + q.toString());
+    }
+  } catch (e) {}
+})();
+</script>
+<script src="/assets/visits.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Jost:wght@400;500;600&display=swap">
+<style>
+  :root { --bg: #F4EDE2; --ink: #2E2018; --muted: #6E5A4C; --blush: #C98478; --line: #D9CBB9; --cream: #F4EDE2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Jost", "Avenir Next", Arial, sans-serif; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 32px max(16px, env(safe-area-inset-left, 0px)) 48px max(16px, env(safe-area-inset-right, 0px)); }
+  .kicker { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--blush); font-weight: 600; }
+  h1 { font-family: "Bodoni Moda", Georgia, serif; font-weight: 500; font-size: clamp(32px, 7vw, 48px); margin: 6px 0 4px; line-height: 1.05; }
+  .niche { font-family: "Bodoni Moda", Georgia, serif; font-style: italic; color: var(--muted); font-size: 18px; margin: 0 0 20px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 22px; }
+  .btn { display: inline-block; background: var(--ink); color: var(--cream); text-decoration: none; font-weight: 600; padding: 12px 18px; border-radius: 10px; }
+  .btn.alt { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+  .btn:focus-visible { outline: 2px solid var(--blush); outline-offset: 2px; }
+  figure { margin: 0; }
+  figure a { display: block; }
+  img { max-width: 100%; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 10px 40px rgba(46,32,24,.18); }
+  .foot { margin-top: 20px; font-size: 14px; color: var(--muted); line-height: 1.5; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="kicker">Media kit + rates · December 2026</div>
+  <h1>Puja Patel</h1>
+  <p class="niche">The 26-year-old who runs her business with an AI team, and has a life.</p>
+  <div class="actions">
+    <a class="btn" href="/kit/Puja_Patel_Media_Kit_Dec2026.pdf" data-track="kit_download_pdf" download>Download the media kit (PDF)</a>
+    <a class="btn alt" href="mailto:info@puja-patel.com?subject=Brand%20partnership" data-track="kit_email_puja">Email Puja</a>
+  </div>
+  <figure>
+    <a href="/kit/Puja_Patel_Media_Kit_Dec2026.pdf" data-track="kit_open_pdf_image"><img src="/kit/preview.jpg" width="1105" height="1430" alt="Puja Patel media kit, one page: audience totals, who they are, packages and rates"></a>
+  </figure>
+  <p class="foot">Questions or a brief: info@puja-patel.com · puja-patel.com</p>
+</main>
+</body>
+</html>
