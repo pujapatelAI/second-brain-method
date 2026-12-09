@@ -84,7 +84,8 @@ window.VIP_CONFIG = {
   // waitlist: these not met (decision maker always required). A no to the Dec 15 workshop, or applying after it
   // closes, no longer waitlists anyone (Nov 25 2026). Same rules as CommandOS
   // data/marketing/systems_map/vip_applications.json auto_approve: change both together.
-  AUTO_APPROVE: { bands:["$50k to $75k/mo", "$75k to $250k/mo"], investment:["yes", "need_to_talk"], exclude_start:["I'm only exploring"] },
+  // Puja, Dec 9 2026 ("Yes, use them"): start must be the January group (start); /class/ CLASS_CONFIG.AUTO_APPROVE uses the same lists.
+  AUTO_APPROVE: { bands:["$50k to $75k/mo", "$75k to $250k/mo"], investment:["yes", "need_to_talk"], exclude_start:["I'm only exploring"], start:["Start in the January group (Mon Jan 4)"] },
   WAITLIST_URL: "/vip/waitlist/",
   // Puja, Nov 25 2026: after the application, an applicant who fits can book a call. /book/ lets them past its
   // VIP redirect when this browser holds the flag below (set at submit, kept FLAG_DAYS days). FIT_ONLY = the same
@@ -911,7 +912,7 @@ window.VIP_CONFIG = {
     var cohort = (!closed && a.can_attend==='yes') ? CFG.COHORT : CFG.MAIN_COHORT;
     var R=CFG.AUTO_APPROVE||{}, inList=function(list,v){ return (list||[]).indexOf(v)>-1; };
     var fits = a.decision_maker==='yes' && inList(R.bands,a.revenue)
-      && inList(R.investment,a.investment) && !inList(R.exclude_start,a.start);
+      && inList(R.investment,a.investment) && !inList(R.exclude_start,a.start) && (!R.start || inList(R.start,a.start));
     var waitlisted = !fits;
     var utm=utms(), now=Math.floor(Date.now()/1000);
     var Q=CFG.QUALIFIED||{}, has=function(list,v){ return (list||[]).indexOf(v)>-1; };

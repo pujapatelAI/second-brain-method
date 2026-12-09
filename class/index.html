@@ -63,7 +63,11 @@ window.CLASS_CONFIG = {
   // The ONE revenue answer that gets the 3 questions and "you're in". Everyone else goes on to the normal map and the $77.
   QUAL_BANDS: ["$50k to $75k/mo", "$75k to $250k/mo"],   /* Puja, Nov 28 2026 ("2 yes"): $50-75K owners get in too, to match /vip/ */
   ICS: "/assets/vip_workshop_dec15.ics",
-  LEAD_WEBHOOK_URL: "https://formsubmit.co/ajax/info@puja-patel.com"
+  LEAD_WEBHOOK_URL: "https://formsubmit.co/ajax/info@puja-patel.com",
+  // Puja, Dec 9 2026 ("Yes, use them"): the budget + Q1 timing questions. "You're in" = decision maker + can attend + these. Same rules as
+  // /vip/ VIP_CONFIG.AUTO_APPROVE and CommandOS data/marketing/systems_map/vip_applications.json auto_approve: change all three together.
+  AUTO_APPROVE: { investment:["yes", "need_to_talk"], start:["Start in the January group (Mon Jan 4)"] },
+  WAITLIST_URL: "/vip/waitlist/"
 };
 </script>
 <style>
@@ -384,12 +388,28 @@ window.CLASS_CONFIG = {
         </div>
 
         <div id="cls-step2" style="display:none">
-          <p class="fine" style="margin:0 0 14px">Thanks, <span data-first>there</span>. Three more quick ones.</p>
+          <p class="fine" style="margin:0 0 14px">Thanks, <span data-first>there</span>. Five more quick ones.</p>
           <div class="field" id="q-dm">
             <label>Are you the owner, or the person who decides on this?</label>
             <div class="radios">
               <label><input type="radio" name="decision_maker" value="yes"> Yes, that's me</label>
               <label><input type="radio" name="decision_maker" value="no"> No, I'm looking on their behalf</label>
+            </div>
+          </div>
+          <div class="field" id="q-invest">
+            <label>If it's a fit, my VIP program is $2,500 a month for 6 months. Is that an investment you can make in 2027?</label>
+            <div class="radios">
+              <label><input type="radio" name="investment" value="yes"> Yes</label>
+              <label><input type="radio" name="investment" value="need_to_talk"> Yes, after I talk to my partner</label>
+              <label><input type="radio" name="investment" value="not_now"> Not right now</label>
+            </div>
+          </div>
+          <div class="field" id="q-start">
+            <label>Is fixing this a priority for you in Q1 2027?</label>
+            <div class="radios">
+              <label><input type="radio" name="start" value="Start in the January group (Mon Jan 4)"> Yes, I'd start in January</label>
+              <label><input type="radio" name="start" value="Later in 2027"> Later in 2027</label>
+              <label><input type="radio" name="start" value="I'm only exploring"> Just exploring</label>
             </div>
           </div>
           <div class="field" id="q-plate"><label for="c-plate">What do you most want off your plate?</label><textarea id="c-plate" name="plate" maxlength="600"></textarea></div>
@@ -400,7 +420,7 @@ window.CLASS_CONFIG = {
               <label><input type="radio" name="can_attend" value="no"> No</label>
             </div>
           </div>
-          <p class="err" id="c-err2">Please answer all three.</p>
+          <p class="err" id="c-err2">Please answer all five.</p>
           <div class="nav"><button class="btn" type="submit" id="c-go2">Finish <span aria-hidden="true">&rarr;</span></button></div>
         </div>
       </form>
@@ -441,7 +461,7 @@ window.CLASS_CONFIG = {
    events (MapSignup, Qualified10K, MapFit, SubmitApplication), same FormSubmit copy to info@. Phone is stored as mobile_phone (+E.164).
    Then: a QUAL_BANDS answer ($50k to $75k/mo or $75k to $250k/mo) gets STEP 2 (decision maker, what they want off their plate, can they be there live).
      yes + yes  -> "You're in": writes vip_applicant / vip_cohort / vip_decision_maker / vip_can_attend / vip_revenue_band and
-                   vip_apply_page=class_short (apps/command/vip_applications.py approves it without a price question), a vip_application event,
+                   vip_apply_page=class_short (Dec 9 2026: plus vip_investment + vip_start; vip_applications.py approves it by the same rule as /vip/), a vip_application event,
                    the Pixel event ClassQualified, and shows the class date + calendar link. The approval job sends the invite (no OpMap since Nov 30 2026).
      yes + no   -> the class is live only, no replay: on to the free Systems Map.     no -> the class is for the person who decides: the map.
    Everyone else goes straight to the normal map (unlocked on this browser) and the $77 path. After CLOSES_AT the page sends everyone to /map/. */
@@ -587,28 +607,33 @@ window.CLASS_CONFIG = {
 
   /* ---------- step 2: three questions, then "you're in" */
   function step2(){
-    var dm=radio('decision_maker'), plate=f.plate.value.trim(), att=radio('can_attend'), err=$('c-err2');
+    var dm=radio('decision_maker'), plate=f.plate.value.trim(), att=radio('can_attend'), inv=radio('investment'), st=radio('start'), err=$('c-err2');
     err.classList.remove('on');
-    if(!dm || plate.length<3 || !att){ err.classList.add('on'); return; }
+    if(!dm || !inv || !st || plate.length<3 || !att){ err.classList.add('on'); return; }
     $('c-go2').disabled=true;
-    var now=Math.floor(Date.now()/1000), u=utms(), isIn=(dm==='yes' && att==='yes');
+    /* Puja, Dec 9 2026: decision maker + can attend + budget + Q1 timing = in. Decision maker + can attend but not the budget or timing =
+       a sent application the approval job waitlists (same rule), and this page goes to /vip/waitlist/ like /vip/ does. */
+    var R=C.AUTO_APPROVE||{}, inList=function(l,v){ return (l||[]).indexOf(v)>-1; };
+    var applies=(dm==='yes' && att==='yes'), fits=(inList(R.investment,inv) && inList(R.start,st));
+    var now=Math.floor(Date.now()/1000), u=utms(), isIn=(applies && fits), isWait=(applies && !fits);
     try{
       if(window._cio){
-        var vp={ id:L.email, email:L.email, first_name:L.first, full_name:L.name.slice(0,120), mobile_phone:L.tel, class_plate:cut(plate,300), class_decision_maker:(dm==='yes'), class_can_attend:att };
-        if(isIn){
+        var vp={ id:L.email, email:L.email, first_name:L.first, full_name:L.name.slice(0,120), mobile_phone:L.tel, class_plate:cut(plate,300), class_decision_maker:(dm==='yes'), class_can_attend:att,
+                 vip_investment:inv, vip_start:st };
+        if(applies){
           vp.vip_applicant=true; vp.vip_applied_at=now; vp.vip_cohort=C.COHORT; vp.vip_revenue_band=L.rev; vp.vip_decision_maker=true; vp.vip_can_attend='yes';
           vp.vip_apply_page='class_short'; vp.vip_apply_campaign=cut(u.utm_campaign,60); vp.vip_apply_content=cut(u.utm_content,60); vp.class_in=true; vp.class_in_at=now;
         }
         _cio.identify(vp);
-        if(isIn) _cio.track('vip_application',{ cohort:C.COHORT, page:'class_short', utm_source:u.utm_source, utm_medium:u.utm_medium, utm_campaign:u.utm_campaign, utm_content:u.utm_content,
-          decision_maker:'yes', revenue:L.rev, can_attend:'yes', what:cut(plate,1000) });
+        if(applies) _cio.track('vip_application',{ cohort:C.COHORT, page:'class_short', utm_source:u.utm_source, utm_medium:u.utm_medium, utm_campaign:u.utm_campaign, utm_content:u.utm_content,
+          decision_maker:'yes', revenue:L.rev, can_attend:'yes', investment:inv, start:st, what:cut(plate,1000) });
       }
     }catch(e){}
     try{ if(isIn && window.fbq) fbq('trackCustom','ClassQualified'); }catch(e){}
-    try{ if(window.gtag) gtag('event', isIn ? 'class_in' : 'class_not_in', { form:'class' }); }catch(e){}
+    try{ if(window.gtag) gtag('event', isIn ? 'class_in' : (isWait ? 'class_waitlist' : 'class_not_in'), { form:'class' }); }catch(e){}
     try{
-      var fd=new FormData(); fd.append('_subject', (isIn ? 'CLASS: you\'re in' : 'Class: not in (' + (dm==='yes' ? 'cannot attend' : 'not the decision maker') + ')') + ' · ' + L.rev); fd.append('_captcha','false');
-      fd.append('name',L.name); fd.append('email',L.email); fd.append('phone',L.tel); fd.append('revenue',L.rev); fd.append('decision_maker',dm); fd.append('can_attend',att); fd.append('plate',plate);
+      var fd=new FormData(); fd.append('_subject', (isIn ? 'CLASS: you\'re in' : isWait ? 'Class: waitlist (budget or timing)' : 'Class: not in (' + (dm==='yes' ? 'cannot attend' : 'not the decision maker') + ')') + ' · ' + L.rev); fd.append('_captcha','false');
+      fd.append('name',L.name); fd.append('email',L.email); fd.append('phone',L.tel); fd.append('revenue',L.rev); fd.append('decision_maker',dm); fd.append('can_attend',att); fd.append('investment',inv); fd.append('start',st); fd.append('plate',plate);
       fd.append('utm_campaign',u.utm_campaign); fd.append('utm_content',u.utm_content);
       fetch(C.LEAD_WEBHOOK_URL,{ method:'POST', headers:{'Accept':'application/json'}, body:fd, keepalive:true }).catch(function(){});
     }catch(e){}
@@ -619,6 +644,7 @@ window.CLASS_CONFIG = {
       try{ $('p-in').scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){}
       return;
     }
+    if(isWait){ setTimeout(function(){ location.replace(C.WAITLIST_URL); }, 1200); return; }
     $('p-other-msg').textContent = (dm!=='yes')
       ? 'This class is for the person who decides on this. Here is your free Systems Map.'
       : 'This class is live only, with no replay, so it needs you there. Here is your free Systems Map.';
