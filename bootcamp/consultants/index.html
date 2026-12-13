@@ -234,7 +234,7 @@ s.parentNode.insertBefore(t,s)})();
       <div class="eyebrow">Second Brain Bootcamp · for consultants, coaches + agencies</div>
       <h1>Your second brain running in 2 weeks.</h1>
       <p class="lead">For consultants, coaches and agencies doing $10K to $50K a month. By Day 10, Claude knows your offers, your clients, your voice and how you decide. So your next proposal or client update starts from your business, not a blank page.</p>
-      <div class="next" id="next"><div id="bc-next"><p class="pb-h">Next group</p><p class="when">Mon Jan 11 to Fri Jan 22</p><p class="meta"><b>Live with me:</b> Mon Jan 11, Wed Jan 13, Tue Jan 19 (Mon is a holiday) and Fri Jan 22, 2pm ET <mark class="pick">PUJA PICK</mark></p><p class="meta">10 seats · Join by Fri Jan 8</p><div class="btns"><a class="btnlink seat" href="#CHECKOUT_2027-01-11-consultants" data-group="2027-01-11-consultants" data-value="997">Save my seat · $997 <span aria-hidden="true">&rarr;</span></a><a class="btnlink ghost seat" href="#CHECKOUT_2027-01-11-consultants_1to1" data-group="2027-01-11-consultants" data-value="1997">Save my seat + 1:1 · $1,997 <span aria-hidden="true">&rarr;</span></a></div><p class="under">The 1:1 add-on has 3 spots per group.</p></div></div>
+      <div class="next" id="next"><div id="bc-next"><p class="pb-h">Next group</p><p class="when">Mon Jan 11 to Fri Jan 22</p><p class="meta"><b>Live with me:</b> Mon Jan 11, Wed Jan 13, Tue Jan 19 (Mon is a holiday) and Fri Jan 22, 2pm ET</p><p class="meta">10 seats · Join by Fri Jan 8</p><div class="btns"><a class="btnlink seat" href="#CHECKOUT_2027-01-11-consultants" data-group="2027-01-11-consultants" data-value="997">Save my seat · $997 <span aria-hidden="true">&rarr;</span></a><a class="btnlink ghost seat" href="#CHECKOUT_2027-01-11-consultants_1to1" data-group="2027-01-11-consultants" data-value="1997">Save my seat + 1:1 · $1,997 <span aria-hidden="true">&rarr;</span></a></div><p class="under">The 1:1 add-on has 3 spots per group.</p></div></div>
       <p class="under">Not your industry? <a href="/bootcamp/#groups">See all the groups</a>.</p>
     </div>
 
@@ -309,7 +309,7 @@ s.parentNode.insertBefore(t,s)})();
           <li><b>4 live sessions with me</b><span>Day 1 setup, Day 3 voice + team, Day 6 check-in, Day 10 the test. Recorded, in case you miss one.</span></li>
           <li><b>A short step each weekday</b><span>20 to 30 minutes, posted in our private group. Ask me questions there. I answer on weekdays.</span></li>
           <li><b>Ready-made files for every step</b><span>Prompts and templates, so you never start from a blank page.</span></li>
-          <li><b>A small group</b><span>Up to 10 people, all consultants, coaches and agencies.</span></li>
+          <li><b>A small group</b><span>Up to 10 owners, so there&#x27;s time for your questions.</span></li>
           <li><b>Yours to keep</b><span>Your second brain lives in your own files. You keep all of it.</span></li>
         </ul>
       </div>
@@ -337,7 +337,7 @@ s.parentNode.insertBefore(t,s)})();
       </div>
       <div class="card">
         <p class="pb-h">My promise</p>
-        <p>Come to the 4 live sessions, or watch the replay that week, and do each day's step. If Claude can't answer your 10 questions by Day 10, you join the next group free.</p>
+        <p>Come to the 4 live sessions, or watch the replay that week, and do each day's step. If Claude can't answer your 10 questions by Day 10, you join the next group free, one time.</p>
       </div>
       <a class="btnlink" href="#next">Save my seat <span aria-hidden="true">&rarr;</span></a>
     </section>
@@ -345,7 +345,7 @@ s.parentNode.insertBefore(t,s)})();
     <section class="blk" id="dates">
       <div class="eyebrow">2027 dates</div>
       <h2>Groups for consultants, coaches + agencies.</h2>
-      <p class="sub">Monday to Friday, 2 weeks in a row. Live sessions at 2pm ET <mark class="pick">PUJA PICK</mark>.</p>
+      <p class="sub">Monday to Friday, 2 weeks in a row. Live sessions at 2pm ET.</p>
       <ul class="dates" id="bc-dates">
         <li class="is-next"><div><span class="d">Mon Jan 11 to Fri Jan 22</span><span class="l">Live: Mon Jan 11 · Wed Jan 13 · Tue Jan 19 (Mon is a holiday) · Fri Jan 22</span></div><div class="act"><span class="s">Next group · 10 seats · Join by Fri Jan 8</span></div></li>
         <li class=""><div><span class="d">Mon Mar 8 to Fri Mar 19</span><span class="l">Live: Mon Mar 8 · Wed Mar 10 · Mon Mar 15 · Fri Mar 19</span></div><div class="act"><a class="small-btn ghost" href="#list">Join the list</a></div></li>
@@ -483,7 +483,9 @@ s.parentNode.insertBefore(t,s)})();
     var soon=null;
     D.groups.forEach(function(g){ if(state(g)==='open' && (!soon || g.start<soon.start)) soon=g; });
     var s=$('bc-soonest');
-    if(s && soon) s.innerHTML=money(soon.price)+'. '+soon.seats+' seats a group. Next group: <b>'+esc(soon.start_label)+'</b>, for '+esc((D.industries[soon.industry]||{}).for||'')+'.';
+    if(s && soon) s.innerHTML=money(soon.price)+'. '+soon.seats+' seats a group. Next group: <b>'+esc(soon.start_label)+'</b>, '+(soon.open_to_all?'open to every industry':'for '+esc((D.industries[soon.industry]||{}).for||''))+'.';
+    // a group open to every industry gets its seat buttons right here, so any owner can join it from the hub
+    if(s && soon && soon.open_to_all && sellable(soon)) s.innerHTML+='<div class="btns">'+seatBtns(soon,true)+'</div>';
     document.querySelectorAll('[data-next]').forEach(function(el){
       var g=nextOf(el.getAttribute('data-next'));
       el.innerHTML=g ? 'Next group: <b>'+esc(g.start_label)+' to '+esc(g.end_label)+'</b>' : 'Next group: <b>2028</b>';

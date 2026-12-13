@@ -235,7 +235,7 @@ s.parentNode.insertBefore(t,s)})();
       <h1>Your second brain running in 2 weeks.</h1>
       <p class="lead">By Day 10, Claude knows your business like a co-founder: your offers, clients, team, systems, voice, and how you decide. You prove it with 10 questions.</p>
       <a class="btnlink" href="#groups">Find your group <span aria-hidden="true">&rarr;</span></a>
-      <p class="under" id="bc-soonest">$997. 10 seats a group. Next group: <b>Mon Jan 11</b>, for consultants, coaches + agencies.</p>
+      <div class="under" id="bc-soonest">$997. 10 seats a group. Next group: <b>Mon Jan 11</b>, open to every industry.</div>
     </div>
 
     <section class="blk" id="groups">
@@ -344,7 +344,7 @@ s.parentNode.insertBefore(t,s)})();
           <li><b>4 live sessions with me</b><span>Day 1 setup, Day 3 voice + team, Day 6 check-in, Day 10 the test. Recorded, in case you miss one.</span></li>
           <li><b>A short step each weekday</b><span>20 to 30 minutes, posted in our private group. Ask me questions there. I answer on weekdays.</span></li>
           <li><b>Ready-made files for every step</b><span>Prompts and templates, so you never start from a blank page.</span></li>
-          <li><b>A small group</b><span>Up to 10 owners, all in your industry.</span></li>
+          <li><b>A small group</b><span>Up to 10 owners, so there&#x27;s time for your questions.</span></li>
           <li><b>Yours to keep</b><span>Your second brain lives in your own files. You keep all of it.</span></li>
         </ul>
       </div>
@@ -372,7 +372,7 @@ s.parentNode.insertBefore(t,s)})();
       </div>
       <div class="card">
         <p class="pb-h">My promise</p>
-        <p>Come to the 4 live sessions, or watch the replay that week, and do each day's step. If Claude can't answer your 10 questions by Day 10, you join the next group free.</p>
+        <p>Come to the 4 live sessions, or watch the replay that week, and do each day's step. If Claude can't answer your 10 questions by Day 10, you join the next group free, one time.</p>
       </div>
       <a class="btnlink" href="#groups">Find your group <span aria-hidden="true">&rarr;</span></a>
     </section>
@@ -485,7 +485,9 @@ s.parentNode.insertBefore(t,s)})();
     var soon=null;
     D.groups.forEach(function(g){ if(state(g)==='open' && (!soon || g.start<soon.start)) soon=g; });
     var s=$('bc-soonest');
-    if(s && soon) s.innerHTML=money(soon.price)+'. '+soon.seats+' seats a group. Next group: <b>'+esc(soon.start_label)+'</b>, for '+esc((D.industries[soon.industry]||{}).for||'')+'.';
+    if(s && soon) s.innerHTML=money(soon.price)+'. '+soon.seats+' seats a group. Next group: <b>'+esc(soon.start_label)+'</b>, '+(soon.open_to_all?'open to every industry':'for '+esc((D.industries[soon.industry]||{}).for||''))+'.';
+    // a group open to every industry gets its seat buttons right here, so any owner can join it from the hub
+    if(s && soon && soon.open_to_all && sellable(soon)) s.innerHTML+='<div class="btns">'+seatBtns(soon,true)+'</div>';
     document.querySelectorAll('[data-next]').forEach(function(el){
       var g=nextOf(el.getAttribute('data-next'));
       el.innerHTML=g ? 'Next group: <b>'+esc(g.start_label)+' to '+esc(g.end_label)+'</b>' : 'Next group: <b>2028</b>';
