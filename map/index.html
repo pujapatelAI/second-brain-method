@@ -1574,8 +1574,8 @@ s.parentNode.insertBefore(t,s)})();
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","xni1glpbqz");</script>
 <script>
 /* Systems Map email gate. Any real entry unlocks. The lead goes to Customer.io
-   (systems_map_* attributes + a systems_map_optin event) with a formsubmit copy
-   to info@. Phone is stored as mobile_phone (+E.164), NOT the `phone`
+   (systems_map_* attributes + a systems_map_optin event). info@ gets the 15-min
+   sign-up email from map_signup_alert.py (no formsubmit copy since Dec 2026). Phone is stored as mobile_phone (+E.164), NOT the `phone`
    identifier, which Customer.io rejects on bad or duplicate values.
    Never writes `source` or `purchased`. Funnel gate, not DRM. */
 (function(){
@@ -1776,19 +1776,12 @@ s.parentNode.insertBefore(t,s)})();
           _cio.track('systems_map_optin',tprops);
         }
       }catch(x){}
-      try{
-        var fd=new FormData();
-        fd.append('_subject','Systems Map: new sign-up'); fd.append('_captcha','false');
-        fd.append('name',name); fd.append('email',email); fd.append('phone',tel || '(none given)');
-        fd.append('industry',ind==='Other' ? 'Other: '+indo : ind); fd.append('monthly_revenue',rev); fd.append('revenue_detail',revd);
-        fd.append('utm_source',params.get('utm_source')||''); fd.append('join_250',join);
-        fd.append('sms_consent', sms ? 'yes (ticked the text box, sms-v1-2026-11-20)' : 'no');
-        fetch('https://formsubmit.co/ajax/info@puja-patel.com',{ method:'POST', headers:{'Accept':'application/json'}, body:fd, keepalive:true }).catch(function(){});
-      }catch(x){}
+      /* No formsubmit copy (Puja Dec 13 2026: "Only ours, every 15 min"): info@ gets one email every 15 min
+         from apps/command/map_signup_alert.py, which reads the systems_map_optin event above. */
     }
     try{ localStorage.setItem(KEY,'1'); }catch(x){}
     /* Yes to $250: straight to the membership page. The map stays unlocked on this browser and its email has the link.
-       The short wait lets Meta, Customer.io and the form email send before the page changes. */
+       The short wait lets Meta and Customer.io send before the page changes. */
     if(join==='yes'){
       var sb=f.querySelector('button[type="submit"]'); if(sb){ sb.disabled=true; sb.textContent='taking you there…'; }
       setTimeout(function(){ location.href='/second-brain-method/?from=map-yes'; }, 900);
