@@ -1794,10 +1794,12 @@ s.parentNode.insertBefore(t,s)})();
       return;
     }
     /* Yes to $250: straight to the membership page. The map stays unlocked on this browser and its email has the link.
-       The short wait lets Meta and Customer.io send before the page changes. */
+       The short wait lets Meta and Customer.io send before the page changes.
+       Bootcamp go-live (Puja Dec 13 2026, SBM closed to new members): this path now goes to /bootcamp/. It only runs if
+       ASK250 is turned back on (off since Nov 18). Join250Yes / Join250Maybe above are left as they are: they can't fire. */
     if(join==='yes'){
       var sb=f.querySelector('button[type="submit"]'); if(sb){ sb.disabled=true; sb.textContent='taking you there…'; }
-      setTimeout(function(){ location.href='/second-brain-method/?from=map-yes'; }, 900);
+      setTimeout(function(){ location.href='/bootcamp/?from=map-yes'; }, 900);
       return;
     }
     unlock();
@@ -2010,6 +2012,25 @@ s.parentNode.insertBefore(t,s)})();
       '<p class="vm-who">Book a call with me about the 14-Day Owner Absence Test.</p>'+
       '<a class="btn" href="/book/" data-track="map-'+where+'-oip-book">book a call with me &rarr;</a></div>';
   }
+  /* Bootcamp go-live (Puja Dec 13 2026: "$10K-50K = the $997 bootcamp right away"; the $250 is closed to new members).
+     $10k-$50k/mo sign-ups see the AI Operating System Bootcamp here and in the two map boxes, where they saw the $77.
+     Healthcare stays out (Puja: "I don't want to do anything with healthcare"): those leads keep the $77 screen, as before.
+     Industry = pp_lead (this browser only); a browser with no answer (an email link on another device) counts as not healthcare.
+     $5k-$10k, under $5k, $50k+ and $250k+ don't change. No Meta event here (no data-vipmap): taps are the data-track labels. */
+  var BCB=['$10k to $15k/mo','$15k to $30k/mo','$30k to $50k/mo'];
+  function health(){ try{ var l=JSON.parse(localStorage.getItem('pp_lead')||'{}')||{}; return /health|wellness|fitness|medical/i.test(l.industry||''); }catch(x){ return false; } }
+  function bcFit(b){ return BCB.indexOf(b)>=0 && !health(); }
+  var BCQ='utm_source=map&amp;utm_medium=site&amp;utm_campaign=map_bootcamp';
+  function bcBlock(where, full){
+    var ck=function(t){ return '<li><span class="ck">&#10003;</span>'+t+'</li>'; };
+    /* the Jan 11 group's registration closes Thu Dec 31, 11:59 PM ET (Puja Dec 14); after that the bootcamp page shows the next group */
+    var next=Date.now() < Date.parse('2027-01-01T05:00:00Z') ? '<p class="vm-deal">Next group: Mon Jan 11 to Fri Jan 22. 10 seats. Registration closes Thu Dec 31.</p>' : '';
+    return '<div class="vipmap"><h2'+(full?' id="oto-h"':'')+'>1 hour a day for 10 days. Then your AI does the work you now do by hand.</h2>'+
+      '<p class="vm-who">My AI Operating System Bootcamp. 1 hour a day for 10 days, live with me, in a small group.</p>'+
+      (full ? '<p style="margin:0 0 4px">You leave with:</p><ul class="get77">'+ck('your whole business, written down where your AI can read it')+
+        ck('your AI put to work on getting clients, doing the work, support, marketing and money')+'</ul>' : '')+next+
+      '<a class="btn" href="/bootcamp/?'+BCQ+'&amp;utm_content='+where+'" data-track="map-'+where+'-bootcamp">See the bootcamp &rarr;</a></div>';
+  }
   /* Meta: one custom event per button, nothing revenue-related attached (same as VIPFit, OIPFit, Join250Yes). */
   document.addEventListener('click', function(e){
     var a=e.target && e.target.closest ? e.target.closest('a[data-vipmap]') : null;
@@ -2031,6 +2052,12 @@ s.parentNode.insertBefore(t,s)})();
         var vt=document.querySelector('.offer'), vc=document.querySelector('.cta');
         if(vt){ vt.className='offer offer-live'; vt.innerHTML=vipBlock('top', false); }
         if(vc){ vc.className='cta'; vc.innerHTML=vipBlock('bottom', false); }
+        return;
+      }
+      /* Bootcamp go-live: $10k-$50k/mo (not healthcare) get the bootcamp in both boxes, not the $77. */
+      if(bcFit(b)){
+        if(ut){ ut.className='offer offer-live'; ut.innerHTML=bcBlock('top', false); }
+        if(uc){ uc.className='cta'; uc.innerHTML=bcBlock('bottom', false); }
         return;
       }
       if(!s) return;
@@ -2163,6 +2190,17 @@ s.parentNode.insertBefore(t,s)})();
         oto.querySelector('.skip').addEventListener('click', function(){ oto.hidden=true; document.documentElement.style.overflow=''; window.scrollTo(0,0); });
         return;
       }
+      /* Bootcamp go-live (Puja Dec 13 2026): a $10k-$50k/mo sign-up (not healthcare) sees the bootcamp here, not the $77.
+         "not now" still leads to the free Systems Club card (SKIPS in CLUB-CARD-v2). */
+      if(bcFit(rev) && oto){
+        oto.querySelector('.otocard').innerHTML=
+          '<div class="ok">&#10003; your map is unlocked</div>'+bcBlock('unlock', true)+
+          '<button type="button" class="skip" data-track="map-unlock-bootcamp-no-thanks">not now, show me my map</button>';
+        oto.hidden=false; document.documentElement.style.overflow='hidden';
+        try{ clarity('event','map_bootcamp_screen_shown'); }catch(x){}
+        oto.querySelector('.skip').addEventListener('click', function(){ oto.hidden=true; document.documentElement.style.overflow=''; window.scrollTo(0,0); });
+        return;
+      }
       if(!oto || !s || TIMED.indexOf(rev)<0 || !window.ppLive77) return;
       oto.querySelector('.otocard').innerHTML=
         '<div class="ok">&#10003; your map is unlocked</div>'+
@@ -2241,7 +2279,7 @@ s.parentNode.insertBefore(t,s)})();
 (function(){
   var END=Date.parse('2027-01-01T00:00:00-05:00');
   var JOIN='https://second-brain-method.circle.so/join?invitation_token=bea69f1bf22065b2ca302a8ca9a423078b1a1f31-8bd958c0-1cee-4157-9873-b0471a40beab&utm_source=map&utm_medium=site&utm_campaign=club_card';
-  var SKIPS=['map-unlock-no-thanks','map-unlock-no-thanks-b','map-unlock-vip-no-thanks'];
+  var SKIPS=['map-unlock-no-thanks','map-unlock-no-thanks-b','map-unlock-vip-no-thanks','map-unlock-bootcamp-no-thanks'];   /* + the bootcamp screen (Dec 13 2026) */
   var IN=['$10k to $15k/mo','$15k to $30k/mo','$30k to $50k/mo'];
   var WAIT=3600000, AB=null;
   function get(k){ try{ return localStorage.getItem(k); }catch(x){ return null; } }
