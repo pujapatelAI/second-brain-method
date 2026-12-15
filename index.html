@@ -119,6 +119,9 @@ s.parentNode.insertBefore(t,s)})();
   .nav a{color:var(--ink-soft); text-decoration:none}
   .nav a:hover{color:var(--ink)}
   @media(min-width:860px){.nav{display:flex}}
+  /* Puja, Dec 15 2026: everything should lead to bootcamp. The nav gained a Bootcamp link, so its links stay on one line and sit closer on narrow desktops. */
+  .nav a{white-space:nowrap}
+  @media(min-width:860px) and (max-width:999px){.nav{gap:12px}}
   .bar-right{display:flex; align-items:center; gap:14px}
 
   /* hero */
@@ -320,6 +323,8 @@ s.parentNode.insertBefore(t,s)})();
       <a href="#about">About</a>
       <a href="#how">How it works</a>
       <a href="#stories">Stories</a>
+      <!-- Puja, Dec 15 2026: everything should lead to bootcamp -->
+      <a href="/bootcamp/?from=home-nav" data-track="home-nav-to-bootcamp">Bootcamp</a>
       <a href="/map/">Free Systems Map</a>
     </nav>
     <div class="bar-right">
@@ -336,7 +341,8 @@ s.parentNode.insertBefore(t,s)})();
       <p class="sub">Most AI content teaches tools. The real work is underneath them: <b>your systems, your operations and your data.</b> When all of that lives in your head, AI has nothing to run on, and every question still comes back to you. I help you fix it in the right order, at your size.</p>
       <div class="hero-cta">
         <a class="btn" href="/map/" data-fit="hero">See what's the best fit for me <span class="arw">&rarr;</span></a>
-        <a class="btn ghost" href="/map/" data-door="map-hero">Get the free Systems Map</a>
+        <!-- Puja, Dec 15 2026: everything should lead to bootcamp (the map button above still routes by size) -->
+        <a class="btn ghost" href="/bootcamp/?from=home-hero" data-track="home-hero-to-bootcamp">See the 10-day bootcamp <span class="arw">&rarr;</span></a>
       </div>
       <p class="hero-alt">Four quick questions. You get the one place I'd start.</p>
     </div>
@@ -585,8 +591,8 @@ s.parentNode.insertBefore(t,s)})();
     <div>
       <div class="flinks">
         <a href="/map/">The Systems Map (free)</a>
-        <a href="/second-brain-method/">The Second Brain Method</a>
-        <a href="/shop/">Claude Setup Files (shop)</a>
+        <!-- Puja, Dec 15 2026: everything should lead to bootcamp (was The Second Brain Method + Claude Setup Files (shop)) -->
+        <a href="/bootcamp/" data-track="home-footer-to-bootcamp">AI Operating System Bootcamp</a>
         <a href="/owner-independence/">Owner Independence Program</a>
         <a href="/privacy.html">Privacy</a>
         <a href="/terms/">Terms</a>

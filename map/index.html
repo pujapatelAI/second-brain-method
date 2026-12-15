@@ -362,7 +362,8 @@ s.parentNode.insertBefore(t,s)})();
   <p class="lead">every system in your business connects. they chain into one process: the path a stranger takes to becoming a paying client. answer the questions across the map and you're not taking notes. you're <em>extracting your own system</em>.</p>
   <div class="offer">
     <p><b>AI can't take work off your plate until it knows how your business runs.</b> that's the first step in building with AI, and we do it together, live, in one small-group session.</p>
-    <a class="btn" href="/live-setup/?from=map-top" data-track="map-top-to-live-setup">see the next live setup →</a>
+    <!-- Puja, Dec 15 2026: everything should lead to bootcamp -->
+    <a class="btn" href="/bootcamp/?from=map-top" data-track="map-top-to-bootcamp">See the bootcamp →</a>
   </div>
   <p class="hint">↔ scroll the map sideways to follow the whole flow. the full map is free, right below.</p>
 </div>
@@ -1566,7 +1567,8 @@ s.parentNode.insertBefore(t,s)})();
   <div class="cta">
     <h2>want your business out of your head this week?</h2>
     <p>set up your second brain with me, live, in a small group. you leave with all your data in one place, your business taught to Claude, and your second brain set up and running.</p>
-    <a class="btn" href="/live-setup/?from=map" data-track="map-to-live-setup">see the next live setup →</a>
+    <!-- Puja, Dec 15 2026: everything should lead to bootcamp -->
+    <a class="btn" href="/bootcamp/?from=map-bottom" data-track="map-bottom-to-bootcamp">See the bootcamp →</a>
   </div>
 </div>
 
@@ -2025,6 +2027,8 @@ s.parentNode.insertBefore(t,s)})();
   var BCB=['Under $10k/mo','$10k to $15k/mo','$15k to $30k/mo','$30k to $50k/mo','$50k to $75k/mo'];
   function health(){ try{ var l=JSON.parse(localStorage.getItem('pp_lead')||'{}')||{}; return /health|wellness|fitness|medical/i.test(l.industry||''); }catch(x){ return false; } }
   function bcFit(b){ return BCB.indexOf(b)>=0 && !health(); }
+  /* Puja, Dec 15 2026: everything should lead to bootcamp. The shop section under the map (MAP-SHOP-v1) asks this, so bootcamp-fit leads never see the shop. */
+  window.ppBcFit=function(){ return bcFit(band()); };
   /* Consulting, agency and coaching sign-ups go to the consultants page (Puja Dec 15: "first we start with consulting"). */
   function bcPath(){ try{ var l=JSON.parse(localStorage.getItem('pp_lead')||'{}')||{}; return /consult|agency|coach/i.test(l.industry||'') ? '/bootcamp/consultants/' : '/bootcamp/'; }catch(x){ return '/bootcamp/'; } }
   /* Puja, Dec 15 2026: $100K-$250K a month (the map's "$100k to $250k" choice = '$75k to $250k/mo') starts with the $5,000 audit
@@ -2069,6 +2073,12 @@ s.parentNode.insertBefore(t,s)})();
       if(bcFit(b)){
         if(ut){ ut.className='offer offer-live'; ut.innerHTML=bcBlock('top', false); }
         if(uc){ uc.className='cta'; uc.innerHTML=bcBlock('bottom', false); }
+        return;
+      }
+      /* Puja, Dec 15 2026: everything should lead to bootcamp. A map opened with no revenue band (no pp_band, no ?k=) gets the bootcamp, not the $77. Healthcare stays out. */
+      if(!b && !health()){
+        if(ut){ ut.className='offer offer-live'; ut.innerHTML=bcBlock('noband-top', false); }
+        if(uc){ uc.className='cta'; uc.innerHTML=bcBlock('noband-bottom', false); }
         return;
       }
       if(auditFit(b)){
@@ -2440,6 +2450,8 @@ s.parentNode.insertBefore(t,s)})();
   /* under $5K (Alex 5, Dec 4): no $77 sits above the shop for them, so no "rather" */
   function u5(){ var d=get('pp_band_detail')||''; return get('pp_band')==='Under $10k/mo' && !!d && d!=='$5k to $10k/mo'; }
   function hide(){ var n=document.getElementById('pp-map-shop'); if(n) n.parentNode.removeChild(n); }
+  /* Puja, Dec 15 2026: everything should lead to bootcamp: true when the map sends this lead to the bootcamp (same bcFit rule, healthcare stays out) */
+  function bcNow(){ try{ return !!(window.ppBcFit && window.ppBcFit()); }catch(x){ return false; } }
   function watch(n){
     if(get(SEEN) || !window.IntersectionObserver) return;
     var io=new IntersectionObserver(function(es){ es.forEach(function(en){
@@ -2469,11 +2481,12 @@ s.parentNode.insertBefore(t,s)})();
     var _ls=window.ppLiveScreen;
     window.ppLiveScreen=function(r, j){
       try{ if(_ls) _ls(r, j); }catch(x){}
-      try{ if(fitForm()){ set(FLAG,'1'); show(); } else { set(FLAG,null); hide(); } }catch(x){}
+      /* Puja, Dec 15 2026: everything should lead to bootcamp: bootcamp-fit leads (window.ppBcFit, the map's own rule) never see the shop. */
+      try{ if(fitForm() && !bcNow()){ set(FLAG,'1'); show(); } else { set(FLAG,null); hide(); } }catch(x){}
     };
     /* a later visit on the same browser, map already unlocked */
     var b=get('pp_band')||'';
-    if(get('systems_map_unlocked') && OUT.indexOf(b)<0 && (get(FLAG)==='1' || IN.indexOf(b)>=0 || b==='Under $10k/mo')) show();
+    if(get('systems_map_unlocked') && OUT.indexOf(b)<0 && !bcNow() && (get(FLAG)==='1' || IN.indexOf(b)>=0 || b==='Under $10k/mo')) show();
   }catch(x){}
 })();
 </script>

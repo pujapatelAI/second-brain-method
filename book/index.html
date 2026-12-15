@@ -199,6 +199,8 @@ s.parentNode.insertBefore(t,s)})();
         <div class="field">
           <label data-for="vip" hidden><span class="qn">4</span>The audit is $5,000, credited toward any build. If it's the right fit, can you invest that?</label>
           <label data-for="oip"><span class="qn">4</span>Packages start at $100,000. If it's the right fit, can the business make that investment?</label>
+          <!-- Puja, Dec 15 2026: everything should lead to bootcamp: under $100K reads this one instead -->
+          <label data-for="start" hidden><span class="qn">4</span>The bootcamp is $997, or pay monthly. Does that work for you right now?</label>
           <div class="radios">
             <label><input type="radio" name="invest" value="yes" required> Yes</label>
             <label><input type="radio" name="invest" value="depends"> Depends on what's included</label>
@@ -245,7 +247,8 @@ s.parentNode.insertBefore(t,s)})();
 <footer>
   <div class="wrap">
     <span>Puja Patel LLC</span>
-    <span class="soft"><a href="/">Home</a> &nbsp;·&nbsp; <a href="/second-brain-method/">The Second Brain Method</a> &nbsp;·&nbsp; <a href="/privacy.html">Privacy</a></span>
+    <!-- Puja, Dec 15 2026: everything should lead to bootcamp -->
+    <span class="soft"><a href="/">Home</a> &nbsp;·&nbsp; <a href="/bootcamp/" data-track="book-footer-to-bootcamp">AI Operating System Bootcamp</a> &nbsp;·&nbsp; <a href="/privacy.html">Privacy</a></span>
   </div>
 </footer>
 
@@ -280,7 +283,11 @@ s.parentNode.insertBefore(t,s)})();
   function sync(){
     var t=track(rev.value);
     if(APPLIED && !rev.value) t='vip';   /* an applicant with no revenue answer yet reads the VIP words, not the $100K ones */
-    document.querySelectorAll('[data-for]').forEach(function(el){ el.hidden = el.getAttribute('data-for')!==t; });
+    /* Puja, Dec 15 2026: everything should lead to bootcamp. Under $100K reads the bootcamp money question (data-for="start") in Q4, not the $100,000 one.
+       The rest of the page and the internal track name (t) don't change. */
+    var st=rev.value==='Under $50k/mo';
+    document.querySelectorAll('[data-for]').forEach(function(el){ var f=el.getAttribute('data-for');
+      el.hidden = f==='start' ? !st : (f!==t || (st && !!el.closest('.qs'))); });
   }
   /* Puja, Nov 18 2026: "we want VIP to show up to a 'webinar' so we shouldn't even ask them for a call - the call should
      be for OIP". $50k-$250k/mo goes to the free private workshop on /vip/ instead of a calendar.
@@ -393,7 +400,8 @@ s.parentNode.insertBefore(t,s)})();
     if(!tel){ terr.classList.add('on'); f.phone.focus(); return; }
     /* A VIP applicant (APPLIED) who isn't "Not right now" gets the calendar too; everyone else keeps the old rule. */
     /* Alex 5, Dec 4 2026 (Puja's 4 lanes, HUB #12): "Not right now" gets a no-rush note and their map, not the $250 page. */
-    var t=track(band), fit=((!!OIPB[band] || t==='vip') && invest!=='not_now'), route=fit ? 'call' : (invest==='not_now' ? 'later' : 'sbm');
+    /* Puja, Dec 15 2026: everything should lead to bootcamp: an under-$100K answer always gets the bootcamp panel (p-start), "Not right now" too. */
+    var t=track(band), fit=((!!OIPB[band] || t==='vip') && invest!=='not_now'), route=fit ? 'call' : (invest==='not_now' && band!=='Under $50k/mo' ? 'later' : 'sbm');
     if(t==='vip' && band!=='Under $50k/mo' && toVip()) return;
     var first=name.split(/\s+/)[0], utm=utms(), now=Math.floor(Date.now()/1000);
     var sms=!!(f.sms_consent && f.sms_consent.checked);
