@@ -2030,7 +2030,24 @@ s.parentNode.insertBefore(t,s)})();
   /* Puja, Dec 15 2026: everything should lead to bootcamp. The shop section under the map (MAP-SHOP-v1) asks this, so bootcamp-fit leads never see the shop. */
   window.ppBcFit=function(){ return bcFit(band()); };
   /* Consulting, agency and coaching sign-ups go to the consultants page (Puja Dec 15: "first we start with consulting"). */
-  function bcPath(){ try{ var l=JSON.parse(localStorage.getItem('pp_lead')||'{}')||{}; return /consult|agency|coach/i.test(l.industry||'') ? '/bootcamp/consultants/' : '/bootcamp/'; }catch(x){ return '/bootcamp/'; } }
+  /* Puja, Dec 15 2026: consultants only; everyone else joins their industry waitlist. The industry they picked (pp_lead,
+     this browser only) picks the page: consulting/agency/coaching = the Jan 11 group; every other industry = its own
+     group's waitlist (no dates); no industry known = '' (the bootcamp box to /bootcamp/, the hub explains). */
+  var WLN={ mortgage:'Mortgage + real estate', bookkeepers:'Bookkeepers + financial pros', construction:'Construction + home services', services:'Service businesses' };
+  function bcSlug(){
+    var i=''; try{ var l=JSON.parse(localStorage.getItem('pp_lead')||'{}')||{}; i=String(l.industry||''); }catch(x){ return ''; }
+    if(!i) return '';
+    if(/consult|agency|coach/i.test(i)) return 'consultants';
+    if(/real ?estate|mortgage|realtor|realty/i.test(i)) return 'mortgage';
+    if(/bookkeep|accountin|accountant|\btax/i.test(i)) return 'bookkeepers';
+    if(/construct|contract|roof|remodel|hvac|plumb|electric|landscap|home serv|cleaning|pest|handyman|renovat|builder|trades|paint/i.test(i)) return 'construction';
+    return 'services';
+  }
+  function wlBlock(slug, where, full){
+    return '<div class="vipmap"><h2'+(full?' id="oto-h"':'')+'>Join the waitlist for the '+WLN[slug]+' group.</h2>'+
+      '<p class="vm-who">I\'ll tell you first when dates open. 1 hour a day for 10 days, live with me, built for your kind of business.</p>'+
+      '<a class="btn" href="/bootcamp/'+slug+'/?'+BCQ+'&amp;utm_content='+where+'-waitlist#list" data-track="map-'+where+'-waitlist-'+slug+'">Join the waitlist &rarr;</a></div>';
+  }
   /* Puja, Dec 15 2026: $100K-$250K a month (the map's "$100k to $250k" choice = '$75k to $250k/mo') starts with the $5,000 audit
      on a call (the /book/ flow). Healthcare stays out. */
   function auditFit(b){ return b==='$75k to $250k/mo' && !health(); }
@@ -2042,14 +2059,18 @@ s.parentNode.insertBefore(t,s)})();
   }
   var BCQ='utm_source=map&amp;utm_medium=site&amp;utm_campaign=map_bootcamp';
   function bcBlock(where, full){
+    /* Puja, Dec 15 2026: consultants only; everyone else joins their industry waitlist. No band = the bootcamp box to /bootcamp/. */
+    var slug=/^noband/.test(where) ? '' : bcSlug(), path=slug==='consultants' ? '/bootcamp/consultants/' : '/bootcamp/';
+    if(WLN[slug]) return wlBlock(slug, where, full);
     var ck=function(t){ return '<li><span class="ck">&#10003;</span>'+t+'</li>'; };
     /* the Jan 11 group's registration closes Thu Dec 31, 11:59 PM ET (Puja Dec 14); after that the bootcamp page shows the next group */
-    var next=Date.now() < Date.parse('2027-01-01T05:00:00Z') ? '<p class="vm-deal">Next group: Mon Jan 11 to Fri Jan 22. 10 seats. Registration closes Thu Dec 31.</p>' : '';
+    var next=Date.now() < Date.parse('2027-01-01T05:00:00Z') ? '<p class="vm-deal">'+(slug==='consultants' ? 'Next group: Mon Jan 11 to Fri Jan 22. 10 seats. Registration closes Thu Dec 31.'
+      : 'The January group is for consultants, coaches and agency owners. It runs Mon Jan 11 to Fri Jan 22. Registration closes Thu Dec 31.')+'</p>' : '';
     return '<div class="vipmap"><h2'+(full?' id="oto-h"':'')+'>1 hour a day for 10 days. Then your AI does the work you now do by hand.</h2>'+
       '<p class="vm-who">My AI Operating System Bootcamp. 1 hour a day for 10 days, live with me, in a small group.</p>'+
       (full ? '<p style="margin:0 0 4px">You leave with:</p><ul class="get77">'+ck('by the end of Day 1, your business mapped out and your workflows analyzed')+ck('your whole business, written down where your AI can read it')+
         ck('your AI put to work on getting clients, doing the work, support, marketing and money')+'</ul>' : '')+next+
-      '<a class="btn" href="'+bcPath()+'?'+BCQ+'&amp;utm_content='+where+'" data-track="map-'+where+'-bootcamp">See the bootcamp &rarr;</a></div>';
+      '<a class="btn" href="'+path+'?'+BCQ+'&amp;utm_content='+where+'" data-track="map-'+where+'-bootcamp">See the bootcamp &rarr;</a></div>';
   }
   /* Meta: one custom event per button, nothing revenue-related attached (same as VIPFit, OIPFit, Join250Yes). */
   document.addEventListener('click', function(e){
@@ -2229,7 +2250,7 @@ s.parentNode.insertBefore(t,s)})();
           '<div class="ok">&#10003; your map is unlocked</div>'+bcBlock('unlock', true)+
           '<button type="button" class="skip" data-track="map-unlock-bootcamp-no-thanks">not now, show me my map</button>';
         oto.hidden=false; document.documentElement.style.overflow='hidden';
-        try{ clarity('event','map_bootcamp_screen_shown'); }catch(x){}
+        try{ clarity('event', WLN[bcSlug()] ? 'map_waitlist_screen_shown' : 'map_bootcamp_screen_shown'); }catch(x){}   /* Dec 15: the waitlist screen for non-consultants */
         oto.querySelector('.skip').addEventListener('click', function(){ oto.hidden=true; document.documentElement.style.overflow=''; window.scrollTo(0,0); });
         return;
       }

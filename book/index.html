@@ -155,9 +155,12 @@ s.parentNode.insertBefore(t,s)})();
     <div class="intro">
       <div class="eyebrow" data-for="vip" hidden>The audit · $5,000</div>
       <div class="eyebrow" data-for="oip">Owner Independence Program · done for you</div>
+      <!-- Puja, Dec 15 2026: consultants only; everyone else joins their industry waitlist. Under $100K reads this intro, not the OIP one. -->
+      <div class="eyebrow" data-for="start" hidden>AI Operating System Bootcamp</div>
       <h1>Book a call with me.</h1>
       <p class="lead" data-for="vip" hidden>30 minutes on <b>where your team's hours go, which fixes would save the most, and whether an audit is the right next step.</b> The audit is $5,000, and it's credited toward any build.</p>
       <p class="lead" data-for="oip">30 minutes on the 14-Day Owner Absence Test: <b>where your company routes through you today, what it would take to pass, and whether we're a fit.</b></p>
+      <p class="lead" data-for="start" hidden>Tell me about your business and I'll point you to the right group.</p>
       <p class="note" id="prefill-note" hidden>I filled in what you told me on your map. Check it and answer the four questions below.</p>
     </div>
 
@@ -287,7 +290,7 @@ s.parentNode.insertBefore(t,s)})();
        The rest of the page and the internal track name (t) don't change. */
     var st=rev.value==='Under $50k/mo';
     document.querySelectorAll('[data-for]').forEach(function(el){ var f=el.getAttribute('data-for');
-      el.hidden = f==='start' ? !st : (f!==t || (st && !!el.closest('.qs'))); });
+      el.hidden = f==='start' ? !st : (f!==t || (st && !!el.closest('.qs, .intro'))); });   /* Dec 15: under $100K also swaps the intro */
   }
   /* Puja, Nov 18 2026: "we want VIP to show up to a 'webinar' so we shouldn't even ask them for a call - the call should
      be for OIP". $50k-$250k/mo goes to the free private workshop on /vip/ instead of a calendar.
