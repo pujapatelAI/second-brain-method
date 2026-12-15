@@ -344,6 +344,8 @@ s.parentNode.insertBefore(t,s)})();
       <label class="jr"><input type="radio" name="join_250" value="maybe"> <span><b>I'm interested,</b> but I'd want to see it work first.</span></label>
       <label class="jr" style="align-items:flex-start"><input type="radio" name="join_250" value="no" style="margin-top:4px"> <span><b>I'm not ready</b> to change how I run things.</span></label>
     </fieldset>
+    <!-- Puja, Dec 14 2026: "add a checkbox saying I came from TikTok Live and I'm interested in the bootcamp". Optional; saved to Customer.io as tiktok_live_bootcamp. -->
+    <label class="smsok" for="g-live" style="font-size:14.5px !important"><input type="checkbox" id="g-live" name="tiktok_live_bootcamp" value="yes"><span>I came from <b>TikTok Live</b> and I'm interested in the bootcamp</span></label>
     <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button type="submit">unlock the free map →</button>
     <p class="err" id="g-err">please fill in every field.</p>
@@ -1723,6 +1725,7 @@ s.parentNode.insertBefore(t,s)})();
       /* Puja, Nov 14 2026: /vip/ fills in what they already answered here (same browser only; nothing goes in a URL). */
       try{ localStorage.setItem('pp_lead', JSON.stringify({ name:name, phone:tel, industry:(ind==='Other' ? indo : ind) })); }catch(x){}
       var params=new URLSearchParams(window.location.search), now=Math.floor(Date.now()/1000);
+      var live=!!(f.tiktok_live_bootcamp && f.tiktok_live_bootcamp.checked);      /* Puja, Dec 14 2026: the TikTok Live + bootcamp box */
       var sms=!!(f.sms_consent && f.sms_consent.checked) && !!tel;      /* a tick with no number is not consent we can use (test 4: the number is optional in arm B) */
       try{ clarity('event','systems_map_optin'); }catch(x){}
       /* Meta: MapSignup = every sign-up (reporting + audiences). SubmitApplication =
@@ -1753,6 +1756,7 @@ s.parentNode.insertBefore(t,s)})();
         }
       }catch(x){}
       if(join){ try{ clarity('event','map_join250_'+join); }catch(x){} }
+      if(live){ try{ clarity('event','map_tiktok_live_bootcamp'); }catch(x){} }
       /* GA4: generate_lead = every sign-up; qualify_lead = the $10k-$30k/mo bands (same split as Meta). */
       try{
         if(window.gtag){
@@ -1769,9 +1773,11 @@ s.parentNode.insertBefore(t,s)})();
           if(window.__ab4arm) person.map_form_arm=window.__ab4arm;      /* test 4: 'a' or 'b', so buyers can be split by arm later */
           /* Text consent is recorded only when ticked; an unticked box never clears an earlier yes. */
           if(sms){ person.sms_consent=true; person.sms_consent_at=now; person.sms_consent_source='map'; person.sms_consent_version='sms-v1-2026-11-20'; }
+          /* Only when ticked; an unticked box never clears an earlier yes. */
+          if(live){ person.tiktok_live_bootcamp=true; person.tiktok_live_bootcamp_at=now; }
           _cio.identify(person);
           var tprops={ utm_source:params.get('utm_source')||'', utm_medium:params.get('utm_medium')||'',
-            utm_campaign:params.get('utm_campaign')||'', sms_consent:(sms?'yes':'no') };
+            utm_campaign:params.get('utm_campaign')||'', sms_consent:(sms?'yes':'no'), tiktok_live_bootcamp:(live?'yes':'no') };
           if(window.__ab4arm) tprops.map_form_arm=window.__ab4arm;      /* test 4 only: nothing is added for visitors outside it */
           _cio.track('systems_map_optin',tprops);
         }
