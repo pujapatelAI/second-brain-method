@@ -349,7 +349,6 @@ s.parentNode.insertBefore(t,s)})();
   function full(g){ return typeof g.seats_left==='number' && g.seats_left<=0; }
   function sellable(g){ return !full(g) && !(LIVE && isPh(g.checkout_url)); }
   function soonest(){ var s=null; D.groups.forEach(function(g){ if(isOpen(g) && (!s || g.start<s.start)) s=g; }); return s; }
-  function nextOf(ind){ return D.groups.filter(function(g){ return g.industry===ind && isOpen(g); })[0]||null; }
   function seatBtn(g){ return '<a class="btnlink seat" href="'+esc(g.checkout_url)+'" data-group="'+esc(g.id)+'" data-value="'+g.price+'" data-track="bootcamp-seat-'+esc(g.id)+'">Save my seat · '+money(g.price)+' <span aria-hidden="true">&rarr;</span></a>'; }
   function seatBox(g){
     var h='<p class="when">'+esc(g.start_label)+' to '+esc(g.end_label)+'</p><p class="meta">10 live sessions at '+esc(D.live_time)+' · '+(typeof g.seats_left==='number'?esc(g.seats_left+' of '+g.seats+' seats left'):esc(g.seats+' seats'))+' · Registration closes '+esc(g.closes_label)+'</p>';
@@ -357,20 +356,15 @@ s.parentNode.insertBefore(t,s)})();
     else h+='<p class="meta">'+(full(g)?'This group is full.':'Seats open soon.')+'</p>';
     return h;
   }
+  /* Puja, Dec 15 2026: consultants only. Only /bootcamp/consultants/ has the live seat box (#bc-seat); every other page keeps
+     its built box (the January group link and/or its industry waitlist, no dates). */
   function render(){
     var box=$('bc-seat'); if(!box) return;
-    var s=soonest(), mine=IND?nextOf(IND):s, h='';
-    if(!s){ box.innerHTML='<p class="when">The 2027 groups are done.</p><p class="meta">Join the list and I\'ll email you first.</p>'; return; }
-    if(!IND || (mine && mine.id===s.id)){ h=seatBox(s); }
-    else {
-      var nm=(D.industries[IND]||{}).name||'your';
-      h='<p class="when">The '+esc(nm)+' group</p><p class="meta">Join the list below, and you\'ll hear first when seats open.</p><div class="btns"><a class="btnlink" href="#list">Join the list <span aria-hidden="true">&rarr;</span></a></div>';
-      if(s.open_to_all) h+='<div class="also"><p class="meta"><b>Can\'t wait?</b> The '+esc(s.start_label)+' to '+esc(s.end_label)+' group is open to all six.</p>'+(sellable(s)?'<div class="btns">'+seatBtn(s)+'</div>':'')+'</div>';
-    }
-    box.innerHTML=h;
-    var hid=$('bc-group'); if(hid){ hid.value=mine?mine.id:(IND+'-2028'); }
+    var s=soonest();
+    if(!s){ box.innerHTML='<p class="when">Registration for the January group is closed.</p><p class="meta">'+(document.getElementById('list')?'Join the waitlist below. ':'')+'I\'ll tell you first when dates open.</p>'; return; }
+    box.innerHTML=seatBox(s);
   }
-  fetch('/bootcamp/schedule.json',{cache:'no-cache'}).then(function(r){ return r.json(); }).then(function(d){ D=d; render(); }).catch(function(){});
+  if($('bc-seat')) fetch('/bootcamp/schedule.json',{cache:'no-cache'}).then(function(r){ return r.json(); }).then(function(d){ D=d; render(); }).catch(function(){});
   document.addEventListener('click', function(e){
     var a=e.target && e.target.closest ? e.target.closest('a.seat') : null; if(!a) return;
     var href=a.getAttribute('href')||'', grp=a.getAttribute('data-group')||'', val=+a.getAttribute('data-value')||0;
@@ -383,15 +377,24 @@ s.parentNode.insertBefore(t,s)})();
   try{ var em=localStorage.getItem('pp_email')||''; if(em.indexOf('@')>0 && !f.email.value) f.email.value=em; }catch(x){}
   f.addEventListener('submit', function(e){
     e.preventDefault();
-    var first=f.first_name.value.trim().split(/\s+/)[0].slice(0,60), email=f.email.value.trim().toLowerCase(), grp=f.group.value||(IND+'-next'), err=$('bc-err');
+    /* Puja, Dec 15 2026: one waitlist per industry, no dates. group = '<industry>-waitlist', so the Customer.io tag is
+       bootcamp_list_<industry>_waitlist. On /bootcamp/ the industry comes from the select; on an industry page, from the page. */
+    var ind=(f.industry && f.industry.value) || (f.industry ? '' : IND),
+        first=f.first_name.value.trim().split(/\s+/)[0].slice(0,60), email=f.email.value.trim().toLowerCase(), grp=ind+'-waitlist', err=$('bc-err');
     err.classList.remove('on');
-    if(!first || email.indexOf('@')<1 || email.indexOf('.')<0){ err.classList.add('on'); return; }
+    if(!first || email.indexOf('@')<1 || email.indexOf('.')<0 || !ind){ err.classList.add('on'); return; }
+    if(f.group) f.group.value=grp;
     $('bc-go').disabled=true;
     if(!f._honey.value){
       var now=Math.floor(Date.now()/1000), key='bootcamp_list_'+grp.replace(/[^a-z0-9]+/gi,'_');
-      try{ if(window._cio){ var p={ id:email, email:email, first_name:first, bootcamp_industry:IND, bootcamp_group:grp, bootcamp_list:true, bootcamp_list_at:now, bootcamp_list_page:location.pathname }; p[key]=true; _cio.identify(p); _cio.track('bootcamp_list',{ industry:IND, group:grp, page:location.pathname, utm_source:Q.get('utm_source')||'', utm_medium:Q.get('utm_medium')||'', utm_campaign:Q.get('utm_campaign')||'' }); } }catch(x){}
-      try{ if(window.fbq) fbq('trackCustom','BootcampList',{ industry:IND, group:grp }); }catch(x){}
-      try{ if(window.gtag) gtag('event','bootcamp_list',{ industry:IND, group:grp }); }catch(x){}
+      try{ if(window._cio){ var p={ id:email, email:email, first_name:first, bootcamp_industry:ind, bootcamp_group:grp, bootcamp_list:true, bootcamp_list_at:now, bootcamp_list_page:location.pathname }; p[key]=true; _cio.identify(p); _cio.track('bootcamp_list',{ industry:ind, group:grp, page:location.pathname, utm_source:Q.get('utm_source')||'', utm_medium:Q.get('utm_medium')||'', utm_campaign:Q.get('utm_campaign')||'' }); } }catch(x){}
+      try{ if(window.fbq) fbq('trackCustom','BootcampList',{ industry:ind, group:grp }); }catch(x){}
+      try{ if(window.gtag) gtag('event','bootcamp_list',{ industry:ind, group:grp }); }catch(x){}
+      /* Puja, Dec 15 2026: every waitlist sign-up also emails info@ (same formsubmit endpoint /book/ uses). A failure here
+         never blocks the thank-you. */
+      try{ var fd=new FormData(); fd.append('name',first); fd.append('email',email); fd.append('industry',ind); fd.append('group',grp); fd.append('page',location.pathname);
+        fd.append('_subject','Bootcamp waitlist: '+ind+' ('+first+')'); fd.append('_captcha','false');
+        fetch('https://formsubmit.co/ajax/info@puja-patel.com',{ method:'POST', headers:{ 'Accept':'application/json' }, body:fd }).catch(function(){}); }catch(x){}
     }
     document.querySelectorAll('[data-first]').forEach(function(n){ n.textContent=first; });
     f.style.display='none'; $('bc-done').classList.add('on');
