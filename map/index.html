@@ -318,14 +318,15 @@ s.parentNode.insertBefore(t,s)})();
     <label for="g-rev">Monthly revenue</label>
     <select id="g-rev" name="monthly_revenue" required>
       <option value="">Select…</option>
-      <option>Under $10k/mo</option>
-      <option>$10k to $15k/mo</option>
-      <option>$15k to $30k/mo</option>
-      <option>$30k to $50k/mo</option>
-      <option>$50k to $75k/mo</option>
-      <option>$75k to $250k/mo</option>
-      <option>$250k to $500k/mo</option>
-      <option>$500k+/mo</option>
+      <!-- Puja, Dec 15 2026 ("update the map form to have different monthly revenues and route them to bootcamp vs consulting"):
+           6 choices. Each option's value is the band string Customer.io, the emails, texts, funnel and dashboards already read
+           (monthly_revenue_band), so nothing downstream changes; the exact choice is saved too, as monthly_revenue_choice. -->
+      <option value="Under $10k/mo">Under $10k/mo</option>
+      <option value="$15k to $30k/mo">$10k to $25k/mo</option>
+      <option value="$30k to $50k/mo">$25k to $50k/mo</option>
+      <option value="$50k to $75k/mo">$50k to $100k/mo</option>
+      <option value="$75k to $250k/mo">$100k to $250k/mo</option>
+      <option value="$250k to $500k/mo">$250k+/mo</option>
     </select>
     <div id="g-rev-low" style="display:none">
       <label for="g-rev-detail">About how much a month?</label>
@@ -1707,7 +1708,8 @@ s.parentNode.insertBefore(t,s)})();
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var f=form, name=f.name.value.trim(), email=f.email.value.trim().toLowerCase(),
-        ind=f.industry.value, indo=f.industry_other.value.trim(), rev=f.monthly_revenue.value, revd=f.revenue_detail.value, raw=f.phone.value.trim();
+        ind=f.industry.value, indo=f.industry_other.value.trim(), rev=f.monthly_revenue.value, revd=f.revenue_detail.value, raw=f.phone.value.trim(),
+        revc=(f.monthly_revenue.selectedIndex>0 ? f.monthly_revenue.options[f.monthly_revenue.selectedIndex].text : '');
     var err=document.getElementById('g-err'), terr=document.getElementById('g-tel-err');
     err.style.display='none'; terr.style.display='none';
     var jc=f.querySelector('input[name="join_250"]:checked'), join=(asks250(rev, revd) && jc) ? jc.value : '';
@@ -1767,7 +1769,7 @@ s.parentNode.insertBefore(t,s)})();
       try{
         if(window._cio){
           var person={ id:email, email:email, first_name:name.split(/\s+/)[0], full_name:name.slice(0,120),
-            industry:(ind==='Other' ? 'Other: '+indo.slice(0,80) : ind), monthly_revenue_band:rev, monthly_revenue_detail:revd, mobile_phone:tel,
+            industry:(ind==='Other' ? 'Other: '+indo.slice(0,80) : ind), monthly_revenue_band:rev, monthly_revenue_detail:revd, monthly_revenue_choice:revc, mobile_phone:tel,
             systems_map_lead:true, systems_map_optin_at:now, join_250_answer:join };
           if(!tel) delete person.mobile_phone;
           if(window.__ab4arm) person.map_form_arm=window.__ab4arm;      /* test 4: 'a' or 'b', so buyers can be split by arm later */
@@ -1887,6 +1889,7 @@ s.parentNode.insertBefore(t,s)})();
   /* Puja, Nov 20 2026 ("i think consulting only", from the December group on): VIP is for consulting firms. The industry they picked on the map is in pp_lead (this browser only). */
   window.ppConsult=function(){ try{ var l=JSON.parse(localStorage.getItem('pp_lead')||'{}')||{}; return /consult/i.test(l.industry||''); }catch(x){ return false; } };
   window.ppVipInvite=function(rev, fresh){
+    return;   /* Puja, Dec 15 2026: VIP is closed to new people (under $100K = the bootcamp, $100K+ = the audit). */
     if(document.getElementById('vip-invite')) return;
     try{ if(window.fbq) fbq('trackCustom','VIPFit'); }catch(x){}
     /* Nov 25 2026 (Juno 6, HUB): this banner now points at the January deal on /vip/ (seats close Wed Dec 23). It switches off
@@ -2017,9 +2020,22 @@ s.parentNode.insertBefore(t,s)})();
      Healthcare stays out (Puja: "I don't want to do anything with healthcare"): those leads keep the $77 screen, as before.
      Industry = pp_lead (this browser only); a browser with no answer (an email link on another device) counts as not healthcare.
      $5k-$10k, under $5k, $50k+ and $250k+ don't change. No Meta event here (no data-vipmap): taps are the data-track labels. */
-  var BCB=['$10k to $15k/mo','$15k to $30k/mo','$30k to $50k/mo'];
+  /* Puja, Dec 15 2026 ("everyone under 100k/mo gets this"): every band under $100K gets the bootcamp (healthcare still stays out).
+     '$50k to $75k/mo' is the map's "$50k to $100k" choice. */
+  var BCB=['Under $10k/mo','$10k to $15k/mo','$15k to $30k/mo','$30k to $50k/mo','$50k to $75k/mo'];
   function health(){ try{ var l=JSON.parse(localStorage.getItem('pp_lead')||'{}')||{}; return /health|wellness|fitness|medical/i.test(l.industry||''); }catch(x){ return false; } }
   function bcFit(b){ return BCB.indexOf(b)>=0 && !health(); }
+  /* Consulting, agency and coaching sign-ups go to the consultants page (Puja Dec 15: "first we start with consulting"). */
+  function bcPath(){ try{ var l=JSON.parse(localStorage.getItem('pp_lead')||'{}')||{}; return /consult|agency|coach/i.test(l.industry||'') ? '/bootcamp/consultants/' : '/bootcamp/'; }catch(x){ return '/bootcamp/'; } }
+  /* Puja, Dec 15 2026: $100K-$250K a month (the map's "$100k to $250k" choice = '$75k to $250k/mo') starts with the $5,000 audit
+     on a call (the /book/ flow). Healthcare stays out. */
+  function auditFit(b){ return b==='$75k to $250k/mo' && !health(); }
+  var AQ='utm_source=map&amp;utm_medium=site&amp;utm_campaign=map_audit';
+  function auditBlock(where, full){
+    return '<div class="vipmap"><h2'+(full?' id="oto-h"':'')+'>At your size, start with an audit.</h2>'+
+      '<p class="vm-who">I map where your team\'s hours go and show you which fixes save the most. It\'s $5,000, and it\'s credited toward any build.</p>'+
+      '<a class="btn" href="/book/?'+AQ+'&amp;utm_content='+where+'" data-track="map-'+where+'-audit-book">book a call with me &rarr;</a></div>';
+  }
   var BCQ='utm_source=map&amp;utm_medium=site&amp;utm_campaign=map_bootcamp';
   function bcBlock(where, full){
     var ck=function(t){ return '<li><span class="ck">&#10003;</span>'+t+'</li>'; };
@@ -2029,7 +2045,7 @@ s.parentNode.insertBefore(t,s)})();
       '<p class="vm-who">My AI Operating System Bootcamp. 1 hour a day for 10 days, live with me, in a small group.</p>'+
       (full ? '<p style="margin:0 0 4px">You leave with:</p><ul class="get77">'+ck('your whole business, written down where your AI can read it')+
         ck('your AI put to work on getting clients, doing the work, support, marketing and money')+'</ul>' : '')+next+
-      '<a class="btn" href="/bootcamp/?'+BCQ+'&amp;utm_content='+where+'" data-track="map-'+where+'-bootcamp">See the bootcamp &rarr;</a></div>';
+      '<a class="btn" href="'+bcPath()+'?'+BCQ+'&amp;utm_content='+where+'" data-track="map-'+where+'-bootcamp">See the bootcamp &rarr;</a></div>';
   }
   /* Meta: one custom event per button, nothing revenue-related attached (same as VIPFit, OIPFit, Join250Yes). */
   document.addEventListener('click', function(e){
@@ -2043,21 +2059,26 @@ s.parentNode.insertBefore(t,s)})();
       if(uc) uc.style.display='';
       /* Alex 5, Dec 4 2026 (Puja's 4 lanes): under $5K gets the shop and $250K+ a call, never the $77. Under $5K: the top box
          points to the shop and the bottom box gives its place to the shop section under the map (MAP-SHOP-v1). */
-      if(ln==='u5' || ln==='big'){
-        if(ut){ ut.className='offer offer-live'; ut.innerHTML= ln==='u5' ? shopBlock('top', false) : bigBlock('top'); }
-        if(uc){ uc.className='cta'; if(ln==='u5'){ uc.innerHTML=''; uc.style.display='none'; } else { uc.innerHTML=bigBlock('bottom'); } }
+      /* Puja, Dec 15 2026: $250K+ = the call box (OIP, unchanged); under $100K (not healthcare) = the bootcamp; $100K-$250K (not
+         healthcare) = the audit; under $5K healthcare = the shop. VIP is gone from the map. */
+      if(ln==='big'){
+        if(ut){ ut.className='offer offer-live'; ut.innerHTML=bigBlock('top'); }
+        if(uc){ uc.className='cta'; uc.innerHTML=bigBlock('bottom'); }
         return;
       }
-      if(MID.indexOf(b)>=0){
-        var vt=document.querySelector('.offer'), vc=document.querySelector('.cta');
-        if(vt){ vt.className='offer offer-live'; vt.innerHTML=vipBlock('top', false); }
-        if(vc){ vc.className='cta'; vc.innerHTML=vipBlock('bottom', false); }
-        return;
-      }
-      /* Bootcamp go-live: $10k-$50k/mo (not healthcare) get the bootcamp in both boxes, not the $77. */
       if(bcFit(b)){
         if(ut){ ut.className='offer offer-live'; ut.innerHTML=bcBlock('top', false); }
         if(uc){ uc.className='cta'; uc.innerHTML=bcBlock('bottom', false); }
+        return;
+      }
+      if(auditFit(b)){
+        if(ut){ ut.className='offer offer-live'; ut.innerHTML=auditBlock('top', false); }
+        if(uc){ uc.className='cta'; uc.innerHTML=auditBlock('bottom', false); }
+        return;
+      }
+      if(ln==='u5'){
+        if(ut){ ut.className='offer offer-live'; ut.innerHTML=shopBlock('top', false); }
+        if(uc){ uc.className='cta'; uc.innerHTML=''; uc.style.display='none'; }
         return;
       }
       if(!s) return;
@@ -2171,17 +2192,18 @@ s.parentNode.insertBefore(t,s)})();
       /* Puja, Nov 25 2026 ("a different map page for VIP ... the VIP free application or book a call instead of the $77 offer"):
          every $50k-$250k/mo sign-up (any industry) sees the VIP block here. Was: the free-workshop invitation for consulting
          firms, and the $77 screen for everyone else at this size. */
-      if(MID.indexOf(rev)>=0 && oto){
+      /* Puja, Dec 15 2026: VIP is closed to new people. $100K-$250K/mo (not healthcare) sees the $5,000 audit and books a call. */
+      if(auditFit(rev) && oto){
         oto.querySelector('.otocard').innerHTML=
-          '<div class="ok">&#10003; your map is unlocked</div>'+vipBlock('unlock', true)+
-          '<button type="button" class="skip" data-track="map-unlock-vip-no-thanks">not now, show me my map</button>';
+          '<div class="ok">&#10003; your map is unlocked</div>'+auditBlock('unlock', true)+
+          '<button type="button" class="skip" data-track="map-unlock-audit-no-thanks">not now, show me my map</button>';
         oto.hidden=false; document.documentElement.style.overflow='hidden';
-        try{ clarity('event','map_vip_screen_shown'); }catch(x){}
+        try{ clarity('event','map_audit_screen_shown'); }catch(x){}
         oto.querySelector('.skip').addEventListener('click', function(){ oto.hidden=true; document.documentElement.style.overflow=''; window.scrollTo(0,0); });
         return;
       }
       /* Alex 5, Dec 4 2026 (Puja's 4 lanes): under $5K a month sees the setup-files shop here, not the $77. */
-      if(lane(rev, detail())==='u5' && oto){
+      if(lane(rev, detail())==='u5' && !bcFit(rev) && oto){   /* Dec 15: under $5K (not healthcare) gets the bootcamp below instead */
         oto.querySelector('.otocard').innerHTML=
           '<div class="ok">&#10003; your map is unlocked</div>'+shopBlock('unlock', true)+
           '<button type="button" class="skip" data-track="map-unlock-shop-no-thanks">not now, show me my map</button>';

@@ -153,10 +153,10 @@ s.parentNode.insertBefore(t,s)})();
 <main>
   <div class="wrap">
     <div class="intro">
-      <div class="eyebrow" data-for="vip" hidden>VIP Second Brain Method · 6 months</div>
+      <div class="eyebrow" data-for="vip" hidden>The audit · $5,000</div>
       <div class="eyebrow" data-for="oip">Owner Independence Program · done for you</div>
       <h1>Book a call with me.</h1>
-      <p class="lead" data-for="vip" hidden>30 minutes on <b>where your business still runs through you, what six months of building it into a second brain would change for your margins and your team's capacity, and whether VIP is the right fit.</b></p>
+      <p class="lead" data-for="vip" hidden>30 minutes on <b>where your team's hours go, which fixes would save the most, and whether an audit is the right next step.</b> The audit is $5,000, and it's credited toward any build.</p>
       <p class="lead" data-for="oip">30 minutes on the 14-Day Owner Absence Test: <b>where your company routes through you today, what it would take to pass, and whether we're a fit.</b></p>
       <p class="note" id="prefill-note" hidden>I filled in what you told me on your map. Check it and answer the four questions below.</p>
     </div>
@@ -174,11 +174,11 @@ s.parentNode.insertBefore(t,s)})();
           <label for="f-rev"><span class="qn">1</span>Monthly revenue</label>
           <select id="f-rev" name="revenue" required>
             <option value="">Select&hellip;</option>
-            <option>Under $50k/mo</option>
-            <option>$50k to $75k/mo</option>
-            <option>$75k to $250k/mo</option>
-            <option>$250k to $500k/mo</option>
-            <option>$500k+/mo</option>
+            <!-- Puja, Dec 15 2026: the same $100K line as the map. Values stay the strings this page and its readers already use. -->
+            <option value="Under $50k/mo">Under $100k/mo</option>
+            <option value="$75k to $250k/mo">$100k to $250k/mo</option>
+            <option value="$250k to $500k/mo">$250k to $500k/mo</option>
+            <option value="$500k+/mo">$500k+/mo</option>
           </select>
         </div>
         <div class="field">
@@ -197,7 +197,7 @@ s.parentNode.insertBefore(t,s)})();
           <input id="f-goal" name="goal" type="text" maxlength="200" placeholder="For example: client onboarding, proposals, hiring" required>
         </div>
         <div class="field">
-          <label data-for="vip" hidden><span class="qn">4</span>VIP is $2,500 a month for 6 months. If it's the right fit, can you invest that?</label>
+          <label data-for="vip" hidden><span class="qn">4</span>The audit is $5,000, credited toward any build. If it's the right fit, can you invest that?</label>
           <label data-for="oip"><span class="qn">4</span>Packages start at $100,000. If it's the right fit, can the business make that investment?</label>
           <div class="radios">
             <label><input type="radio" name="invest" value="yes" required> Yes</label>
@@ -232,7 +232,7 @@ s.parentNode.insertBefore(t,s)})();
       <a class="btnlink" href="/map/?from=book">Back to your Systems Map <span aria-hidden="true">&rarr;</span></a>
     </section>
 
-    <!-- Under $50k: where I'd start instead. Bootcamp go-live (Puja Dec 13 2026): was the $250 Second Brain Method, now closed to new members. -->
+    <!-- Under $100k (Dec 15; was under $50k): where I'd start instead. Bootcamp go-live (Puja Dec 13 2026): was the $250 Second Brain Method, now closed to new members. -->
     <section class="panel" id="p-start" aria-live="polite">
       <div class="eyebrow">Where I'd start</div>
       <h2>Thanks, <span data-first>there</span>. Start with my AI Operating System Bootcamp.</h2>
@@ -262,13 +262,16 @@ s.parentNode.insertBefore(t,s)})();
 (function(){
   var CFG={ BOOKING_URL:'https://calendly.com/puja-patel-info/30min', LEAD_WEBHOOK_URL:'https://formsubmit.co/ajax/info@puja-patel.com' };
   var form=document.getElementById('book-form'), rev=form.elements.revenue;
-  var KCODE={m1:'Under $50k/mo',m2:'Under $50k/mo',m3:'Under $50k/mo',m4:'Under $50k/mo',m5:'$50k to $75k/mo',
+  /* Puja, Dec 15 2026: under $100K = the bootcamp, $100K-$250K = the $5,000 audit on a call ('vip' stays the internal track
+     name so the call log, funnel_flow and the alerts keep working), $250K+ = the OIP call. VIP is closed to new people, so
+     nothing redirects to /vip/ any more. m5 and '$50k to $75k/mo' (the map's "$50k to $100k") now count as under $100K. */
+  var KCODE={m1:'Under $50k/mo',m2:'Under $50k/mo',m3:'Under $50k/mo',m4:'Under $50k/mo',m5:'Under $50k/mo',
              m6:'$75k to $250k/mo',m7:'$250k to $500k/mo',m8:'$500k+/mo'};
-  var MAPBAND={'$50k to $75k/mo':1,'$75k to $250k/mo':1,'$250k to $500k/mo':1,'$500k+/mo':1};
+  var MAPBAND={'$75k to $250k/mo':1,'$250k to $500k/mo':1,'$500k+/mo':1};
   /* Nov 20 2026 (messaging audit B2, Puja: "Yes, start the B list"): VIP never gets a call, so the page opens on the
      Owner Independence copy. Only $50k-$250k/mo is 'vip' (and that goes to /vip/); a call is only for $250k+/mo. */
   var OIPB={'$250k to $500k/mo':1,'$500k+/mo':1};
-  function track(band){ return (band==='$50k to $75k/mo' || band==='$75k to $250k/mo') ? 'vip' : 'oip'; }
+  function track(band){ return band==='$75k to $250k/mo' ? 'vip' : 'oip'; }
   /* Puja, Nov 25 2026: "have the book a call option AFTER the application". /vip/ sets this flag when a fit applicant
      sends the application (VIP_CONFIG.CALL_AFTER_APPLY there: same FLAG and FLAG_DAYS, change both together). With a
      fresh flag the VIP redirect below stands down; without it nothing changes. The flag lives in this browser only. */
@@ -282,7 +285,7 @@ s.parentNode.insertBefore(t,s)})();
   /* Puja, Nov 18 2026: "we want VIP to show up to a 'webinar' so we shouldn't even ask them for a call - the call should
      be for OIP". $50k-$250k/mo goes to the free private workshop on /vip/ instead of a calendar.
      Nov 25 2026: not for someone who has applied on /vip/ (APPLIED). Returns true when it redirected. */
-  function toVip(){ if(APPLIED) return false; var q=location.search||''; location.replace('/vip/'+q); return true; }
+  function toVip(){ return false; }   /* Dec 15: VIP closed to new people; $100K-$250K books the audit call here */
   rev.addEventListener('change', function(){ if(track(rev.value)==='vip' && rev.value!=='Under $50k/mo' && toVip()) return; sync(); });
   (function(){
     var filled=0, fromMap=0, fromApp=0, band='', lead={}, em='', note=document.getElementById('prefill-note');
@@ -390,7 +393,7 @@ s.parentNode.insertBefore(t,s)})();
     if(!tel){ terr.classList.add('on'); f.phone.focus(); return; }
     /* A VIP applicant (APPLIED) who isn't "Not right now" gets the calendar too; everyone else keeps the old rule. */
     /* Alex 5, Dec 4 2026 (Puja's 4 lanes, HUB #12): "Not right now" gets a no-rush note and their map, not the $250 page. */
-    var t=track(band), fit=((!!OIPB[band] || (APPLIED && t==='vip')) && invest!=='not_now'), route=fit ? 'call' : (invest==='not_now' ? 'later' : 'sbm');
+    var t=track(band), fit=((!!OIPB[band] || t==='vip') && invest!=='not_now'), route=fit ? 'call' : (invest==='not_now' ? 'later' : 'sbm');
     if(t==='vip' && band!=='Under $50k/mo' && toVip()) return;
     var first=name.split(/\s+/)[0], utm=utms(), now=Math.floor(Date.now()/1000);
     var sms=!!(f.sms_consent && f.sms_consent.checked);
@@ -414,7 +417,7 @@ s.parentNode.insertBefore(t,s)})();
       }catch(x){}
       try{
         var fd=new FormData();
-        fd.append('_subject','Call request ('+t.toUpperCase()+'): '+band+(route==='call'?' (picking a time)':(route==='later'?' (not right now)':' (sent to bootcamp)'))); fd.append('_captcha','false');
+        fd.append('_subject','Call request ('+(t==='vip' ? 'AUDIT' : t.toUpperCase())+'): '+band+(route==='call'?' (picking a time)':(route==='later'?' (not right now)':' (sent to bootcamp)'))); fd.append('_captcha','false');
         fd.append('name',name); fd.append('email',email); fd.append('phone',tel); fd.append('monthly_revenue',band);
         fd.append('team_size',team); fd.append('wants_running_without_them',goal); fd.append('investment',invest); fd.append('route',route);
         fd.append('sms_consent', sms ? 'yes (ticked the text box, sms-v1-2026-11-20)' : 'no');
