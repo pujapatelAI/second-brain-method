@@ -1786,6 +1786,13 @@ s.parentNode.insertBefore(t,s)})();
          from apps/command/map_signup_alert.py, which reads the systems_map_optin event above. */
     }
     try{ localStorage.setItem(KEY,'1'); }catch(x){}
+    /* Puja, Dec 14 2026 ("Yes, send them there"): a tick on the TikTok Live box goes straight to the bootcamp page,
+       ahead of every other screen. The map stays unlocked on this browser and its email has the link. */
+    if(live){
+      var lb=f.querySelector('button[type="submit"]'); if(lb){ lb.disabled=true; lb.textContent='taking you there…'; }
+      setTimeout(function(){ location.href='/bootcamp/?from=map-live'; }, 900);
+      return;
+    }
     /* Yes to $250: straight to the membership page. The map stays unlocked on this browser and its email has the link.
        The short wait lets Meta and Customer.io send before the page changes. */
     if(join==='yes'){
