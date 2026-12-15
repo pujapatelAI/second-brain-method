@@ -2029,15 +2029,19 @@ s.parentNode.insertBefore(t,s)})();
   function bcFit(b){ return BCB.indexOf(b)>=0 && !health(); }
   /* Puja, Dec 15 2026: everything should lead to bootcamp. The shop section under the map (MAP-SHOP-v1) asks this, so bootcamp-fit leads never see the shop. */
   window.ppBcFit=function(){ return bcFit(band()); };
-  /* Consulting, agency and coaching sign-ups go to the consultants page (Puja Dec 15: "first we start with consulting"). */
+  /* Consulting sign-ups go to the consultants page (Puja Dec 15: "first we start with consulting"); coaching and agency go to
+     a waitlist (Puja Dec 15: "Yes, waitlist": they are not in the Jan 11 group). */
   /* Puja, Dec 15 2026: consultants only; everyone else joins their industry waitlist. The industry they picked (pp_lead,
-     this browser only) picks the page: consulting/agency/coaching = the Jan 11 group; every other industry = its own
+     this browser only) picks the page: consulting = the Jan 11 group; agency = the Agencies waitlist; coaching = the Service
+     businesses waitlist; every other industry = its own
      group's waitlist (no dates); no industry known = '' (the bootcamp box to /bootcamp/, the hub explains). */
-  var WLN={ mortgage:'Mortgage + real estate', bookkeepers:'Bookkeepers + financial pros', construction:'Construction + home services', services:'Service businesses' };
+  var WLN={ agencies:'Agencies', mortgage:'Mortgage + real estate', bookkeepers:'Bookkeepers + financial pros', construction:'Construction + home services', services:'Service businesses' };
   function bcSlug(){
     var i=''; try{ var l=JSON.parse(localStorage.getItem('pp_lead')||'{}')||{}; i=String(l.industry||''); }catch(x){ return ''; }
     if(!i) return '';
-    if(/consult|agency|coach/i.test(i)) return 'consultants';
+    if(/consult/i.test(i)) return 'consultants';
+    if(/agency/i.test(i)) return 'agencies';
+    if(/coach/i.test(i)) return 'services';
     if(/real ?estate|mortgage|realtor|realty/i.test(i)) return 'mortgage';
     if(/bookkeep|accountin|accountant|\btax/i.test(i)) return 'bookkeepers';
     if(/construct|contract|roof|remodel|hvac|plumb|electric|landscap|home serv|cleaning|pest|handyman|renovat|builder|trades|paint/i.test(i)) return 'construction';
@@ -2065,7 +2069,7 @@ s.parentNode.insertBefore(t,s)})();
     var ck=function(t){ return '<li><span class="ck">&#10003;</span>'+t+'</li>'; };
     /* the Jan 11 group's registration closes Thu Dec 31, 11:59 PM ET (Puja Dec 14); after that the bootcamp page shows the next group */
     var next=Date.now() < Date.parse('2027-01-01T05:00:00Z') ? '<p class="vm-deal">'+(slug==='consultants' ? 'Next group: Mon Jan 11 to Fri Jan 22. 10 seats. Registration closes Thu Dec 31.'
-      : 'The January group is for consultants, coaches and agency owners. It runs Mon Jan 11 to Fri Jan 22. Registration closes Thu Dec 31.')+'</p>' : '';
+      : 'The January group is for consultants. It runs Mon Jan 11 to Fri Jan 22. Registration closes Thu Dec 31.')+'</p>' : '';
     return '<div class="vipmap"><h2'+(full?' id="oto-h"':'')+'>1 hour a day for 10 days. Then your AI does the work you now do by hand.</h2>'+
       '<p class="vm-who">My AI Operating System Bootcamp. 1 hour a day for 10 days, live with me, in a small group.</p>'+
       (full ? '<p style="margin:0 0 4px">You leave with:</p><ul class="get77">'+ck('by the end of Day 1, your business mapped out and your workflows analyzed')+ck('your whole business, written down where your AI can read it')+

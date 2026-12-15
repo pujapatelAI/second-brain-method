@@ -4,8 +4,8 @@
  "live_time": "2pm ET",
  "industries": {
   "consultants": {
-   "name": "Consultants + coaches",
-   "for": "consultants and coaches",
+   "name": "Consultants",
+   "for": "consultants",
    "page": "/bootcamp/consultants/"
   },
   "agencies": {
