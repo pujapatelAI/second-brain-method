@@ -1754,6 +1754,10 @@ s.parentNode.insertBefore(t,s)})();
              (none under $5k, none at $30k+), so the map ads optimize on this: $5k-$10k, $10k-$15k and $15k-$30k.
              Nothing attached (Meta won't use revenue answers); the custom conversion "Map sign-up $5K-$30K" is built on it. */
           if((rev==='Under $10k/mo' && revd==='$5k to $10k/mo') || rev==='$10k to $15k/mo' || rev==='$15k to $30k/mo') fbq('trackCustom','MapFit');
+          /* Puja, Dec 16 2026 ("lets duplicate a campaign where it optimizes for consultants doing 10-100k"): a consultant at
+             $10k-$100k a month fires this, with nothing attached (Meta won't use revenue answers), so a custom conversion and
+             the consultant campaign can optimize on it. Bands: $10-25k ($15k-$30k value), $25-50k, $50-100k (+ the old $10-15k value). */
+          if(ind==='Consulting' && (rev==='$10k to $15k/mo' || rev==='$15k to $30k/mo' || rev==='$30k to $50k/mo' || rev==='$50k to $75k/mo')) fbq('trackCustom','MapConsultant10to100K');
           if(join==='yes') fbq('trackCustom','Join250Yes');
           /* Puja, Nov 15 2026: "capture ... the maybe's to meta as an audience". Same shape as Join250Yes. */
           if(join==='maybe') fbq('trackCustom','Join250Maybe');
