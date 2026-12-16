@@ -67,8 +67,8 @@
     "Thu Jan 21",
     "Fri Jan 22"
    ],
-   "closes_at": "2026-12-31T23:59:59-05:00",
-   "closes_label": "Thu Dec 31",
+   "closes_at": "2027-01-08T23:59:59-05:00",
+   "closes_label": "Fri Jan 8",
    "end_at": "2027-01-22T23:59:59-05:00",
    "seats": 10,
    "price": 997,
