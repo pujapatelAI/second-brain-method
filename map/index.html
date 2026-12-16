@@ -2072,13 +2072,16 @@ s.parentNode.insertBefore(t,s)})();
     if(WLN[slug]) return wlBlock(slug, where, full);
     var ck=function(t){ return '<li><span class="ck">&#10003;</span>'+t+'</li>'; };
     /* Puja Dec 16: doors open Tue Jan 5, registration closes Fri Jan 8, 11:59 PM ET (was Dec 31); VIP list first */
-    var next=Date.now() < Date.parse('2027-01-09T05:00:00Z') ? '<p class="vm-deal">'+(slug==='consultants' ? 'Next group: Mon Jan 11 to Fri Jan 22. 10 seats. Doors open Tue Jan 5. Join the VIP list for early access.'
+    var next=Date.now() < Date.parse('2027-01-09T05:00:00Z') ? '<p class="vm-deal">'+(slug==='consultants' ? 'The January group for consultants: Mon Jan 11 to Fri Jan 22. 10 seats. Doors open Tue Jan 5, and the VIP list gets in an hour early.'
       : 'The January group is just for consultants. It runs Mon Jan 11 to Fri Jan 22. Doors open Tue Jan 5.')+'</p>' : '';
     return '<div class="vipmap"><h2'+(full?' id="oto-h"':'')+'>1 hour a day for 10 days. Then your AI does the work you now do by hand.</h2>'+
       '<p class="vm-who">My AI Operating System Bootcamp. 1 hour a day for 10 days, live with me, in a small group.</p>'+
       (full ? '<p style="margin:0 0 4px">You leave with:</p><ul class="get77">'+ck('by the end of Day 1, your business mapped out and your workflows analyzed')+ck('your whole business, written down where your AI can read it')+
         ck('your AI put to work on getting clients, doing the work, support, marketing and money')+'</ul>' : '')+next+
-      '<a class="btn" href="'+path+'?'+BCQ+'&amp;utm_content='+where+'" data-track="map-'+where+'-bootcamp">See the bootcamp &rarr;</a></div>';
+      (slug==='consultants'
+        /* Puja Dec 16: consultants see the VIP list as the one CTA (doors open Tue Jan 5, VIP list gets in at 8 AM) */
+        ? '<a class="btn" href="'+path+'?'+BCQ+'&amp;utm_content='+where+'#vip" data-track="map-'+where+'-bootcamp-vip">Join the VIP list &rarr;</a></div>'
+        : '<a class="btn" href="'+path+'?'+BCQ+'&amp;utm_content='+where+'" data-track="map-'+where+'-bootcamp">See the bootcamp &rarr;</a></div>');
   }
   /* Meta: one custom event per button, nothing revenue-related attached (same as VIPFit, OIPFit, Join250Yes). */
   document.addEventListener('click', function(e){
