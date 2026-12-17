@@ -458,18 +458,25 @@ s.parentNode.insertBefore(t,s)})();
     <section class="blk" id="list">
       <div class="eyebrow">Join the waitlist</div>
       <h2>Join the waitlist for the Service businesses group.</h2>
-      <p class="sub">I&#x27;ll tell you first when dates open.</p>
+      <p class="sub">Get in the day before everyone else. I&#x27;ll tell you first when dates open.</p>
       <form id="bc-list" novalidate>
-        <div class="row">
-          <div class="field"><label for="bc-first">First name</label><input type="text" id="bc-first" name="first_name" autocomplete="given-name"></div>
-          <div class="field"><label for="bc-email">Email</label><input type="email" id="bc-email" name="email" autocomplete="email"></div>
-        </div>
+        <div class="field"><label for="bc-first">Name</label><input type="text" id="bc-first" name="first_name" autocomplete="name"></div>
+        <div class="field"><label for="bc-email">Email</label><input type="email" id="bc-email" name="email" autocomplete="email"></div>
+        <div class="field"><label for="bc-phone">Phone</label><input type="tel" id="bc-phone" name="phone" autocomplete="tel"></div>
+        <label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;margin:2px 0 6px;opacity:.9"><input type="checkbox" id="bc-sms" name="sms_consent" value="yes" style="margin-top:2px;width:18px;height:18px;flex:none"><span><b>Text me</b> (optional). I agree to get texts from Puja Patel LLC about the bootcamp and Puja&#x27;s programs, including marketing texts sent with automated technology. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. <a href="/terms/" target="_blank" rel="noopener">Terms</a> · <a href="/privacy.html" target="_blank" rel="noopener">Privacy</a></span></label>
+        <div class="field"><label for="bc-biz">Business name</label><input type="text" id="bc-biz" name="business_name" autocomplete="organization"></div>
+        <div class="field"><label for="bc-site">Business website <span style="font-weight:400;opacity:.7">(optional)</span></label><input type="url" id="bc-site" name="website" autocomplete="url" placeholder="yourbusiness.com"></div>
+        <div class="field"><label for="bc-rev">Monthly revenue</label><select id="bc-rev" name="monthly_revenue" style="width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #DED3C4;border-radius:10px;font:inherit;font-size:16px;background:#fff;color:#2A2320"><option value="">Pick one</option><option>Under $10k/mo</option><option>$10k to $25k/mo</option><option>$25k to $50k/mo</option><option>$50k to $100k/mo</option><option>$100k+/mo</option></select></div>
+        <div class="field"><label for="bc-hope">What do you hope this bootcamp will help you with?</label><textarea id="bc-hope" name="hope" rows="3" style="width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #DED3C4;border-radius:10px;font:inherit;font-size:16px;background:#fff;color:#2A2320;resize:vertical"></textarea></div>
+        <div class="field"><label for="bc-when">How soon would you like to do this?</label><select id="bc-when" name="timing" style="width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #DED3C4;border-radius:10px;font:inherit;font-size:16px;background:#fff;color:#2A2320"><option value="">Pick one</option><option>As soon as dates open</option><option>In the next 1 to 3 months</option><option>Later this year</option></select></div>
+        <div class="field"><label for="bc-src">Where did you find me?</label><select id="bc-src" name="found_via" style="width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #DED3C4;border-radius:10px;font:inherit;font-size:16px;background:#fff;color:#2A2320"><option value="">Pick one</option><option>TikTok</option><option>TikTok Live</option><option>Instagram</option><option>A Facebook or Instagram ad</option><option>YouTube</option><option>LinkedIn</option><option>Google search</option><option>A friend or colleague</option><option>Your emails</option><option>Systems Club</option><option>Other</option></select></div>
+        <label style="display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4;margin:6px 0 12px"><input type="checkbox" id="bc-inv" name="investment_ok" style="margin-top:3px;width:18px;height:18px;flex:none"><span>I know the bootcamp is $997, and if it's what I'm looking for, I'm in a position to make that investment.</span></label>
         <input type="hidden" id="bc-group" name="group" value="services-waitlist">
         <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn" id="bc-go" type="submit">Join the waitlist</button>
-        <p class="err" id="bc-err">Add your first name and email.</p>
+        <p class="err" id="bc-err">Please fill in every field (the website is optional) and tick the box.</p>
       </form>
-      <div class="panel" id="bc-done"><h3>You're on the waitlist, <span data-first>there</span>.</h3><p>I&#x27;ll tell you first when dates open.</p></div>
+      <div class="panel" id="bc-done"><h3>You're on the waitlist, <span data-first>there</span>.</h3><p>I&#x27;ll tell you first when dates open, and you get in the day before everyone else.</p></div>
     </section>
     <section class="blk" id="faq">
       <h2>Questions</h2>
@@ -541,17 +548,18 @@ s.parentNode.insertBefore(t,s)})();
     var ind=(f.industry && f.industry.value) || (f.industry ? '' : IND),
         first=f.first_name.value.trim().split(/\s+/)[0].slice(0,60), email=f.email.value.trim().toLowerCase(), grp=ind+'-waitlist', err=$('bc-err');
     err.classList.remove('on');
-    if(!first || email.indexOf('@')<1 || email.indexOf('.')<0 || !ind){ err.classList.add('on'); return; }
+    var fv=function(n){ return (f[n] && f[n].value || '').trim(); }, fullname=fv('first_name'), phone=fv('phone'), biz=fv('business_name'), site=fv('website'), rev=fv('monthly_revenue'), hope=fv('hope'), timing=fv('timing'), src=fv('found_via'), inv=!!(f.investment_ok && f.investment_ok.checked), sms=!!(f.sms_consent && f.sms_consent.checked) && !!phone, digits=phone.replace(/\D/g,'');
+    if(!first || email.indexOf('@')<1 || email.indexOf('.')<0 || !ind || digits.length<10 || !biz || !rev || !hope || !timing || !src || !inv){ err.classList.add('on'); return; }
     if(f.group) f.group.value=grp;
     $('bc-go').disabled=true;
     if(!f._honey.value){
       var now=Math.floor(Date.now()/1000), key='bootcamp_list_'+grp.replace(/[^a-z0-9]+/gi,'_');
-      try{ if(window._cio){ var p={ id:email, email:email, first_name:first, bootcamp_industry:ind, bootcamp_group:grp, bootcamp_list:true, bootcamp_list_at:now, bootcamp_list_page:location.pathname }; p[key]=true; _cio.identify(p); _cio.track('bootcamp_list',{ industry:ind, group:grp, page:location.pathname, utm_source:Q.get('utm_source')||'', utm_medium:Q.get('utm_medium')||'', utm_campaign:Q.get('utm_campaign')||'' }); } }catch(x){}
+      try{ if(window._cio){ var p={ id:email, email:email, first_name:first, bootcamp_industry:ind, bootcamp_group:grp, bootcamp_list:true, bootcamp_list_at:now, bootcamp_list_page:location.pathname, name:fullname, phone:phone, business_name:biz, website:site, monthly_revenue_band_waitlist:rev, bootcamp_hope:hope.slice(0,500), bootcamp_timing:timing, found_via:src, bootcamp_investment_ok:inv, mobile_phone:phone }; if(sms){ p.sms_consent=true; p.sms_consent_at=now; p.sms_consent_source='bootcamp_waitlist'; p.sms_consent_version='sms-v1-bootcamp-2026-12-16'; } p[key]=true; _cio.identify(p); _cio.track('bootcamp_list',{ industry:ind, group:grp, page:location.pathname, utm_source:Q.get('utm_source')||'', utm_medium:Q.get('utm_medium')||'', utm_campaign:Q.get('utm_campaign')||'' }); } }catch(x){}
       try{ if(window.fbq) fbq('trackCustom','BootcampList',{ industry:ind, group:grp }); }catch(x){}
       try{ if(window.gtag) gtag('event','bootcamp_list',{ industry:ind, group:grp }); }catch(x){}
       /* Puja, Dec 15 2026: every waitlist sign-up also emails info@ (same formsubmit endpoint /book/ uses). A failure here
          never blocks the thank-you. */
-      try{ var fd=new FormData(); fd.append('name',first); fd.append('email',email); fd.append('industry',ind); fd.append('group',grp); fd.append('page',location.pathname);
+      try{ var fd=new FormData(); fd.append('name',fullname); fd.append('phone',phone); fd.append('business',biz); fd.append('website',site||'-'); fd.append('revenue',rev); fd.append('hopes',hope); fd.append('timing',timing); fd.append('found_via',src); fd.append('text_ok',sms?'yes':'no'); fd.append('investment_ok',inv?'yes':'no'); fd.append('email',email); fd.append('industry',ind); fd.append('group',grp); fd.append('page',location.pathname);
         fd.append('_subject','Bootcamp waitlist: '+ind+' ('+first+')'); fd.append('_captcha','false');
         fetch('https://formsubmit.co/ajax/info@puja-patel.com',{ method:'POST', headers:{ 'Accept':'application/json' }, body:fd }).catch(function(){}); }catch(x){}
     }
