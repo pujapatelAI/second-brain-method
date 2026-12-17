@@ -764,7 +764,6 @@ s.parentNode.insertBefore(t,s)})();
         <label style="display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4"><input type="checkbox" name="investment_ok" id="vip-inv" required style="margin-top:3px;width:18px;height:18px;flex:none"><span>I know the bootcamp is $997, and if it's what I'm looking for, I'm in a position to make that investment.</span></label>
         <button class="btn" id="vip-go2" type="submit">Save my answers <span class="arw">→</span></button>
         <p id="vip-err2" style="display:none;color:#A24A28;margin:0">Please fill in every field (the website is optional) and tick the box.</p>
-        <a href="#" id="vip-skip" style="font-size:14px;opacity:.8;justify-self:start">Skip for now</a>
       </form>
       <div id="vip-done" style="display:none;margin-top:18px" class="promise-box"><p><b>You're on the VIP list, <span id="vip-name">there</span>.</b> Watch your email on Mon Jan 4 for your early link.</p></div>
     </div>
@@ -772,9 +771,23 @@ s.parentNode.insertBefore(t,s)})();
 <script>
 (function(){
   /* Puja Dec 16 (Cash Spike L24): 2 steps. Step 1 = name + email = on the VIP list (Customer.io bootcamp_vip). Step 2 = her
-     questions (all required but website); Meta BootcampVIP + Lead fire only when step 2 says $10K-$100K. Skip keeps step 1. */
+     questions (all required but website; no skip, Puja Dec 16); Meta BootcampVIP + Lead fire only when step 2 says $10K-$100K. */
   var f=document.getElementById('vip-form'), f2=document.getElementById('vip-form2'); if(!f||!f2) return;
   var st={ name:'', first:'', email:'' }, Q=new URLSearchParams(location.search);
+  /* Puja Dec 16: fill in what they already gave the map (same browser only, localStorage; nothing in a URL). Consent boxes are never pre-ticked. */
+  (function(){
+    try{
+      var L=JSON.parse(localStorage.getItem('pp_lead')||'{}')||{}, em=localStorage.getItem('pp_email')||'', band=localStorage.getItem('pp_band')||'';
+      var put=function(el,val){ if(el && val && !el.value) el.value=val; };
+      put(f.name, L.name); put(f.email, em); put(f2.phone, L.phone);
+      if(band && f2.monthly_revenue && !f2.monthly_revenue.value){
+        var n=parseInt((band.match(/\$(\d+)k/)||[])[1]||'',10), pick='';
+        if(/^Under/i.test(band)) pick='Under $10k/mo';
+        else if(!isNaN(n)) pick = n<25 ? '$10k to $25k/mo' : n<50 ? '$25k to $50k/mo' : n<75 ? '$50k to $100k/mo' : '$100k+/mo';
+        if(pick) f2.monthly_revenue.value=pick;
+      }
+    }catch(x){}
+  })();
   function fsend(fields, subject){ try{ var fd=new FormData(); for(var k in fields) fd.append(k, fields[k]); fd.append('_subject',subject); fd.append('_captcha','false');
     fetch('https://formsubmit.co/ajax/info@puja-patel.com',{ method:'POST', headers:{ 'Accept':'application/json' }, body:fd }).catch(function(){}); }catch(x){} }
   function done(){ var n=document.getElementById('vip-name'); if(n) n.textContent=st.first||'there'; f.style.display='none'; f2.style.display='none'; document.getElementById('vip-done').style.display='block'; }
@@ -785,6 +798,7 @@ s.parentNode.insertBefore(t,s)})();
     if(!(name && email.indexOf('@')>0 && email.indexOf('.')>0)){ document.getElementById('vip-err').style.display='block'; return; }
     document.getElementById('vip-err').style.display='none'; document.getElementById('vip-go').disabled=true;
     st={ name:name, first:name.split(/\s+/)[0]||'', email:email };
+    try{ localStorage.setItem('pp_email', email); var L0=JSON.parse(localStorage.getItem('pp_lead')||'{}')||{}; if(!L0.name){ L0.name=name; localStorage.setItem('pp_lead', JSON.stringify(L0)); } }catch(x){}
     if(!f._honey.value){
       var now=Math.floor(Date.now()/1000);
       try{ if(window._cio){ _cio.identify({ id:email, email:email, first_name:st.first, name:name, bootcamp_vip:true, bootcamp_vip_at:now, bootcamp_vip_group:'2027-01-11-consultants', bootcamp_industry:'consultants' });
@@ -794,7 +808,6 @@ s.parentNode.insertBefore(t,s)})();
     Array.prototype.forEach.call(document.querySelectorAll('.vip-n'),function(x){ x.textContent=st.first||'there'; });
     f.style.display='none'; f2.style.display='grid'; try{ f2.scrollIntoView({block:'start'}); }catch(x){}
   });
-  document.getElementById('vip-skip').addEventListener('click',function(e){ e.preventDefault(); done(); });
   f2.addEventListener('submit',function(e){
     e.preventDefault();
     var v=function(n){ return (f2[n] && f2[n].value || '').trim(); };
