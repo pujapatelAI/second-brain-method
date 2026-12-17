@@ -2066,6 +2066,17 @@ s.parentNode.insertBefore(t,s)})();
       '<a class="btn" href="/book/?'+AQ+'&amp;utm_content='+where+'" data-track="map-'+where+'-audit-book">book a call with me &rarr;</a></div>';
   }
   var BCQ='utm_source=map&amp;utm_medium=site&amp;utm_campaign=map_bootcamp';
+  /* Puja Dec 16: proof next to the consultants' VIP button. Only results already public on the bootcamp pages, /class/ and /vip/. */
+  function proofC(){
+    var row=function(who,b,a){ return '<div style="border-top:1px solid rgba(127,127,127,.25);padding:10px 0"><div style="font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;opacity:.75;margin-bottom:4px">'+who+'</div>'+
+      '<div style="font-size:.95rem;line-height:1.45"><b>Before:</b> '+b+'<br><b>After:</b> '+a+'</div></div>'; };
+    return '<div class="vm-proof" style="margin:14px 0 16px;text-align:left">'+
+      row('A brand positioning consultant','Starting three ventures at once, with &ldquo;a lot of dropped balls.&rdquo;','In 3 days, everything on his plate in one place, with 4 projects moving.')+
+      row('An accounting firm (client)','The partners stepped into client threads 86 times.','In 43 of them, the answer already existed in writing.')+
+      row('A real estate team (client)','Their weekly report took about 9 hours.','One human step, after 22 hours a week of work moved onto systems.')+
+      '<div style="border-top:1px solid rgba(127,127,127,.25);padding:10px 0;font-size:.95rem;line-height:1.45">&ldquo;A clear view of what&rsquo;s happening operationally, where the bottlenecks are, and what needs to happen next.&rdquo;<br><span style="opacity:.75;font-size:.85rem">Hector &middot; consulting company owner</span></div>'+
+      '</div>';
+  }
   function bcBlock(where, full){
     /* Puja, Dec 15 2026: consultants only; everyone else joins their industry waitlist. No band = the bootcamp box to /bootcamp/. */
     var slug=/^noband/.test(where) ? '' : bcSlug(), path=slug==='consultants' ? '/bootcamp/consultants/' : '/bootcamp/';
@@ -2074,10 +2085,11 @@ s.parentNode.insertBefore(t,s)})();
     /* Puja Dec 16: doors open Tue Jan 5, registration closes Fri Jan 8, 11:59 PM ET (was Dec 31); VIP list first */
     var next=Date.now() < Date.parse('2027-01-09T05:00:00Z') ? '<p class="vm-deal">'+(slug==='consultants' ? 'The January group for consultants: Mon Jan 11 to Fri Jan 22. 10 seats. Doors open Tue Jan 5, and the VIP list gets in the day before, Mon Jan 4.'
       : 'The January group is just for consultants. It runs Mon Jan 11 to Fri Jan 22. Doors open Tue Jan 5.')+'</p>' : '';
-    return '<div class="vipmap"><h2'+(full?' id="oto-h"':'')+'>1 hour a day for 10 days. Then your AI does the work you now do by hand.</h2>'+
+    return '<div class="vipmap"><h2'+(full?' id="oto-h"':'')+'>'+(slug==='consultants' ? 'Stop being the bottleneck. In 10 days, the system runs it, not you.' : '1 hour a day for 10 days. Then your AI does the work you now do by hand.')+'</h2>'+
       '<p class="vm-who">My AI Operating System Bootcamp. 1 hour a day for 10 days, live with me, in a small group.</p>'+
       (full ? '<p style="margin:0 0 4px">You leave with:</p><ul class="get77">'+ck('by the end of Day 1, your business mapped out and your workflows analyzed')+ck('your whole business, written down where your AI can read it')+
         ck('your AI put to work on getting clients, doing the work, support, marketing and money')+'</ul>' : '')+next+
+      (slug==='consultants' && /top/.test(where) ? proofC() : '')+
       (slug==='consultants'
         /* Puja Dec 16: consultants see the VIP list as the one CTA (doors open Tue Jan 5, VIP list gets in at 8 AM) */
         ? '<a class="btn" href="'+path+'?'+BCQ+'&amp;utm_content='+where+'#vip" data-track="map-'+where+'-bootcamp-vip">Join the VIP list &rarr;</a></div>'
