@@ -953,15 +953,21 @@ s.parentNode.insertBefore(t,s)})();
       <div class="mono lead-label">The VIP list</div>
       <h2 class="h2">Get in an hour before everyone else.</h2>
       <p class="body">The January group opens <b>Tue Jan 5</b>. $997, 10 seats, starts Mon Jan 11. The VIP list gets the link at <b>8 AM ET</b>, an hour before anyone else.</p>
-      <form id="vip-form" novalidate style="display:grid;gap:12px;margin-top:18px">
-        <input type="text" name="first_name" id="vip-first" placeholder="First name" autocomplete="given-name" style="padding:14px;border:1px solid #DED3C4;border-radius:10px;font-size:16px">
-        <input type="email" name="email" id="vip-email" placeholder="Email" autocomplete="email" style="padding:14px;border:1px solid #DED3C4;border-radius:10px;font-size:16px">
-        <select name="monthly_revenue" id="vip-rev" style="padding:14px;border:1px solid #DED3C4;border-radius:10px;font-size:16px;background:#fff">
-          <option value="">Monthly revenue</option><option>Under $10k/mo</option><option>$10k to $25k/mo</option><option>$25k to $50k/mo</option><option>$50k to $100k/mo</option><option>$100k+/mo</option>
-        </select>
+      <form id="vip-form" novalidate style="display:grid;gap:16px;margin-top:18px">
+        <div><label for="vip-first" style="display:block;font-weight:700;margin:0 0 6px;font-size:15px">Name</label><input type="text" name="name" id="vip-first" autocomplete="name" required style="padding:14px;border:1px solid #DED3C4;border-radius:10px;font-size:16px;width:100%;box-sizing:border-box;background:#fff;font-family:inherit"></div>
+        <div><label for="vip-email" style="display:block;font-weight:700;margin:0 0 6px;font-size:15px">Email</label><input type="email" name="email" id="vip-email" autocomplete="email" required style="padding:14px;border:1px solid #DED3C4;border-radius:10px;font-size:16px;width:100%;box-sizing:border-box;background:#fff;font-family:inherit"></div>
+        <div><label for="vip-phone" style="display:block;font-weight:700;margin:0 0 6px;font-size:15px">Phone</label><input type="tel" name="phone" id="vip-phone" autocomplete="tel" required style="padding:14px;border:1px solid #DED3C4;border-radius:10px;font-size:16px;width:100%;box-sizing:border-box;background:#fff;font-family:inherit"></div>
+        <div><label for="vip-biz" style="display:block;font-weight:700;margin:0 0 6px;font-size:15px">Business name</label><input type="text" name="business_name" id="vip-biz" autocomplete="organization" required style="padding:14px;border:1px solid #DED3C4;border-radius:10px;font-size:16px;width:100%;box-sizing:border-box;background:#fff;font-family:inherit"></div>
+        <div><label for="vip-site" style="display:block;font-weight:700;margin:0 0 6px;font-size:15px">Business website <span style="font-weight:400;color:#8A7C6E">(optional)</span></label><input type="url" name="website" id="vip-site" autocomplete="url" placeholder="yourbusiness.com" style="padding:14px;border:1px solid #DED3C4;border-radius:10px;font-size:16px;width:100%;box-sizing:border-box;background:#fff;font-family:inherit"></div>
+        <div><label for="vip-rev" style="display:block;font-weight:700;margin:0 0 6px;font-size:15px">Monthly revenue</label><select name="monthly_revenue" id="vip-rev" required style="padding:14px;border:1px solid #DED3C4;border-radius:10px;font-size:16px;width:100%;box-sizing:border-box;background:#fff;font-family:inherit">
+          <option value="">Pick one</option><option>Under $10k/mo</option><option>$10k to $25k/mo</option><option>$25k to $50k/mo</option><option>$50k to $100k/mo</option><option>$100k+/mo</option></select></div>
+        <div><label for="vip-hope" style="display:block;font-weight:700;margin:0 0 6px;font-size:15px">What do you hope this bootcamp will help you with?</label><textarea name="hope" id="vip-hope" rows="3" required style="padding:14px;border:1px solid #DED3C4;border-radius:10px;font-size:16px;width:100%;box-sizing:border-box;background:#fff;font-family:inherit;resize:vertical"></textarea></div>
+        <div><label for="vip-when" style="display:block;font-weight:700;margin:0 0 6px;font-size:15px">How soon would you like to do this?</label><select name="timing" id="vip-when" required style="padding:14px;border:1px solid #DED3C4;border-radius:10px;font-size:16px;width:100%;box-sizing:border-box;background:#fff;font-family:inherit">
+          <option value="">Pick one</option><option>The January group (starts Jan 11)</option><option>In the next 1 to 3 months</option><option>Later this year</option></select></div>
+        <label style="display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4"><input type="checkbox" name="investment_ok" id="vip-inv" required style="margin-top:3px;width:18px;height:18px;flex:none"><span>I know the bootcamp is $997, and if it's what I'm looking for, I'm in a position to make that investment.</span></label>
         <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
         <button class="btn" id="vip-go" type="submit">Join the VIP list <span class="arw">→</span></button>
-        <p id="vip-err" style="display:none;color:#A24A28;margin:0">Add your first name and email.</p>
+        <p id="vip-err" style="display:none;color:#A24A28;margin:0">Please fill in every field (the website is optional) and tick the box.</p>
       </form>
       <div id="vip-done" style="display:none;margin-top:18px" class="promise-box"><p><b>You're on the VIP list, <span id="vip-name">there</span>.</b> Watch your email at 8 AM ET on Tue Jan 5 for your early link.</p></div>
     </div>
@@ -971,17 +977,27 @@ s.parentNode.insertBefore(t,s)})();
   var f=document.getElementById('vip-form'); if(!f) return;
   f.addEventListener('submit',function(e){
     e.preventDefault();
-    var first=(f.first_name.value||'').trim(), email=(f.email.value||'').trim().toLowerCase(), rev=f.monthly_revenue.value||'';
-    if(!first || email.indexOf('@')<1 || email.indexOf('.')<0){ document.getElementById('vip-err').style.display='block'; return; }
+    var v=function(n){ return (f[n] && f[n].value || '').trim(); };
+    var name=v('name'), first=name.split(/\s+/)[0]||'', email=v('email').toLowerCase(), phone=v('phone'), biz=v('business_name'),
+        site=v('website'), rev=v('monthly_revenue'), hope=v('hope'), timing=v('timing'), inv=!!f.investment_ok.checked, digits=phone.replace(/\D/g,'');
+    var ok=name && email.indexOf('@')>0 && email.indexOf('.')>0 && digits.length>=10 && biz && rev && hope && timing && inv;
+    if(!ok){ document.getElementById('vip-err').style.display='block'; return; }
+    document.getElementById('vip-err').style.display='none';
     document.getElementById('vip-go').disabled=true;
     if(!f._honey.value){
       var now=Math.floor(Date.now()/1000), Q=new URLSearchParams(location.search);
-      try{ if(window._cio){ _cio.identify({ id:email, email:email, first_name:first, bootcamp_vip:true, bootcamp_vip_at:now, bootcamp_vip_group:'2027-01-11-consultants', bootcamp_vip_revenue:rev, bootcamp_industry:'consultants' }); _cio.track('bootcamp_vip',{ group:'2027-01-11-consultants', revenue:rev, page:location.pathname, utm_source:Q.get('utm_source')||'', utm_campaign:Q.get('utm_campaign')||'' }); } }catch(x){}
-      try{ if(window.fbq) fbq('trackCustom','BootcampVIP'); }catch(x){}
-      try{ var fd=new FormData(); fd.append('name',first); fd.append('email',email); fd.append('revenue',rev); fd.append('page',location.pathname); fd.append('_subject','Bootcamp VIP list: '+first+' ('+rev+')'); fd.append('_captcha','false');
+      var qualified=(rev==='$10k to $25k/mo'||rev==='$25k to $50k/mo'||rev==='$50k to $100k/mo');
+      try{ if(window._cio){ _cio.identify({ id:email, email:email, first_name:first, name:name, phone:phone, business_name:biz, website:site,
+        bootcamp_vip:true, bootcamp_vip_at:now, bootcamp_vip_group:'2027-01-11-consultants', bootcamp_vip_revenue:rev, bootcamp_vip_hope:hope.slice(0,500),
+        bootcamp_vip_timing:timing, bootcamp_vip_investment_ok:inv, bootcamp_vip_qualified:qualified, bootcamp_industry:'consultants' });
+        _cio.track('bootcamp_vip',{ group:'2027-01-11-consultants', revenue:rev, timing:timing, qualified:qualified, page:location.pathname, utm_source:Q.get('utm_source')||'', utm_campaign:Q.get('utm_campaign')||'' }); } }catch(x){}
+      try{ if(window.fbq && qualified){ fbq('init','1358901016182853',{ em:email, fn:first.toLowerCase(), ph:digits }); fbq('trackCustom','BootcampVIP'); } }catch(x){}
+      try{ var fd=new FormData(); fd.append('name',name); fd.append('email',email); fd.append('phone',phone); fd.append('business',biz); fd.append('website',site||'-');
+        fd.append('revenue',rev); fd.append('hopes',hope); fd.append('timing',timing); fd.append('investment_ok',inv?'yes':'no'); fd.append('page',location.pathname);
+        fd.append('_subject','Bootcamp VIP list: '+name+' ('+rev+', '+timing+')'); fd.append('_captcha','false');
         fetch('https://formsubmit.co/ajax/info@puja-patel.com',{ method:'POST', headers:{ 'Accept':'application/json' }, body:fd }).catch(function(){}); }catch(x){}
     }
-    document.getElementById('vip-name').textContent=first; f.style.display='none'; document.getElementById('vip-done').style.display='block';
+    document.getElementById('vip-name').textContent=first||'there'; f.style.display='none'; document.getElementById('vip-done').style.display='block';
   });
 })();
 </script>
