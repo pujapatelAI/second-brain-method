@@ -783,7 +783,7 @@ s.parentNode.insertBefore(t,s)})();
         bootcamp_vip_timing:timing, found_via:src, bootcamp_vip_investment_ok:inv, bootcamp_vip_qualified:qualified, bootcamp_industry:'consultants', mobile_phone:phone });
         if(sms) _cio.identify({ id:email, sms_consent:true, sms_consent_at:now, sms_consent_source:'bootcamp_vip', sms_consent_version:'sms-v1-bootcamp-2026-12-16' });
         _cio.track('bootcamp_vip',{ group:'2027-01-11-consultants', revenue:rev, timing:timing, qualified:qualified, page:location.pathname, utm_source:Q.get('utm_source')||'', utm_campaign:Q.get('utm_campaign')||'' }); } }catch(x){}
-      try{ if(window.fbq && qualified){ fbq('init','1358901016182853',{ em:email, fn:first.toLowerCase(), ph:digits }); fbq('trackCustom','BootcampVIP'); } }catch(x){}
+      try{ if(window.fbq && qualified){ fbq('init','1358901016182853',{ em:email, fn:first.toLowerCase(), ph:digits }); fbq('trackCustom','BootcampVIP'); fbq('track','Lead',{ content_name:'bootcamp_vip_consultants' }); } }catch(x){}
       try{ var fd=new FormData(); fd.append('name',name); fd.append('email',email); fd.append('phone',phone); fd.append('business',biz); fd.append('website',site||'-');
         fd.append('revenue',rev); fd.append('hopes',hope); fd.append('timing',timing); fd.append('found_via',src); fd.append('text_ok',sms?'yes':'no'); fd.append('investment_ok',inv?'yes':'no'); fd.append('page',location.pathname);
         fd.append('_subject','Bootcamp VIP list: '+name+' ('+rev+', '+timing+')'); fd.append('_captcha','false');
