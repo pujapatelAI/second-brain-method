@@ -750,7 +750,7 @@ s.parentNode.insertBefore(t,s)})();
         <p id="vip-err" style="display:none;color:#A24A28;margin:0">Please add your name and a real email.</p>
       </form>
       <form id="vip-form2" novalidate style="display:none;gap:16px;margin-top:18px">
-        <div class="promise-box" style="margin:0"><p style="margin:0"><b>You&#x27;re on the VIP list, <span class="vip-n">there</span>.</b> Watch your email on Mon Jan 4 for your early link. Now help me get your seat ready:</p></div>
+        <div class="promise-box" style="margin:0"><p class="mono" style="margin:0 0 6px;color:var(--accent)">Step 2 of 2</p><p style="margin:0"><b>Thanks, <span class="vip-n">there</span>. Now tell me a little about your business</b>, so I can get your seat ready.</p></div>
         <div><label for="vip-phone" style="display:block;font-weight:700;margin:0 0 6px;font-size:15px">Phone</label><input type="tel" name="phone" id="vip-phone" autocomplete="tel" required style="padding:14px;border:1px solid #DED3C4;border-radius:10px;font-size:16px;width:100%;box-sizing:border-box;background:#fff;font-family:inherit"></div>
         <label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;margin:2px 0 6px;opacity:.9;color:inherit"><input type="checkbox" name="sms_consent" id="vip-sms" value="yes" style="margin-top:2px;width:18px;height:18px;flex:none"><span><b>Text me</b> (optional). I agree to get texts from Puja Patel LLC about the bootcamp and Puja&#x27;s programs, including marketing texts sent with automated technology. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. <a href="/terms/" target="_blank" rel="noopener">Terms</a> · <a href="/privacy.html" target="_blank" rel="noopener">Privacy</a></span></label>
         <div><label for="vip-biz" style="display:block;font-weight:700;margin:0 0 6px;font-size:15px">Business name</label><input type="text" name="business_name" id="vip-biz" autocomplete="organization" required style="padding:14px;border:1px solid #DED3C4;border-radius:10px;font-size:16px;width:100%;box-sizing:border-box;background:#fff;font-family:inherit"></div>
@@ -770,6 +770,8 @@ s.parentNode.insertBefore(t,s)})();
   </section>
 <script>
 (function(){
+  /* Puja Dec 18: step 2 no longer says "You're on the VIP list"; it shows only after step 2 is saved (vip-done). Fields and rules unchanged.
+     Step 1 still saves them to Customer.io right away. */
   /* Puja Dec 16 (Cash Spike L24): 2 steps. Step 1 = name + email = on the VIP list (Customer.io bootcamp_vip). Step 2 = her
      questions (all required but website; no skip, Puja Dec 16); Meta BootcampVIP + Lead fire only when step 2 says $10K-$100K. */
   var f=document.getElementById('vip-form'), f2=document.getElementById('vip-form2'); if(!f||!f2) return;
