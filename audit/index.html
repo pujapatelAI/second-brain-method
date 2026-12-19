@@ -6,7 +6,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y2JTHK29BD"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Y2JTHK29BD');</script>
 <title>The 2027 Capacity Plan waitlist · Puja Patel</title>
-<meta name="description" content="If you took 14 days off in January, what would break? Take the 14-Day Owner Absence Test and join the waitlist for The 2027 Capacity Plan.">
+<meta name="description" content="If you took 14 days off in January, what would break? Take the 14-Day Owner Absence Test. Eight questions, about 3 minutes.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://puja-patel.com/audit/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
@@ -134,7 +134,7 @@ s.parentNode.insertBefore(t,s)})();
 </style>
 </head>
 <body>
-<div class="bar"><div class="wrap bar-in"><span class="brand">Puja Patel</span><span class="back">The 2027 Capacity Plan · waitlist</span></div></div>
+<div class="bar"><div class="wrap bar-in"><span class="brand">Puja Patel</span><span class="back" data-v="w">The 2027 Capacity Plan · waitlist</span><span class="back" data-v="p" hidden>The 14-Day Owner Absence Test</span></div></div>
 
 <main>
 <div class="wrap">
@@ -276,7 +276,7 @@ s.parentNode.insertBefore(t,s)})();
     <h3>"I don't know where the hours really go."</h3>
     <p>Almost nobody does. That's the first thing you get: each key person's week, task by task, checked by them.</p>
     <h3>"We've paid for builds that never worked."</h3>
-    <p>So one fix is running before you spend another dollar: a knowledge base your team has used for 3 work days. Every step after that has a fixed price and a clear "done when".</p>
+    <p>So one fix is running before you spend anything on a build: a knowledge base your team has used for 3 work days. Every step after that has a fixed price and a clear "done when".</p>
     <h3>"What if it makes a mistake on client work?"</h3>
     <p>Nothing I build guesses. The rules are yours, you sign off on them, and a person decides anything that isn't clear.</p>
     <h3>"My team won't use it."</h3>
@@ -293,7 +293,7 @@ s.parentNode.insertBefore(t,s)})();
 </div>
 </main>
 
-<footer><div class="wrap"><b>Puja Patel</b> · <a href="/" style="color:inherit">puja-patel.com</a> · <a href="/privacy.html" style="color:inherit">Privacy</a><br>Already have a call booked? Nothing changes. Your time is in your confirmation email, with a link to move it.</div></footer>
+<footer><div class="wrap"><b>Puja Patel</b> · <a href="/" style="color:inherit">puja-patel.com</a> · <a href="/privacy.html" style="color:inherit">Privacy</a><span data-v="w"><br>Already have a call booked? Nothing changes. Your time is in your confirmation email, with a link to move it.</span></div></footer>
 
 <script>
 /* The 14-Day Owner Absence Test + the waitlist for The 2027 Capacity Plan (Alex, Dec 19 2026; Puja: "collect data for sure").
@@ -312,7 +312,7 @@ var AUDIT=(function(){
     DEFAULT_VERSION:'w',                      /* 'w' during the launch. Set to 'p' when the launch closes. */
     OPEN_AT:'2027-01-04T09:00:00-05:00',      /* Mon Jan 4, 9 AM ET: the calendar opens (Puja Dec 19: before the bootcamp group starts Jan 11) */
     CLOSE_AT:'2027-01-08T00:00:00-05:00',     /* end of Thu Jan 7 ET: the calendar closes (calls Jan 4 to 8; none Jan 12 to 19) */
-    CAL_URL:'https://calendly.com/puja-patel-info/30min'      /* the same 30-minute event /book/ and /apply/ use */
+    CAL_URL:'https://calendly.com/puja-patel-info/30min'      /* BEFORE GO-LIVE: swap in a Calendly event that is open only Jan 4 to Jan 8 (Puja's tap). This one is the old always-open event. */
   };
   var INVEST=[['Yes'],['Depends on what\'s included'],['Not right now']];
   var STEPS=[
@@ -379,7 +379,8 @@ var AUDIT=(function(){
   function nextFor(v, isHot, nowMs){
     if(v==='p') return {kind:'score', text:'I\'ll email you what I\'d look at first with a score like this.'};
     var ph=phase(nowMs);
-    if(ph==='before') return {kind:'wait', text:'You\'re on the waitlist. On Mon Jan 4 at 9 AM ET you get my calendar before anyone else.'};
+    if(ph==='before') return isHot ? {kind:'wait', text:'You\'re on the waitlist. On Mon Jan 4 at 9 AM ET you get my calendar before anyone else.'}
+                                   : {kind:'wait', text:'You\'re on the waitlist. I\'ll email you your next step the week of Jan 4.'};
     if(ph==='open') return isHot ? {kind:'pick', text:'My calendar is open through Thu Jan 7. Pick a time for a 30-minute call.'}
                                  : {kind:'list', text:'You\'re on the list. I\'ll email you what I\'d start with.'};
     return {kind:'closed', text:'You\'re on the waitlist. The first two are closed. The next two open in February, and the waitlist picks first.'};
@@ -396,7 +397,8 @@ if(typeof module!=='undefined' && module.exports) module.exports=AUDIT;
   /* A fixed clock and a stand-in address for checks, never on the live site. */
   var Q=new URLSearchParams(location.search || (location.hostname!=='puja-patel.com' && window.__auditQuery) || '');
   function now(){ if(location.hostname!=='puja-patel.com'){ var f=Q.get('at') ? Date.parse(Q.get('at')) : (window.__auditAt||NaN); if(!isNaN(f)) return f; } return Date.now(); }
-  var V=AUDIT.version(Q.get('v')), steps=AUDIT.stepsFor(V), nBiz=steps.filter(function(s){return s.t==='biz';}).length;
+  var V=AUDIT.version(Q.get('v')); if(V==='p') document.title='The 14-Day Owner Absence Test \u00b7 Puja Patel';
+  var steps=AUDIT.stepsFor(V), nBiz=steps.filter(function(s){return s.t==='biz';}).length;
   var T='The 14-Day Owner Absence Test', B='About your business';
   var ans={}, i=0, started=false;
   var quiz=$('quiz'), res=$('result');
