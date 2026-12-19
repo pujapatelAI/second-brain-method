@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y2JTHK29BD"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Y2JTHK29BD');</script>
-<title>The 2027 Capacity Plan · Puja Patel</title>
-<meta name="description" content="I take 2 Capacity Plans a month. My calendar opens to the waitlist first. The first step is the 14-Day Owner Absence Test.">
+<title>The 14-Day Owner Absence Test · Puja Patel</title>
+<meta name="description" content="My calendar is not open all the time. The first step is the 14-Day Owner Absence Test.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://puja-patel.com/book/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
@@ -126,23 +126,20 @@ src="https://www.facebook.com/tr?id=1358901016182853&ev=PageView&noscript=1"/></
 </style>
 </head>
 <body>
-<div class="bar"><div class="wrap bar-in"><span class="brand">Puja Patel</span><span class="back">The 2027 Capacity Plan</span></div></div>
+<div class="bar"><div class="wrap bar-in"><span class="brand">Puja Patel</span><span class="back">The 14-Day Owner Absence Test</span></div></div>
 
 <main>
 <div class="wrap">
 
   <div class="intro">
-    <div class="eyebrow">The 2027 Capacity Plan · I take 2 a month</div>
-    <h1>My calendar opens to the waitlist first.</h1>
-    <p class="lead">I take 2 a month, so my calendar isn't open all the time.</p>
+    <div class="eyebrow">The 14-Day Owner Absence Test</div>
+    <h1>My calendar isn't open all the time.</h1>
+    <p class="lead">I take a few firms each quarter. It starts with a short test.</p>
   </div>
 
   <div class="lines">
-    <p data-phase="before">It opens on <b>Mon Jan 4 at 9 AM ET</b>. People on the waitlist get it before anyone else.</p>
-    <p data-phase="open" hidden>It's open through <b>Thu Jan 7</b>. The first two start Tue Jan 19 and Mon Jan 25.</p>
-    <p data-phase="after" hidden>The first two are closed. The next two open in February. People on the waitlist get my calendar before anyone else.</p>
-    <p>The first step is a short test. Eight questions, one at a time, then a few about your business. About 3 minutes.</p>
-    <p>You get your score, and your place on the waitlist.</p>
+    <p>Eight questions, one at a time, then a few about your business. About 3 minutes.</p>
+    <p>You get your score. Then I email you the next step.</p>
   </div>
 
   <p><a class="btn" id="go" href="/audit/">Take the 14-Day Owner Absence Test <span aria-hidden="true">&rarr;</span></a></p>
@@ -159,14 +156,9 @@ src="https://www.facebook.com/tr?id=1358901016182853&ev=PageView&noscript=1"/></
 
 <script>
 /* /book/ no longer books a call (Puja, Dec 19 2026: "this isn't something anyone can just buy at any time anymore"; "Yes, switch it").
-   The Capacity Plan is sold through the waitlist and the open-calendar date only. Old links to /book/ land here.
-   Same dates as /audit/ (AUDIT.CFG there): keep the two in step. */
+   Old links to /book/ land here and go on to the test. No dates on this page (Dec 19: the launch dates and words are being redone). */
 (function(){
-  var OPEN_AT='2027-01-04T09:00:00-05:00', CLOSE_AT='2027-01-08T00:00:00-05:00';
   var Q=new URLSearchParams(location.search || (location.hostname!=='puja-patel.com' && window.__auditQuery) || '');
-  var f=(location.hostname!=='puja-patel.com' && Q.get('at')) ? Date.parse(Q.get('at')) : NaN, now=isNaN(f) ? Date.now() : f;
-  var ph= now<Date.parse(OPEN_AT) ? 'before' : (now<Date.parse(CLOSE_AT) ? 'open' : 'after');
-  document.querySelectorAll('[data-phase]').forEach(function(el){ el.hidden=(el.getAttribute('data-phase')!==ph); });
   /* Carry where they came from (utm_ only; the old prefill codes and anything personal are dropped). */
   var keep=new URLSearchParams(); ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){ if(Q.get(k)) keep.set(k, Q.get(k).slice(0,80)); });
   var qs=keep.toString(); if(qs) document.getElementById('go').href='/audit/?'+qs;

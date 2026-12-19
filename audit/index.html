@@ -305,11 +305,14 @@ s.parentNode.insertBefore(t,s)})();
      'w' = the launch version, for the list that already had the tee-up emails: the whole page, score + waitlist together.
      'p' = the problem step, for new leads: the test and the score only. No offer, no price, no waitlist line.
    CFG.DEFAULT_VERSION picks which one a plain /audit/ shows. A link can ask for one: /audit/?v=p or /audit/?v=w.
+   CFG.LAUNCH_READY false (the Dec 22 release) = the problem step only, whatever the link asks for.
    /audit/?v=w for someone who already took the test on this device shows a short "join the waitlist" step, not the test again. */
 /* logic:start  (pure functions, no page access; run by apps/command/tests/test_audit_waitlist_page.py) */
 var AUDIT=(function(){
   var CFG={
-    DEFAULT_VERSION:'w',                      /* 'w' during the launch. Set to 'p' when the launch closes. */
+    DEFAULT_VERSION:'p',                      /* 'p' = the problem step (test + score). 'w' only once the launch version is ready. */
+    LAUNCH_READY:false,                       /* Dec 19: the launch version's words are being redone (private session, 5 spots for Q1).
+                                                 While false, every visit gets the problem step: no offer, no price, no calendar, no waitlist write. */
     OPEN_AT:'2027-01-04T09:00:00-05:00',      /* Mon Jan 4, 9 AM ET: the calendar opens (Puja Dec 19: before the bootcamp group starts Jan 11) */
     CLOSE_AT:'2027-01-08T00:00:00-05:00',     /* end of Thu Jan 7 ET: the calendar closes (calls Jan 4 to 8; none Jan 12 to 19) */
     CAL_URL:'https://calendly.com/puja-patel-info/30min'      /* BEFORE GO-LIVE: swap in a Calendly event that is open only Jan 4 to Jan 8 (Puja's tap). This one is the old always-open event. */
@@ -330,7 +333,7 @@ var AUDIT=(function(){
     {k:'invest',t:'biz',q:'The 2027 Capacity Plan is $5,000, credited toward the build if we do one. If it\'s the right fit, does that work for you?',o:INVEST},
     {k:'who',t:'last',q:'Where should I send your score?'}
   ];
-  function version(asked){ return (asked==='p' || asked==='w') ? asked : CFG.DEFAULT_VERSION; }
+  function version(asked){ if(!CFG.LAUNCH_READY) return 'p'; return (asked==='p' || asked==='w') ? asked : CFG.DEFAULT_VERSION; }
   /* The problem step never names the offer or its price, so it skips the $5,000 question. */
   function stepsFor(v){ return STEPS.filter(function(s){ return v==='w' || s.k!=='invest'; }); }
   function score(ans){ var t=0; STEPS.forEach(function(s){ if(s.t==='test' && ans[s.k]) t+=ans[s.k].v; }); return t; }
@@ -519,13 +522,13 @@ if(typeof module!=='undefined' && module.exports) module.exports=AUDIT;
   showPhase();
   if(location.hostname!=='puja-patel.com') window.__auditRefresh=showPhase;      /* checks only; never on the live site */
   /* The open-calendar email's button: /audit/?pick=1 shows the calendar straight away, only while the calendar is open. */
-  if(Q.get('pick')==='1' && AUDIT.phase(now())==='open'){
+  if(AUDIT.CFG.LAUNCH_READY && Q.get('pick')==='1' && AUDIT.phase(now())==='open'){
     var known=''; try{ known=localStorage.getItem('pp_email')||''; }catch(x){}
     $('pick').className='result on'; mountCalendar(0, known, '');
     try{ $('pick').scrollIntoView({block:'start'}); }catch(x){}
   }
   render();
-  if(Q.get('v')==='w'){
+  if(AUDIT.CFG.LAUNCH_READY && Q.get('v')==='w'){
     var saved=null, em=''; try{ saved=JSON.parse(localStorage.getItem('pp_audit')||'null'); em=localStorage.getItem('pp_email')||''; }catch(x){}
     if(saved && typeof saved.score==='number' && !saved.waitlist && AUDIT.okEmail(em)) joinStep(saved, em);
   }
