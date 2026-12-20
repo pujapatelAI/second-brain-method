@@ -156,7 +156,7 @@ s.parentNode.insertBefore(t,s)})();
   <h2>You hired A players. Then you buried them in C-level work.</h2>
   <p>Nobody chose that. It happens one small ask at a time. The person who knows the answer becomes the person everyone asks.</p>
   <p>So you're not at capacity because of demand. <b>You're at capacity because everything goes through two people.</b></p>
-  <p class="src">Managers say they feel burned out "very often or always" more than the people they manage: 32% against 27% (Gallup, Nov 2026).</p>
+  <p class="src">Managers say they feel burned out "very often or always" more than the people they manage: 32% against 27% (Gallup, 2026).</p>
 
   <div class="card">
     <h3>Your best person is your most interrupted person.</h3>
@@ -380,7 +380,7 @@ var AUDIT=(function(){
   /* What the screen says next. kind: 'score' (problem step: nothing to join yet), 'wait' (before the open date),
      'pick' (open + hot: the calendar), 'list' (open, not hot), 'closed'. isHot is passed in so the join step can use it too. */
   function nextFor(v, isHot, nowMs){
-    if(v==='p') return {kind:'score', text:'I\'ll email you what I\'d look at first with a score like this.'};
+    if(v==='p') return {kind:'score', text:'Then I email you the next step.'};
     var ph=phase(nowMs);
     if(ph==='before') return isHot ? {kind:'wait', text:'You\'re on the waitlist. On Mon Jan 4 at 9 AM ET you get my calendar before anyone else.'}
                                    : {kind:'wait', text:'You\'re on the waitlist. I\'ll email you your next step the week of Jan 4.'};
