@@ -109,6 +109,7 @@ s.parentNode.insertBefore(t,s)})();
   .bar-bg{height:8px; background:var(--surface-2); border:1px solid var(--line); border-radius:99px; overflow:hidden}
   .bar-fill{height:100%; width:0; background:var(--accent-bright); border-radius:99px; transition:width .25s ease}
   .qtext{font-family:var(--font-display); font-size:clamp(1.3rem,3.4vw,1.6rem); line-height:1.25; margin:22px 0 16px}
+  .qsetup{margin:20px 0 -12px; font-size:.95rem; font-weight:600; color:var(--ink-soft)}
   .opts{display:flex; flex-direction:column; gap:10px}
   .opt{display:block; width:100%; text-align:left; font:inherit; font-size:1.02rem; font-weight:500; color:var(--ink); background:var(--ground); border:1px solid var(--line); border-radius:6px; padding:16px 16px; min-height:58px; cursor:pointer}
   .opt:hover,.opt:focus{border-color:var(--accent-bright); outline:none}
@@ -247,6 +248,7 @@ s.parentNode.insertBefore(t,s)})();
   <div class="quiz" id="quiz">
     <div class="prog-top"><b id="plabel">Question 1 of 8</b><span id="pnote">The 14-Day Owner Absence Test</span></div>
     <div class="bar-bg"><div class="bar-fill" id="pfill"></div></div>
+    <p class="qsetup" id="qsetup" hidden></p>
     <div class="qtext" id="qtext"></div>
     <div class="opts" id="opts"></div>
     <p class="err" id="err"></p>
@@ -319,14 +321,14 @@ var AUDIT=(function(){
   };
   var INVEST=[['Yes'],['Depends on what\'s included'],['Not right now']];
   var STEPS=[
-    {k:'q1',t:'test',q:'A client asks something unusual. Who answers?',o:[['Whoever gets it. The answer is written down.',2],['One senior person.',1],['It waits for me.',0]],w:'client questions wait on one person'},
-    {k:'q2',t:'test',q:'Bills and payroll are due. Do they go out?',o:[['Yes. There are rules for who approves what.',2],['Someone else approves, then checks with me after.',1],['They wait for me.',0]],w:'money going out waits on you'},
-    {k:'q3',t:'test',q:'A new client wants to start. Can they be quoted and set up?',o:[['Yes, start to finish.',2],['Set up, yes. The quote needs me.',1],['No. That\'s me.',0]],w:'new clients can\'t start without you'},
-    {k:'q4',t:'test',q:'Something goes wrong for a client. Who decides the fix?',o:[['The person closest to it.',2],['A manager.',1],['Me, when I\'m back.',0]],w:'fixes wait on you'},
-    {k:'q5',t:'test',q:'Your best person is out the same two weeks. Does their work get done?',o:[['Yes. Someone else can pick it up from what\'s written.',2],['Some of it.',1],['No. Only they know how.',0]],w:'only your best person knows their work'},
-    {k:'q6',t:'test',q:'Where do the rules for how you do things live?',o:[['Written down, and the team uses them.',2],['Written down somewhere. Nobody reads them.',1],['In people\'s heads. Mostly mine.',0]],w:'the rules live in people\'s heads'},
-    {k:'q7',t:'test',q:'How often does your team ask you something they\'ve asked before?',o:[['Hardly ever.',2],['A few times a day.',1],['All day.',0]],w:'your team asks you the same things again'},
-    {k:'q8',t:'test',q:'When did you last take 7 days fully off?',o:[['This year.',2],['One to three years ago.',1],['I can\'t remember.',0]],w:'you haven\'t had a real week off'},
+    {k:'q1',t:'test',s:'You\'re gone for 14 days. No phone, no email.',q:'A client asks a question you usually answer. What happens?',o:[['Someone on the team answers it. It\'s written down.',2],['One senior person handles it.',1],['It waits until I\'m back.',0]],w:'client questions wait on one person'},
+    {k:'q2',t:'test',s:'You\'re gone for 14 days. No phone, no email.',q:'Bills and payroll are due. Do they go out?',o:[['Yes. There are rules for who approves what.',2],['Someone else approves, then checks with me after.',1],['They wait until I\'m back.',0]],w:'money going out waits on you'},
+    {k:'q3',t:'test',s:'You\'re gone for 14 days. No phone, no email.',q:'A new client wants to start. Can they be quoted and set up?',o:[['Yes, start to finish.',2],['Set up, yes. The quote needs me.',1],['No. That waits until I\'m back.',0]],w:'new clients can\'t start without you'},
+    {k:'q4',t:'test',s:'You\'re gone for 14 days. No phone, no email.',q:'Something goes wrong for a client. Who decides the fix?',o:[['The person closest to it.',2],['A manager.',1],['Me, when I\'m back.',0]],w:'fixes wait on you'},
+    {k:'q5',t:'test',s:'You\'re gone for 14 days. No phone, no email.',q:'Your best person is out the same two weeks. Does their work get done?',o:[['Yes. Someone else can pick it up from what\'s written.',2],['Some of it.',1],['No. Only they know how.',0]],w:'only your best person knows their work'},
+    {k:'q6',t:'test',s:'Now think about a normal week.',q:'Where do the rules for how you do things live?',o:[['Written down, and the team uses them.',2],['Written down somewhere. Nobody reads them.',1],['In people\'s heads. Mostly mine.',0]],w:'the rules live in people\'s heads'},
+    {k:'q7',t:'test',s:'Now think about a normal week.',q:'How often does your team ask you something they\'ve asked before?',o:[['Hardly ever.',2],['A few times a day.',1],['All day.',0]],w:'your team asks you the same things again'},
+    {k:'q8',t:'test',s:'Now think about a normal week.',q:'When did you last take 7 days fully off?',o:[['This year.',2],['One to three years ago.',1],['I can\'t remember.',0]],w:'you haven\'t had a real week off'},
     {k:'revenue',t:'biz',q:'What\'s your monthly revenue?',o:[['Under $100k a month'],['$100k to $250k a month'],['$250k to $500k a month'],['$500k+ a month']]},
     {k:'team',t:'biz',q:'How many people are on your team?',o:[['Just me'],['2 to 5'],['6 to 15'],['16 to 50'],['50+']]},
     {k:'goal',t:'biz',q:'What\'s the one thing you most want running without you?',text:'For example: client email, billing, onboarding'},
@@ -445,6 +447,7 @@ if(typeof module!=='undefined' && module.exports) module.exports=AUDIT;
   function next(){ if(i<steps.length-1){ i++; render(); } }
   function render(){
     var s=steps[i], box=$('opts'); box.innerHTML=''; $('err').style.display='none'; $('hint').textContent='';
+    $('qsetup').textContent=s.s||''; $('qsetup').hidden=!s.s;
     $('qtext').textContent=s.q; $('back').hidden=(i===0); label();
     if(s.o){
       s.o.forEach(function(o,n){
