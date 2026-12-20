@@ -114,6 +114,19 @@ s.parentNode.insertBefore(t,s)})();
   .gapfig .gd{font-family:var(--font-display)}
   .gapfig .gn{display:none}
   @media(max-width:599px){ .gapfig .gw{display:none} .gapfig .gn{display:block} }
+  a.btn{display:inline-block; text-decoration:none; font-weight:700; font-size:1.05rem; background:var(--accent-bright); color:var(--on-accent); padding:14px 26px; border-radius:6px}
+  .cta{margin-top:22px}
+  .golink{font-weight:700}
+  .cta + .lines{margin-top:30px}
+  .backlink{white-space:nowrap}
+  .quiz-foot{gap:14px}
+  #test{scroll-margin-top:18px}
+  @media(prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
+  .hrs{font-weight:600}
+  .who{display:flex; align-items:center; gap:12px; margin:0 0 8px}
+  .who .ph{width:60px; height:60px; border-radius:50%; overflow:hidden; flex:none; position:relative; background:var(--surface-2)}
+  .who .ph img{position:absolute; width:176px; height:auto; max-width:none; left:-58px; top:-30px}
+  .who p{margin:0; font-size:.93rem; line-height:1.45; color:var(--ink-soft)}
   .qsetup{margin:20px 0 -12px; font-size:.95rem; font-weight:600; color:var(--ink-soft)}
   .opts{display:flex; flex-direction:column; gap:10px}
   .opt{display:block; width:100%; text-align:left; font:inherit; font-size:1.02rem; font-weight:500; color:var(--ink); background:var(--ground); border:1px solid var(--line); border-radius:6px; padding:16px 16px; min-height:58px; cursor:pointer}
@@ -150,18 +163,57 @@ s.parentNode.insertBefore(t,s)})();
     <h1>Your 2027 plan is built on hours your best people do not have.</h1>
     <p class="lead">Every goal in it lands on the same two or three people. <b>They're already full.</b></p>
     <p class="src" style="margin-top:10px">For owners of service firms with a team of 6 or more.</p>
+    <p class="cta" data-v="p" hidden><a class="btn" href="#test">Take the 3-minute test &rarr;</a></p>
+    <p class="src" data-v="p" hidden>Eight questions. You get your score at the end.</p>
   </div>
+
+  <h2>The bigger your business, the less it should need you.</h2>
+  <p>That's how it should work. For a lot of owners, it goes the other way.</p>
+  <div class="gapfig">
+    <svg class="gw" viewBox="0 0 720 420" role="img" aria-label="As a business grows, the owner's daily involvement should go down. For a lot of owners it stays high. The space between is the gap the test measures.">
+      <line x1="70" y1="40" x2="70" y2="350" stroke="#DED3C4" stroke-width="2"/><line x1="70" y1="350" x2="690" y2="350" stroke="#DED3C4" stroke-width="2"/>
+      <text x="24" y="200" font-size="14" fill="#8A7C6E" transform="rotate(-90 24 200)" text-anchor="middle">How much it needs you each day</text>
+      <text x="380" y="392" font-size="14" fill="#8A7C6E" text-anchor="middle">Size of your business</text>
+      <text x="78" y="372" font-size="12" fill="#8A7C6E">Just you</text><text x="682" y="372" font-size="12" fill="#8A7C6E" text-anchor="end">A real team</text>
+      <path d="M 110 96 L 660 82 L 660 300 C 470 285 300 190 110 104 Z" fill="#B0532F" opacity="0.13"/>
+      <path d="M 110 104 C 300 190 470 285 660 300" fill="none" stroke="#2A2320" stroke-width="3" stroke-linecap="round"/>
+      <path d="M 110 96 L 660 82" fill="none" stroke="#B0532F" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/>
+      <circle cx="660" cy="82" r="6" fill="#B0532F"/><circle cx="660" cy="300" r="6" fill="#2A2320"/>
+      <text x="648" y="64" font-size="15" font-weight="700" fill="#A24A28" text-anchor="end">Where a lot of owners really are</text>
+      <text x="648" y="330" font-size="15" font-weight="700" fill="#2A2320" text-anchor="end">Where it should be</text>
+      <text class="gd" x="470" y="182" font-size="22" fill="#A24A28" text-anchor="middle">The gap</text>
+      <text x="470" y="206" font-size="14" fill="#2A2320" text-anchor="middle">This is what the test measures.</text>
+    </svg>
+    <svg class="gn" viewBox="0 0 360 330" role="img" aria-label="As a business grows, the owner's daily involvement should go down. For a lot of owners it stays high. The space between is the gap the test measures.">
+      <line x1="46" y1="24" x2="46" y2="270" stroke="#DED3C4" stroke-width="2"/><line x1="46" y1="270" x2="350" y2="270" stroke="#DED3C4" stroke-width="2"/>
+      <text x="18" y="147" font-size="12" fill="#8A7C6E" transform="rotate(-90 18 147)" text-anchor="middle">How much it needs you each day</text>
+      <text x="198" y="316" font-size="12" fill="#8A7C6E" text-anchor="middle">Size of your business</text>
+      <text x="50" y="290" font-size="11" fill="#8A7C6E">Just you</text><text x="346" y="290" font-size="11" fill="#8A7C6E" text-anchor="end">A real team</text>
+      <path d="M 62 68 L 334 56 L 334 232 C 240 220 150 130 62 74 Z" fill="#B0532F" opacity="0.13"/>
+      <path d="M 62 74 C 150 130 240 220 334 232" fill="none" stroke="#2A2320" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 62 68 L 334 56" fill="none" stroke="#B0532F" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 7"/>
+      <circle cx="334" cy="56" r="5" fill="#B0532F"/><circle cx="334" cy="232" r="5" fill="#2A2320"/>
+      <text x="330" y="42" font-size="13" font-weight="700" fill="#A24A28" text-anchor="end">Where a lot of owners really are</text>
+      <text x="330" y="256" font-size="13" font-weight="700" fill="#2A2320" text-anchor="end">Where it should be</text>
+      <text class="gd" x="242" y="106" font-size="19" fill="#A24A28" text-anchor="middle">The gap</text>
+      <text x="242" y="125" font-size="11.5" fill="#2A2320" text-anchor="middle">This is what the test measures.</text>
+    </svg>
+  </div>
+  <p>Fourteen days away is the simplest way to see your gap.</p>
+  <p class="cta" data-v="p" hidden><a class="golink" href="#test">Take the test and see yours &rarr;</a></p>
 
   <div class="lines">
     <p>More clients. A new service. Better margins. Maybe a real week off for you.</p>
     <p>Look at who each goal needs.</p>
     <p>It's you. And the two people everyone already goes to.</p>
     <p>The plan isn't wrong. It just has nowhere to land.</p>
+    <p><b>Your 2027 goals get handed out in January.</b> They land on the same people unless something changes first.</p>
   </div>
 
   <h2>You hired A players. Then you buried them in C-level work.</h2>
   <p>Nobody chose that. It happens one small ask at a time. The person who knows the answer becomes the person everyone asks.</p>
   <p>So you're not at capacity because of demand. <b>You're at capacity because everything goes through two people.</b></p>
+  <p><b>The people everyone goes to are the ones you can least afford to lose.</b></p>
   <p class="src">Managers say they feel burned out "very often or always" more than the people they manage: 32% against 27% (Gallup, 2026).</p>
 
   <div class="card">
@@ -172,11 +224,11 @@ s.parentNode.insertBefore(t,s)})();
     <h3>The answer was already written down.</h3>
     <p>At an accounting firm, the partners stepped into client threads 86 times. <b>In 43 of them, the answer already existed in writing.</b> Email took about 900 hours a month. 73% of what landed in the payables inbox needed no judgment at all.</p>
   </div>
-  <div class="card">
+  <div class="card" data-v="w" hidden>
     <h3>Same 14 people. Room to breathe.</h3>
     <p>A consulting firm with 14 people had work that needed 143 hours for every 100 the team had. Profit margin: 8%. <b>After: 88 hours for every 100, and a 32% margin. Still 14 people.</b></p>
   </div>
-  <div class="card">
+  <div class="card" data-v="w" hidden>
     <h3>Nine hours back, every week.</h3>
     <p>That real estate team built one weekly report by hand. It took about 9 hours and only one person knew how. <b>Now it's one step.</b></p>
   </div>
@@ -227,41 +279,7 @@ s.parentNode.insertBefore(t,s)})();
   </div>
   </div>
 
-  <h2>The bigger your business, the less it should need you.</h2>
-  <p>That's how it should work. For a lot of owners, it goes the other way.</p>
-  <div class="gapfig">
-    <svg class="gw" viewBox="0 0 720 420" role="img" aria-label="As a business grows, the owner's daily involvement should go down. For a lot of owners it stays high. The space between is the gap the test measures.">
-      <line x1="70" y1="40" x2="70" y2="350" stroke="#DED3C4" stroke-width="2"/><line x1="70" y1="350" x2="690" y2="350" stroke="#DED3C4" stroke-width="2"/>
-      <text x="24" y="200" font-size="14" fill="#8A7C6E" transform="rotate(-90 24 200)" text-anchor="middle">How much it needs you each day</text>
-      <text x="380" y="392" font-size="14" fill="#8A7C6E" text-anchor="middle">Size of your business</text>
-      <text x="78" y="372" font-size="12" fill="#8A7C6E">Just you</text><text x="682" y="372" font-size="12" fill="#8A7C6E" text-anchor="end">A real team</text>
-      <path d="M 110 96 L 660 82 L 660 300 C 470 285 300 190 110 104 Z" fill="#B0532F" opacity="0.13"/>
-      <path d="M 110 104 C 300 190 470 285 660 300" fill="none" stroke="#2A2320" stroke-width="3" stroke-linecap="round"/>
-      <path d="M 110 96 L 660 82" fill="none" stroke="#B0532F" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/>
-      <circle cx="660" cy="82" r="6" fill="#B0532F"/><circle cx="660" cy="300" r="6" fill="#2A2320"/>
-      <text x="648" y="64" font-size="15" font-weight="700" fill="#A24A28" text-anchor="end">Where a lot of owners really are</text>
-      <text x="648" y="330" font-size="15" font-weight="700" fill="#2A2320" text-anchor="end">Where it should be</text>
-      <text class="gd" x="470" y="182" font-size="22" fill="#A24A28" text-anchor="middle">The gap</text>
-      <text x="470" y="206" font-size="14" fill="#2A2320" text-anchor="middle">This is what the test measures.</text>
-    </svg>
-    <svg class="gn" viewBox="0 0 360 330" role="img" aria-label="As a business grows, the owner's daily involvement should go down. For a lot of owners it stays high. The space between is the gap the test measures.">
-      <line x1="46" y1="24" x2="46" y2="270" stroke="#DED3C4" stroke-width="2"/><line x1="46" y1="270" x2="350" y2="270" stroke="#DED3C4" stroke-width="2"/>
-      <text x="18" y="147" font-size="12" fill="#8A7C6E" transform="rotate(-90 18 147)" text-anchor="middle">How much it needs you each day</text>
-      <text x="198" y="316" font-size="12" fill="#8A7C6E" text-anchor="middle">Size of your business</text>
-      <text x="50" y="290" font-size="11" fill="#8A7C6E">Just you</text><text x="346" y="290" font-size="11" fill="#8A7C6E" text-anchor="end">A real team</text>
-      <path d="M 62 68 L 334 56 L 334 232 C 240 220 150 130 62 74 Z" fill="#B0532F" opacity="0.13"/>
-      <path d="M 62 74 C 150 130 240 220 334 232" fill="none" stroke="#2A2320" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M 62 68 L 334 56" fill="none" stroke="#B0532F" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 7"/>
-      <circle cx="334" cy="56" r="5" fill="#B0532F"/><circle cx="334" cy="232" r="5" fill="#2A2320"/>
-      <text x="330" y="42" font-size="13" font-weight="700" fill="#A24A28" text-anchor="end">Where a lot of owners really are</text>
-      <text x="330" y="256" font-size="13" font-weight="700" fill="#2A2320" text-anchor="end">Where it should be</text>
-      <text class="gd" x="242" y="106" font-size="19" fill="#A24A28" text-anchor="middle">The gap</text>
-      <text x="242" y="125" font-size="11.5" fill="#2A2320" text-anchor="middle">This is what the test measures.</text>
-    </svg>
-  </div>
-  <p>Fourteen days away is the simplest way to see your gap.</p>
-
-  <h2>If you took 14 days off in January, what would break?</h2>
+  <h2 id="test">If you took 14 days off in January, what would break?</h2>
   <p class="introq" data-v="w" hidden>Eight questions, one at a time, then a few about your business. About 3 minutes. You get your score on the 14-Day Owner Absence Test, and your place on the waitlist.</p>
   <p class="introq" data-v="p" hidden>Eight questions, one at a time, then a few about your business. About 3 minutes. You get your score on the 14-Day Owner Absence Test.</p>
 
@@ -301,6 +319,12 @@ s.parentNode.insertBefore(t,s)})();
     <h3 id="band" style="margin-top:14px"></h3>
     <p id="read"></p>
     <p id="weak"></p>
+    <p id="hrs" class="hrs" hidden></p>
+    <div class="card" data-v="p" hidden>
+      <h3>One thing to do today</h3>
+      <p>Ask your right-hand person the same 8 questions. <b>Where your answers differ is where to look first.</b></p>
+      <p>Send them this page: puja-patel.com/audit &nbsp;<button type="button" class="again" id="copylink" aria-live="polite" style="padding:8px 0">Copy the link</button></p>
+    </div>
     <p id="next"></p>
     <div id="calwrap" hidden>
       <div class="cal" id="cal1"></div>
@@ -368,11 +392,12 @@ var AUDIT=(function(){
     {k:'q6',t:'test',s:'Now think about a normal week.',q:'Where do the rules for how you do things live?',o:[['Written down, and the team uses them.',2],['Written down somewhere. Nobody reads them.',1],['In people\'s heads. Mostly mine.',0]],w:'the rules live in people\'s heads'},
     {k:'q7',t:'test',s:'Now think about a normal week.',q:'How often does your team ask you something they\'ve asked before?',o:[['Hardly ever.',2],['A few times a day.',1],['All day.',0]],w:'your team asks you the same things again'},
     {k:'q8',t:'test',q:'When did you last take 7 days fully off?',o:[['This year.',2],['One to three years ago.',1],['I can\'t remember.',0]],w:'you haven\'t had a real week off'},
+    {k:'hours',t:'biz',q:'How many hours a week do you spend answering things only you can answer?',num:'Hours a week. For example: 10'},
     {k:'revenue',t:'biz',q:'What\'s your monthly revenue?',o:[['Under $100k a month'],['$100k to $250k a month'],['$250k to $500k a month'],['$500k+ a month']]},
     {k:'team',t:'biz',q:'How many people are on your team?',o:[['Just me'],['2 to 5'],['6 to 15'],['16 to 50'],['50+']]},
     {k:'goal',t:'biz',q:'What\'s the one thing you most want running without you?',text:'For example: client email, billing, onboarding'},
     {k:'invest',t:'biz',q:'The 2027 Capacity Plan is $5,000, credited toward the build if we do one. If it\'s the right fit, does that work for you?',o:INVEST},
-    {k:'who',t:'last',q:'Where should I send your score?'}
+    {k:'who',t:'last',q:'Where should I email your next step?'}
   ];
   function version(asked){ if(!CFG.LAUNCH_READY) return 'p'; return (asked==='p' || asked==='w') ? asked : CFG.DEFAULT_VERSION; }
   /* The problem step never names the offer or its price, so it skips the $5,000 question. */
@@ -392,6 +417,11 @@ var AUDIT=(function(){
   function fit(ans, industry){ var r=ans.revenue ? ans.revenue.n : -1, tm=ans.team ? ans.team.n : -1; return r>=1 && tm>=2 && !health(industry); }
   function hot(ans, industry){ var iv=ans.invest ? ans.invest.n : -1; return fit(ans, industry) && (iv===0 || iv===1); }
   function phase(nowMs){ return nowMs<Date.parse(CFG.OPEN_AT) ? 'before' : (nowMs<Date.parse(CFG.CLOSE_AT) ? 'open' : 'after'); }
+  /* Their own number (Puja Dec 19: "fix all of it"): hours a week x 50 weeks. Blank or 0 says nothing on the score screen. */
+  function okHours(txt){ var s=String(txt==null?'':txt).trim(); if(!/^\d{1,3}(\.\d)?$/.test(s)) return null; var h=Number(s); return h<=100 ? h : null; }
+  function hoursOf(ans){ return (ans.hours && typeof ans.hours.h==='number') ? ans.hours.h : null; }
+  function hoursLine(h){ if(!h) return ''; var y=String(Math.round(h*50)).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+    return 'You said '+h+(h===1?' hour a week goes':' hours a week go')+' to things only you can answer. That\'s about '+y+' hours a year.'; }
   function okEmail(e){ return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e||''); }
   function lab(ans,k){ return ans[k] ? String(ans[k].label||'') : ''; }
   /* What is saved on the person in Customer.io. Only audit_* names, plus the name and email they typed.
@@ -400,7 +430,7 @@ var AUDIT=(function(){
     var t=score(ans), p={ id:email, email:email, first_name:first,
       audit_test_at:nowSec, audit_test_score:t, audit_test_band:band(t).title, audit_test_weak:weak(ans).join('; '),
       audit_test_revenue:lab(ans,'revenue'), audit_test_team:lab(ans,'team'), audit_test_goal:lab(ans,'goal').slice(0,200),
-      audit_fit:fit(ans, industry) };
+      audit_test_hours:hoursOf(ans), audit_fit:fit(ans, industry) };
     STEPS.forEach(function(s){ if(s.t==='test') p['audit_test_'+s.k]=ans[s.k] ? ans[s.k].v : null; });
     if(v==='w'){ p.audit_waitlist=true; p.audit_waitlist_at=nowSec; p.audit_test_invest=lab(ans,'invest'); p.audit_hot=hot(ans, industry); }
     return p;
@@ -408,7 +438,7 @@ var AUDIT=(function(){
   /* The one event per finished test, so a second try keeps its own row. utm = where they came from; never anything personal. */
   function eventProps(ans, utm, nowMs, industry, v){
     var t=score(ans), e={ version:v, score:t, band:band(t).key, fit:fit(ans, industry), hot:(v==='w' ? hot(ans, industry) : null), phase:phase(nowMs),
-      revenue:lab(ans,'revenue'), team:lab(ans,'team'), invest:(v==='w' ? lab(ans,'invest') : ''), goal:lab(ans,'goal').slice(0,200),
+      revenue:lab(ans,'revenue'), team:lab(ans,'team'), invest:(v==='w' ? lab(ans,'invest') : ''), goal:lab(ans,'goal').slice(0,200), hours:hoursOf(ans),
       utm_source:utm.utm_source||'', utm_medium:utm.utm_medium||'', utm_campaign:utm.utm_campaign||'', utm_content:utm.utm_content||'' };
     STEPS.forEach(function(s){ if(s.t==='test') e[s.k]=ans[s.k] ? ans[s.k].v : null; });
     return e;
@@ -431,7 +461,7 @@ var AUDIT=(function(){
   }
   function nextStep(ans, nowMs, industry, v){ return nextFor(v||'w', hot(ans, industry), nowMs); }
   return {CFG:CFG, STEPS:STEPS, INVEST:INVEST, version:version, stepsFor:stepsFor, score:score, band:band, weak:weak, health:health, fit:fit, hot:hot, phase:phase,
-          okEmail:okEmail, person:person, eventProps:eventProps, joinPerson:joinPerson, nextFor:nextFor, nextStep:nextStep};
+          okEmail:okEmail, okHours:okHours, hoursOf:hoursOf, hoursLine:hoursLine, person:person, eventProps:eventProps, joinPerson:joinPerson, nextFor:nextFor, nextStep:nextStep};
 })();
 /* Test hooks (?at=, __auditAt, __auditQuery) work only on this machine or a local file, never on a public host. */
 AUDIT.isLocalHost=function(proto,host){ host=String(host||'').toLowerCase(); return proto==='file:' || host==='localhost' || host==='127.0.0.1' || host==='[::1]' || host==='::1' || /\.localhost$/.test(host); };
@@ -449,6 +479,7 @@ if(typeof module!=='undefined' && module.exports) module.exports=AUDIT;
   var T='The 14-Day Owner Absence Test', B='About your business';
   var ans={}, i=0, started=false;
   var quiz=$('quiz'), res=$('result');
+  $('copylink').addEventListener('click',function(){ var b=this; try{ navigator.clipboard.writeText('https://puja-patel.com/audit/').then(function(){ b.textContent='Copied'; }, function(){}); }catch(x){} });
   function industry(){ try{ return (JSON.parse(localStorage.getItem('pp_lead')||'{}')||{}).industry||''; }catch(x){ return ''; } }
   function utm(){ var o={}; ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){ o[k]=(Q.get(k)||'').slice(0,80); }); return o; }
   function showPhase(){
@@ -496,6 +527,14 @@ if(typeof module!=='undefined' && module.exports) module.exports=AUDIT;
           ans[s.k]={n:n,label:o[0],v:o[1]}; b.className='opt sel'; setTimeout(next,180); });
         box.appendChild(b);
       });
+    } else if(s.num){
+      var hi=document.createElement('input'); hi.type='text'; hi.inputMode='decimal'; hi.maxLength=5; hi.placeholder=s.num; hi.setAttribute('aria-label','Hours a week'); hi.value=(ans[s.k]||{}).label||'';
+      var hg=document.createElement('button'); hg.type='button'; hg.className='btn'; hg.textContent='Next \u2192';
+      hg.addEventListener('click',function(){ var h=AUDIT.okHours(hi.value);
+        if(h===null){ $('err').textContent='Type a number of hours, like 10.'; $('err').style.display='block'; return; }
+        ans[s.k]={label:String(h),h:h}; next(); });
+      hi.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); hg.click(); } });
+      box.appendChild(hi); box.appendChild(hg); $('hint').textContent='Your best guess is fine.';
     } else if(s.text){
       var inp=document.createElement('input'); inp.type='text'; inp.maxLength=200; inp.placeholder=s.text; inp.value=(ans[s.k]||{}).label||'';
       var go=document.createElement('button'); go.type='button'; go.className='btn'; go.textContent='Next \u2192';
@@ -514,7 +553,11 @@ if(typeof module!=='undefined' && module.exports) module.exports=AUDIT;
         if(!hp.value) save(first, email);
         show(email);
       });
-      box.appendChild(n1); box.appendChild(e1); box.appendChild(hp); box.appendChild(fin);
+      var who=document.createElement('div'); who.className='who';
+      var ph=document.createElement('span'); ph.className='ph'; var im=document.createElement('img'); im.src='/assets/puja_hero.jpg'; im.alt='Puja Patel'; im.width=700; im.height=880; ph.appendChild(im);
+      var wt=document.createElement('p'); wt.textContent='I\'m Puja. I help business owners get their business out of their own heads.';
+      who.appendChild(ph); who.appendChild(wt);
+      box.appendChild(who); box.appendChild(n1); box.appendChild(e1); box.appendChild(hp); box.appendChild(fin);
       $('hint').textContent=(V==='w' ? 'You\'ll get your score here, and waitlist emails from me. Unsubscribe any time.' : 'You\'ll get your score here, and emails from me. Unsubscribe any time.');
     }
   }
@@ -539,6 +582,7 @@ if(typeof module!=='undefined' && module.exports) module.exports=AUDIT;
     var t=AUDIT.score(ans), b=AUDIT.band(t), low=AUDIT.weak(ans);
     $('pts').textContent=t; $('band').textContent=b.title; $('read').textContent=b.read;
     $('weak').textContent= low.length ? 'Where it leans hardest: '+low.join('; ')+'.' : '';
+    var hl=AUDIT.hoursLine(AUDIT.hoursOf(ans)); $('hrs').textContent=hl; $('hrs').hidden=!hl;
     showNext(AUDIT.nextStep(ans, now(), industry(), V), email, (ans.revenue||{}).label);
     $('pfill').style.width='100%'; quiz.style.display='none'; hideIntro(true); res.className='result on'; res.scrollIntoView({behavior:'smooth',block:'start'});
   }
