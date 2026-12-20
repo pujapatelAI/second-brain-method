@@ -109,6 +109,11 @@ s.parentNode.insertBefore(t,s)})();
   .bar-bg{height:8px; background:var(--surface-2); border:1px solid var(--line); border-radius:99px; overflow:hidden}
   .bar-fill{height:100%; width:0; background:var(--accent-bright); border-radius:99px; transition:width .25s ease}
   .qtext{font-family:var(--font-display); font-size:clamp(1.3rem,3.4vw,1.6rem); line-height:1.25; margin:22px 0 16px}
+  .gapfig{margin:20px 0 0; background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:16px 12px 8px}
+  .gapfig svg{display:block; width:100%; height:auto; font-family:var(--font-body)}
+  .gapfig .gd{font-family:var(--font-display)}
+  .gapfig .gn{display:none}
+  @media(max-width:599px){ .gapfig .gw{display:none} .gapfig .gn{display:block} }
   .qsetup{margin:20px 0 -12px; font-size:.95rem; font-weight:600; color:var(--ink-soft)}
   .opts{display:flex; flex-direction:column; gap:10px}
   .opt{display:block; width:100%; text-align:left; font:inherit; font-size:1.02rem; font-weight:500; color:var(--ink); background:var(--ground); border:1px solid var(--line); border-radius:6px; padding:16px 16px; min-height:58px; cursor:pointer}
@@ -222,6 +227,40 @@ s.parentNode.insertBefore(t,s)})();
   </div>
   </div>
 
+  <h2>The bigger your business, the less it should need you.</h2>
+  <p>That's how it should work. For a lot of owners, it goes the other way.</p>
+  <div class="gapfig">
+    <svg class="gw" viewBox="0 0 720 420" role="img" aria-label="As a business grows, the owner's daily involvement should go down. For a lot of owners it stays high. The space between is the gap the test measures.">
+      <line x1="70" y1="40" x2="70" y2="350" stroke="#DED3C4" stroke-width="2"/><line x1="70" y1="350" x2="690" y2="350" stroke="#DED3C4" stroke-width="2"/>
+      <text x="24" y="200" font-size="14" fill="#8A7C6E" transform="rotate(-90 24 200)" text-anchor="middle">How much it needs you each day</text>
+      <text x="380" y="392" font-size="14" fill="#8A7C6E" text-anchor="middle">Size of your business</text>
+      <text x="78" y="372" font-size="12" fill="#8A7C6E">Just you</text><text x="682" y="372" font-size="12" fill="#8A7C6E" text-anchor="end">A real team</text>
+      <path d="M 110 96 L 660 82 L 660 300 C 470 285 300 190 110 104 Z" fill="#B0532F" opacity="0.13"/>
+      <path d="M 110 104 C 300 190 470 285 660 300" fill="none" stroke="#2A2320" stroke-width="3" stroke-linecap="round"/>
+      <path d="M 110 96 L 660 82" fill="none" stroke="#B0532F" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/>
+      <circle cx="660" cy="82" r="6" fill="#B0532F"/><circle cx="660" cy="300" r="6" fill="#2A2320"/>
+      <text x="648" y="64" font-size="15" font-weight="700" fill="#A24A28" text-anchor="end">Where a lot of owners really are</text>
+      <text x="648" y="330" font-size="15" font-weight="700" fill="#2A2320" text-anchor="end">Where it should be</text>
+      <text class="gd" x="470" y="182" font-size="22" fill="#A24A28" text-anchor="middle">The gap</text>
+      <text x="470" y="206" font-size="14" fill="#2A2320" text-anchor="middle">This is what the test measures.</text>
+    </svg>
+    <svg class="gn" viewBox="0 0 360 330" role="img" aria-label="As a business grows, the owner's daily involvement should go down. For a lot of owners it stays high. The space between is the gap the test measures.">
+      <line x1="46" y1="24" x2="46" y2="270" stroke="#DED3C4" stroke-width="2"/><line x1="46" y1="270" x2="350" y2="270" stroke="#DED3C4" stroke-width="2"/>
+      <text x="18" y="147" font-size="12" fill="#8A7C6E" transform="rotate(-90 18 147)" text-anchor="middle">How much it needs you each day</text>
+      <text x="198" y="316" font-size="12" fill="#8A7C6E" text-anchor="middle">Size of your business</text>
+      <text x="50" y="290" font-size="11" fill="#8A7C6E">Just you</text><text x="346" y="290" font-size="11" fill="#8A7C6E" text-anchor="end">A real team</text>
+      <path d="M 62 68 L 334 56 L 334 232 C 240 220 150 130 62 74 Z" fill="#B0532F" opacity="0.13"/>
+      <path d="M 62 74 C 150 130 240 220 334 232" fill="none" stroke="#2A2320" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 62 68 L 334 56" fill="none" stroke="#B0532F" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 7"/>
+      <circle cx="334" cy="56" r="5" fill="#B0532F"/><circle cx="334" cy="232" r="5" fill="#2A2320"/>
+      <text x="330" y="42" font-size="13" font-weight="700" fill="#A24A28" text-anchor="end">Where a lot of owners really are</text>
+      <text x="330" y="256" font-size="13" font-weight="700" fill="#2A2320" text-anchor="end">Where it should be</text>
+      <text class="gd" x="242" y="106" font-size="19" fill="#A24A28" text-anchor="middle">The gap</text>
+      <text x="242" y="125" font-size="11.5" fill="#2A2320" text-anchor="middle">This is what the test measures.</text>
+    </svg>
+  </div>
+  <p>Fourteen days away is the simplest way to see your gap.</p>
+
   <h2>If you took 14 days off in January, what would break?</h2>
   <p class="introq" data-v="w" hidden>Eight questions, one at a time, then a few about your business. About 3 minutes. You get your score on the 14-Day Owner Absence Test, and your place on the waitlist.</p>
   <p class="introq" data-v="p" hidden>Eight questions, one at a time, then a few about your business. About 3 minutes. You get your score on the 14-Day Owner Absence Test.</p>
@@ -328,7 +367,7 @@ var AUDIT=(function(){
     {k:'q5',t:'test',s:'You\'re gone for 14 days. No phone, no email.',q:'Your best person is out the same two weeks. Does their work get done?',o:[['Yes. Someone else can pick it up from what\'s written.',2],['Some of it.',1],['No. Only they know how.',0]],w:'only your best person knows their work'},
     {k:'q6',t:'test',s:'Now think about a normal week.',q:'Where do the rules for how you do things live?',o:[['Written down, and the team uses them.',2],['Written down somewhere. Nobody reads them.',1],['In people\'s heads. Mostly mine.',0]],w:'the rules live in people\'s heads'},
     {k:'q7',t:'test',s:'Now think about a normal week.',q:'How often does your team ask you something they\'ve asked before?',o:[['Hardly ever.',2],['A few times a day.',1],['All day.',0]],w:'your team asks you the same things again'},
-    {k:'q8',t:'test',s:'Now think about a normal week.',q:'When did you last take 7 days fully off?',o:[['This year.',2],['One to three years ago.',1],['I can\'t remember.',0]],w:'you haven\'t had a real week off'},
+    {k:'q8',t:'test',q:'When did you last take 7 days fully off?',o:[['This year.',2],['One to three years ago.',1],['I can\'t remember.',0]],w:'you haven\'t had a real week off'},
     {k:'revenue',t:'biz',q:'What\'s your monthly revenue?',o:[['Under $100k a month'],['$100k to $250k a month'],['$250k to $500k a month'],['$500k+ a month']]},
     {k:'team',t:'biz',q:'How many people are on your team?',o:[['Just me'],['2 to 5'],['6 to 15'],['16 to 50'],['50+']]},
     {k:'goal',t:'biz',q:'What\'s the one thing you most want running without you?',text:'For example: client email, billing, onboarding'},
