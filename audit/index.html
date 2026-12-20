@@ -124,8 +124,8 @@ s.parentNode.insertBefore(t,s)})();
   @media(prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
   .hrs{font-weight:600}
   .who{display:flex; align-items:center; gap:12px; margin:0 0 8px}
-  .who .ph{width:60px; height:60px; border-radius:50%; overflow:hidden; flex:none; position:relative; background:var(--surface-2)}
-  .who .ph img{position:absolute; width:176px; height:auto; max-width:none; left:-58px; top:-30px}
+  .who .ph{width:76px; height:76px; border-radius:50%; overflow:hidden; flex:none; position:relative; background:var(--surface-2)}
+  .who .ph img{position:absolute; width:112px; height:auto; max-width:none; left:-18px; top:0}
   .who p{margin:0; font-size:.93rem; line-height:1.45; color:var(--ink-soft)}
   .qsetup{margin:20px 0 -12px; font-size:.95rem; font-weight:600; color:var(--ink-soft)}
   .opts{display:flex; flex-direction:column; gap:10px}
@@ -397,7 +397,7 @@ var AUDIT=(function(){
     {k:'team',t:'biz',q:'How many people are on your team?',o:[['Just me'],['2 to 5'],['6 to 15'],['16 to 50'],['50+']]},
     {k:'goal',t:'biz',q:'What\'s the one thing you most want running without you?',text:'For example: client email, billing, onboarding'},
     {k:'invest',t:'biz',q:'The 2027 Capacity Plan is $5,000, credited toward the build if we do one. If it\'s the right fit, does that work for you?',o:INVEST},
-    {k:'who',t:'last',q:'Where should I email your next step?'}
+    {k:'who',t:'last',q:'See where you fall in the gap.'}
   ];
   function version(asked){ if(!CFG.LAUNCH_READY) return 'p'; return (asked==='p' || asked==='w') ? asked : CFG.DEFAULT_VERSION; }
   /* The problem step never names the offer or its price, so it skips the $5,000 question. */
@@ -555,7 +555,7 @@ if(typeof module!=='undefined' && module.exports) module.exports=AUDIT;
       });
       var who=document.createElement('div'); who.className='who';
       var ph=document.createElement('span'); ph.className='ph'; var im=document.createElement('img'); im.src='/assets/puja_hero.jpg'; im.alt='Puja Patel'; im.width=700; im.height=880; ph.appendChild(im);
-      var wt=document.createElement('p'); wt.textContent='I\'m Puja. I help business owners get their business out of their own heads.';
+      var wt=document.createElement('p'); wt.textContent='I\'m Puja. I made this test. Your answers come to me only.';
       who.appendChild(ph); who.appendChild(wt);
       box.appendChild(who); box.appendChild(n1); box.appendChild(e1); box.appendChild(hp); box.appendChild(fin);
       $('hint').textContent=(V==='w' ? 'You\'ll get your score here, and waitlist emails from me. Unsubscribe any time.' : 'You\'ll get your score here, and emails from me. Unsubscribe any time.');
