@@ -1952,7 +1952,7 @@ s.parentNode.insertBefore(t,s)})();
   var SESSIONS=[{at:'2026-11-20T11:00:00-05:00', until:'2026-11-18T23:59:00-05:00', label:'Fri Nov 20, 11am ET'},
                 {at:'2026-12-07T14:00:00-05:00', until:'2026-12-04T23:59:00-05:00', label:'Mon Dec 7, 2pm ET'},
                 {at:'2026-12-21T14:00:00-05:00', until:'2026-12-18T23:59:00-05:00', label:'Mon Dec 21, 2pm ET'}];
-  var LINK='https://buy.stripe.com/8x2fZa5KOerpfX47cY6c007';
+  var LINK='/bootcamp/'; var STOP77=true;   /* stop77, Mon Dec 21 2026 (Puja, Dec 16: "after dec 21 we want to stop the $77"): no $77 boxes, no $77 screen after sign-up */
   function band(){ try{ return localStorage.getItem('pp_band')||''; }catch(x){ return ''; } }
   function detail(){ try{ return localStorage.getItem('pp_band_detail')||''; }catch(x){ return ''; } }
   /* Alex 5, Dec 4 2026 (Puja: "Yes, match my plan", her 4 lanes): 'u5' = under $5K a month (setup-files shop), 'big' = $250K+
@@ -2135,7 +2135,7 @@ s.parentNode.insertBefore(t,s)})();
         if(uc){ uc.className='cta'; uc.innerHTML=''; uc.style.display='none'; }
         return;
       }
-      if(!s) return;
+      if(STOP77 || !s) return;
       var top=document.querySelector('.offer'), cta=document.querySelector('.cta'), pitch=pitchOf(s);
       /* Puja, Nov 12 2026: "no keep 77 for everyone". Every visitor, any band or none (a new device with no ?k=,
          or before sign-up), gets the $77 live setup in both boxes, with the $27 as the do-it-yourself line under it.
@@ -2277,7 +2277,7 @@ s.parentNode.insertBefore(t,s)})();
         oto.querySelector('.skip').addEventListener('click', function(){ oto.hidden=true; document.documentElement.style.overflow=''; window.scrollTo(0,0); });
         return;
       }
-      if(!oto || !s || TIMED.indexOf(rev)<0 || !window.ppLive77) return;
+      if(STOP77 || !oto || !s || TIMED.indexOf(rev)<0 || !window.ppLive77) return;   /* stop77: the Maybe/No $77 screen */
       oto.querySelector('.otocard').innerHTML=
         '<div class="ok">&#10003; your map is unlocked</div>'+
         /* Puja, Nov 15 2026: lead with value. The headline is the outcome (its own version for "I'm interested"
