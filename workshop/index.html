@@ -2,16 +2,238 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>The Systems Map · Puja Patel</title>
-<link rel="canonical" href="https://puja-patel.com/map/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free live workshop for consultants · Puja Patel</title>
+<meta name="description" content="A free live workshop for consultants: how consultants are using AI to protect their profit margins.">
+<link rel="canonical" href="https://puja-patel.com/workshop/">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y2JTHK29BD"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Y2JTHK29BD');</script>
+<!-- Meta Pixel - dataset "Puja Patel Web" (1358901016182853) -->
 <script>
-  // The workshop series page is retired (Oct 21). Old links go to the free Systems Map, keeping ?query and #section.
-  (function () {
-    var l = window.location, q = l.search || '?utm_source=workshop_redirect';
-    l.replace('/map/' + q + l.hash);
-  })();
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1358901016182853');
+fbq('track', 'PageView');
 </script>
-<noscript><meta http-equiv="refresh" content="0; url=/map/?utm_source=workshop_redirect"></noscript>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1358901016182853&ev=PageView&noscript=1"/></noscript>
+<!-- customer.io - workspace (225895) -->
+<script type="text/javascript">
+var _cio = _cio || [];
+(function(){var a,b,c;a=function(f){return function(){_cio.push([f].concat(
+Array.prototype.slice.call(arguments,0)))}};b=["load","identify","sidentify","track","page","on","off"];
+for(c=0;c<b.length;c++){_cio[b[c]]=a(b[c])};var t=document.createElement('script'),
+s=document.getElementsByTagName('script')[0];t.async=true;t.id='cio-tracker';
+t.setAttribute('data-site-id','3f7f4e3fdaf9decb1c47');t.src='https://assets.customer.io/assets/track.js';
+s.parentNode.insertBefore(t,s)})();
+</script>
+<style>
+  :root{--ground:#EFE8DE;--surface:#FBF7F1;--ink:#2A2320;--ink-soft:#8A7C6E;--line:#DED3C4;--accent:#A24A28;--accent-bright:#B0532F;--on-accent:#FBF7F1;--footer-bg:#392C22;--footer-ink:#EFE8DE;--footer-soft:#A99A8B;--maxw:1080px;
+    --font-display:Georgia,"Iowan Old Style","Times New Roman",serif;--font-body:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,"Segoe UI",sans-serif}
+  @media (prefers-color-scheme:dark){:root{--ground:#241C17;--surface:#2C231D;--ink:#EFE7DC;--ink-soft:#A8998A;--line:#4A3C31;--accent:#E08A5A;--accent-bright:#C96A3C;--on-accent:#241A14;--footer-bg:#1C1511;--footer-ink:#D9CEC1;--footer-soft:#8E8073}}
+  *{box-sizing:border-box} body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  p{margin:0} h1,h2{font-family:var(--font-display);margin:0;line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .bar{border-bottom:1px solid var(--line);padding:14px 24px;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+  .bar b{color:var(--accent)}
+  .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,440px);gap:44px;padding:44px 24px;align-items:start}
+  @media(max-width:860px){.grid{grid-template-columns:1fr;gap:28px;padding:28px 24px}}
+  .mono{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:14px}
+  h1{font-size:clamp(2.2rem,4.4vw,3.2rem)}
+  .sub{margin-top:16px;font-size:1.1rem;color:var(--ink-soft)} .sub b{color:var(--ink)}
+  ul.see{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+  ul.see li{padding-left:18px;border-left:3px solid var(--accent)} ul.see b{display:block}
+  .fine{margin-top:18px;font-size:.92rem;color:var(--ink-soft)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:24px}
+  .card h2{font-size:1.5rem;margin-bottom:6px} .when{color:var(--ink-soft);font-size:.95rem;margin-bottom:16px}
+  form{display:grid;gap:14px}
+  label.l{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
+  input[type=text],input[type=email],input[type=tel],select{padding:14px;border:1px solid var(--line);border-radius:10px;font-size:16px;width:100%;background:#fff;color:#2A2320;font-family:inherit}
+  .opt{font-weight:400;color:var(--ink-soft)}
+  .btn{background:var(--accent-bright);color:var(--on-accent);font-weight:700;font-size:1rem;padding:.8em 1.15em;border-radius:2px;border:0;cursor:pointer;font-family:inherit}
+  .btn:disabled{opacity:.6;cursor:default}
+  .sms{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45}
+  .sms input{margin-top:2px;width:18px;height:18px;flex:none}
+  .err{display:none;color:var(--accent);margin:0}
+  .done{display:none} .done h2{margin-bottom:10px}
+  .cal{margin-top:16px;padding:14px;border:1px dashed var(--line);border-radius:6px;font-size:.95rem}
+  footer{background:var(--footer-bg);color:var(--footer-ink);padding:30px 0 40px;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap} footer .soft{color:var(--footer-soft)} footer a{color:inherit}
+</style>
 </head>
-<body></body>
+<body>
+<div class="bar">Free live workshop &nbsp;·&nbsp; <b>for consultants</b></div>
+
+<main class="wrap grid">
+  <section>
+    <div class="mono">Free live workshop · for consultants</div>
+    <h1>How consultants are using AI to protect their profit margins.</h1>
+    <p class="sub">I will show you live. <b>It is free.</b> <b data-ws="when-line"></b></p>
+    <ul class="see">
+      <li><b>Your business mapped out in one place.</b> You see how the work really flows, in one view.</li>
+      <li><b>AI that drafts in your voice.</b> Proposals, client updates and replies, ready for you to check.</li>
+      <li><b>A morning briefing on one screen.</b> What needs you today, without opening ten tools.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="rsvp">
+    <div id="form-wrap">
+      <h2>Save your spot</h2>
+      <p class="when" data-ws="when-line"></p>
+      <form id="ws-form" novalidate>
+        <div><label class="l" for="f-name">First name</label><input type="text" id="f-name" name="first_name" autocomplete="given-name" required></div>
+        <div><label class="l" for="f-email">Email</label><input type="email" id="f-email" name="email" autocomplete="email" required></div>
+        <div><label class="l" for="f-type">Industry</label>
+          <select id="f-type" name="business_type" required>
+            <option value="">Pick one</option>
+            <option>Coaching</option>
+            <option>Consulting</option>
+            <option>Agency (marketing, creative, web)</option>
+            <option>Bookkeeping, accounting, or tax</option>
+            <option>Real estate or mortgage</option>
+            <option>Health, wellness, or fitness</option>
+            <option>Legal</option>
+            <option>Design, photo, or video</option>
+            <option>Other</option>
+          </select></div>
+        <div id="other-wrap" style="display:none"><label class="l" for="f-other">Tell me what you do</label><input type="text" id="f-other" name="business_type_other" maxlength="120"></div>
+        <div><label class="l" for="f-rev">Monthly revenue</label>
+          <select id="f-rev" name="monthly_revenue" required>
+            <option value="">Pick one</option>
+            <option>$0 to $10k/mo</option><option>$10k to $15k/mo</option><option>$15k to $30k/mo</option><option>$30k to $50k/mo</option><option>$50k to $75k/mo</option><option>$75k to $100k/mo</option><option>$100k to $150k/mo</option><option>$150k to $250k/mo</option><option>$250k to $500k/mo</option><option>$500k+/mo</option>
+          </select></div>
+        <div><label class="l" for="f-phone">Phone <span class="opt">(optional)</span></label><input type="tel" id="f-phone" name="phone" autocomplete="tel"></div>
+        <label class="sms"><input type="checkbox" id="f-sms" name="sms_consent" value="yes"><span><b>Text me</b> (optional). I agree to get texts from Puja Patel LLC about this workshop and Puja&#x27;s programs, including marketing texts sent with automated technology. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. <a href="/terms/" target="_blank" rel="noopener">Terms</a> · <a href="/privacy.html" target="_blank" rel="noopener">Privacy</a></span></label>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+        <button class="btn" id="f-go" type="submit">Save my spot</button>
+        <p class="err" id="f-err">Please add your first name, a real email, your business type and your monthly revenue.</p>
+      </form>
+    </div>
+    <div class="done" id="done">
+      <h2>You're in, <span id="done-name">there</span>.</h2>
+      <p><b data-ws="when-line"></b></p>
+      <p class="fine">Watch your email. I will send the link and a reminder before we start.</p>
+      <div class="cal" id="cal"></div>
+    </div>
+    <div class="done" id="done-ind" style="display:none">
+      <h2>Thanks, <span id="ind-name">there</span>.</h2>
+      <p>This workshop is built for consultants. I'm running one for your industry too, and I'll let you know when the live workshop for your industry is set.</p>
+      <p><a class="btn" id="ind-link" href="/bootcamp/">See the bootcamp for your industry</a></p>
+      <p class="fine">Taking you there in a few seconds.</p>
+    </div>
+    <div class="done" id="done-out" style="display:none">
+      <h2>Thanks, <span id="out-name">there</span>.</h2>
+      <p>This workshop is built for consultants, so I have not saved you a seat for this one. I kept your details and I'll let you know when I run something for your kind of business.</p>
+      <p><a class="btn" href="/map/">Get the free Systems Map</a></p>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>Puja Patel LLC</span><span class="soft">Get your business out of your head &nbsp;·&nbsp; <a href="/privacy.html">Privacy</a></span></div></footer>
+
+<script>
+/* ===== ONE PLACE TO SET THE WORKSHOP DATE AND TIME (Puja, Dec 23: Tue Jan 5 2027, 2pm ET) ===== */
+var WORKSHOP = {
+  date: '2027-01-05',          /* YYYY-MM-DD */
+  dateLabel: 'Tue Jan 5',      /* shown on the page */
+  time: '14:00',               /* 24h Eastern; null = "time coming by email" */
+  timeLabel: '2pm ET',
+  tzOffset: '-05:00',          /* Eastern standard time in January */
+  durationMin: 60,             /* ASSUMED 60 min; not set by Puja */
+  title: 'Free live workshop: how consultants use AI to protect their profit margins',
+  group: '2027-01-05-workshop'
+};
+/* ===== QUALIFICATION RULE (single place): Consultant AND revenue $10K-$100K ===== */
+var QUALIFIED_REVENUE = ['$10k to $15k/mo','$15k to $30k/mo','$30k to $50k/mo','$50k to $75k/mo','$75k to $100k/mo'];
+/* Right revenue, different industry: not an RSVP for this workshop. Send them to their industry's bootcamp page (Puja Dec 23). */
+var INDUSTRY_PAGE = { 'Agency (marketing, creative, web)':'/bootcamp/agencies/', 'Bookkeeping, accounting, or tax':'/bootcamp/bookkeepers/', 'Real estate or mortgage':'/bootcamp/mortgage/' };
+var INDUSTRY_PAGE_DEFAULT = '/bootcamp/services/';
+function isOtherIndustryFit(type, rev){ return type!=='Consulting' && QUALIFIED_REVENUE.indexOf(rev)>-1; }
+function isQualified(type, rev){ return type==='Consulting' && QUALIFIED_REVENUE.indexOf(rev)>-1; }
+
+(function(){
+  var whenLine = WORKSHOP.dateLabel + (WORKSHOP.timeLabel ? ' at ' + WORKSHOP.timeLabel + ', live online.' : ', live online. Time coming by email.');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ws="when-line"]'), function(n){ n.textContent = whenLine; });
+
+  var f=document.getElementById('ws-form'), Q=new URLSearchParams(location.search);
+  var type=f.business_type, other=document.getElementById('other-wrap');
+  type.addEventListener('change', function(){ other.style.display = type.value==='Other' ? 'block' : 'none'; });
+  /* Prefill from a past sign-up in this browser only (same pattern as the bootcamp page). Consent is never pre-ticked. */
+  try{ var em=localStorage.getItem('pp_email')||'', L=JSON.parse(localStorage.getItem('pp_lead')||'{}')||{};
+    if(em && !f.email.value) f.email.value=em; if(L.name && !f.first_name.value) f.first_name.value=String(L.name).split(/\s+/)[0]; }catch(x){}
+
+  function icsLink(){
+    if(!WORKSHOP.time) return null;
+    var s=new Date(WORKSHOP.date+'T'+WORKSHOP.time+':00'+WORKSHOP.tzOffset), e=new Date(s.getTime()+WORKSHOP.durationMin*60000);
+    var z=function(x){ return x.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''); };
+    var ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:'+WORKSHOP.group+'@puja-patel.com\r\nDTSTART:'+z(s)+'\r\nDTEND:'+z(e)+'\r\nSUMMARY:'+WORKSHOP.title+'\r\nDESCRIPTION:The link comes by email.\r\nEND:VEVENT\r\nEND:VCALENDAR';
+    return 'data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
+  }
+  function showDone(first){
+    document.getElementById('done-name').textContent=first||'there';
+    document.getElementById('form-wrap').style.display='none';
+    document.getElementById('done').style.display='block';
+    var cal=document.getElementById('cal'), href=icsLink();
+    cal.innerHTML = href ? '<a href="'+href+'" download="workshop.ics">Add it to your calendar</a>' : 'Add-to-calendar comes with your confirmation email.';
+    try{ document.getElementById('rsvp').scrollIntoView({block:'start'}); }catch(x){}
+  }
+
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v=function(n){ return (f[n] && f[n].value || '').trim(); };
+    var first=v('first_name'), email=v('email').toLowerCase(), btype=v('business_type'), rev=v('monthly_revenue'),
+        btOther=v('business_type_other'), phone=v('phone'), sms=!!f.sms_consent.checked, digits=phone.replace(/\D/g,'');
+    if(!(first && email.indexOf('@')>0 && email.indexOf('.')>0 && btype && rev)){ document.getElementById('f-err').style.display='block'; return; }
+    document.getElementById('f-err').style.display='none'; document.getElementById('f-go').disabled=true;
+    try{ localStorage.setItem('pp_email', email); }catch(x){}
+    if(f._honey.value){ showDone(first); return; }   /* bots: look done, send nothing */
+
+    var qualified=isQualified(btype, rev), now=Math.floor(Date.now()/1000);
+    var otherFit=isOtherIndustryFit(btype, rev), indUrl=INDUSTRY_PAGE[btype]||INDUSTRY_PAGE_DEFAULT;
+    var notIn=(btype!=='Consulting' && !otherFit);   /* not a consultant, outside the range: keep the data, no seat (Puja Dec 23) */
+    /* Dedup id: same person + same workshop = same id, for the pixel now and a server copy later. */
+    var evId='ws-'+WORKSHOP.group+'-'+email;
+
+    /* Customer.io (same _cio.identify/track pattern as /bootcamp/consultants/) */
+    try{ if(window._cio){
+      var attrs={ id:email, email:email, first_name:first,
+        business_type:btype, industry:(btype==='Other' && btOther ? btOther.slice(0,80) : btype), monthly_revenue:rev, workshop_qualified:qualified };
+      if(otherFit){ attrs.industry_workshop_waitlist=true; attrs.industry_workshop_waitlist_at=now; }
+      else if(notIn){ attrs.workshop_not_admitted=true; attrs.workshop_not_admitted_at=now; }
+      else { attrs.workshop_rsvp=true; attrs.workshop_rsvp_at=now; attrs.workshop_date=WORKSHOP.date; attrs.workshop_group=WORKSHOP.group; }
+      if(btype==='Other' && btOther) attrs.business_type_other=btOther.slice(0,120);
+      if(phone){ attrs.phone=phone; attrs.mobile_phone=phone; }
+      _cio.identify(attrs);
+      if(sms) _cio.identify({ id:email, sms_consent:true, sms_consent_at:now, sms_consent_source:'workshop_rsvp', sms_consent_version:'sms-v1-workshop-2026-12-23' });
+      _cio.track(otherFit ? 'industry_workshop_waitlist' : notIn ? 'workshop_not_admitted' : 'workshop_rsvp',{ group:WORKSHOP.group, workshop_date:WORKSHOP.date, business_type:btype, revenue:rev, qualified:qualified, page:location.pathname, utm_source:Q.get('utm_source')||'', utm_campaign:Q.get('utm_campaign')||'' });
+    } }catch(x){}
+
+    /* Meta. THE RULE: standard Lead + QualifiedConsultantLead ONLY if Consultant AND $10K-$100K. Everyone else: WorkshopSignupUnqualified only. */
+    try{ if(window.fbq){
+      fbq('init','1358901016182853',{ em:email, fn:first.toLowerCase(), ph:digits||undefined });
+      if(qualified){
+        fbq('track','Lead',{ content_name:'workshop_rsvp_qualified', business_type:btype, revenue:rev },{ eventID:evId+'-lead' });
+        fbq('trackCustom','QualifiedConsultantLead',{ content_name:'workshop_rsvp', business_type:btype, revenue:rev },{ eventID:evId+'-qcl' });
+      } else {
+        fbq('trackCustom', otherFit ? 'WorkshopOtherIndustryFit' : 'WorkshopSignupUnqualified',{ content_name:'workshop_rsvp', business_type:btype, revenue:rev },{ eventID:evId+'-unq' });
+      }
+    } }catch(x){}
+    try{ if(window.gtag) gtag('event','workshop_rsvp',{ qualified:qualified }); }catch(x){}
+    if(otherFit){
+      document.getElementById('ind-name').textContent=first||'there';
+      document.getElementById('ind-link').href=indUrl;
+      document.getElementById('form-wrap').style.display='none';
+      document.getElementById('done-ind').style.display='block';
+      setTimeout(function(){ location.href=indUrl; }, 6000);
+    } else if(notIn){
+      document.getElementById('out-name').textContent=first||'there';
+      document.getElementById('form-wrap').style.display='none';
+      document.getElementById('done-out').style.display='block';
+    } else { showDone(first); }
+  });
+})();
+</script>
+</body>
 </html>
