@@ -693,10 +693,10 @@ s.parentNode.insertBefore(t,s)})();
     <div class="bar-in">
       <div class="brand">AI Operating System&nbsp;<b>Bootcamp</b></div>
       <div class="bar-right">
-        <a class="btn sm" href="#vip" data-track="bootcamp-c-bar-vip" style="white-space:nowrap">Join the VIP list</a>
+        <a class="btn sm" href="#vip" data-track="bootcamp-c-bar-vip" style="white-space:nowrap">Save my free spot</a>
       </div>
     </div>
-    <div class="ws-strip"><span class="ws-dot" aria-hidden="true"></span><span><span class="ws-full">The January group: Mon Jan 11 to Fri Jan 22. 10 seats. Doors open Tue Jan 5. Registration closes Fri Jan 8.</span><span class="ws-mob">Mon Jan 11 to Fri Jan 22. 10 seats.</span> <a class="ws-cta" href="#vip" data-track="bootcamp-c-strip">Join the VIP list &rarr;</a></span></div>
+    <div class="ws-strip"><span class="ws-dot" aria-hidden="true"></span><span><span class="ws-full">The January group: Mon Jan 11 to Fri Jan 22. 10 seats. Doors open Tue Jan 5. Registration closes Fri Jan 8.</span><span class="ws-mob">Mon Jan 11 to Fri Jan 22. 10 seats.</span> <a class="ws-cta" href="#vip" data-track="bootcamp-c-strip">Save my free spot &rarr;</a></span></div>
   </div>
 
   <header class="hero2" id="hero">
@@ -707,7 +707,7 @@ s.parentNode.insertBefore(t,s)})();
         <ul class="c-probs"><li>A lot of dropped balls.</li><li>Too many tools.</li><li>Clients dry up when you&#x27;re busy.</li></ul>
         <p class="sub">You're a strategist, not an admin. <b>1 hour a day for 10 days, live with me, and your AI takes the admin off your plate.</b></p>
         <div class="hero2-cta">
-          <a class="btn" href="#vip" data-track="bootcamp-c-hero-vip">Join the VIP list <span class="arw">→</span></a>
+          <a class="btn" href="#vip" data-track="bootcamp-c-hero-vip">Save my free spot <span class="arw">→</span></a>
           <a class="btn ghost" href="#plan">See the 10 days</a>
         </div>
         <p class="grp-line">$997, or pay monthly. Mon Jan 11 to Fri Jan 22. 10 seats. Doors open Tue Jan 5. Registration closes Fri Jan 8.</p>
@@ -737,101 +737,188 @@ s.parentNode.insertBefore(t,s)})();
     </div>
   </header>
 
+<style>
+  /* Dec 23: the old 2-step VIP form is replaced by the free live session form (same form + rules as /workshop/). */
+  #vip .card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:24px;margin-top:20px}
+  #vip .card h2{font-size:1.5rem;margin-bottom:6px} #vip .when{color:var(--ink-soft);font-size:.95rem;margin-bottom:16px}
+  #vip form{display:grid;gap:14px}
+  #vip label.l{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
+  #vip input[type=text],#vip input[type=email],#vip input[type=tel],#vip select{padding:14px;border:1px solid var(--line);border-radius:10px;font-size:16px;width:100%;background:#fff;color:#2A2320;font-family:inherit}
+  #vip .opt{font-weight:400;color:var(--ink-soft)}
+  #vip .btn:disabled{opacity:.6;cursor:default}
+  #vip .sms{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45}
+  #vip .sms input{margin-top:2px;width:18px;height:18px;flex:none}
+  #vip .err{display:none;color:var(--accent);margin:0}
+  #vip .done{display:none} #vip .done h2{margin-bottom:10px}
+  #vip .done p{margin:0 0 10px}
+  #vip .cal{margin-top:16px;padding:14px;border:1px dashed var(--line);border-radius:6px;font-size:.95rem}
+  #vip .fine{margin-top:18px;font-size:.92rem;color:var(--ink-soft)}
+  #vip ul.see{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+  #vip ul.see li{padding-left:18px;border-left:3px solid var(--accent)} #vip ul.see b{display:block}
+</style>
   <section id="vip">
     <div class="wrap" style="max-width:620px">
-      <div class="mono lead-label">The VIP list · for consultants</div>
-      <h2 class="h2">My AI Operating System Bootcamp opens Tue Jan 5.</h2>
-      <p class="body"><b>Join the VIP list and get in the day before everyone else.</b> $997, 10 seats, 1 hour a day for 10 days live with me, starting Mon Jan 11. The VIP list gets in on <b>Mon Jan 4</b>, so put that date on your calendar.</p>
-      <p class="body"><b>VIP day bonus:</b> buy on Mon Jan 4 and you also get 6 months of my membership free ($582 value). That&#x27;s only for the VIP list, only on that day.</p>
-      <div class="quote" style="margin:18px 0 4px"><div class="mk">&ldquo;</div><p>I'm impressed with how quickly this creates clarity. A clear view of what's happening operationally, where the bottlenecks are, and what needs to happen next.</p><div class="who-row"><span class="who">Hector · consulting company owner</span></div></div>
-      <form id="vip-form" novalidate style="display:grid;gap:16px;margin-top:18px">
-        <div><label for="vip-first" style="display:block;font-weight:700;margin:0 0 6px;font-size:15px">Name</label><input type="text" name="name" id="vip-first" autocomplete="name" required style="padding:14px;border:1px solid #DED3C4;border-radius:10px;font-size:16px;width:100%;box-sizing:border-box;background:#fff;font-family:inherit"></div>
-        <div><label for="vip-email" style="display:block;font-weight:700;margin:0 0 6px;font-size:15px">Email</label><input type="email" name="email" id="vip-email" autocomplete="email" required style="padding:14px;border:1px solid #DED3C4;border-radius:10px;font-size:16px;width:100%;box-sizing:border-box;background:#fff;font-family:inherit"></div>
+      <div class="mono lead-label">Free live session · for consultants</div>
+      <h2 class="h2">How to use AI to actually grow your consulting business.</h2>
+      <p class="body">I have audited a lot of consulting businesses. The same problems show up again and again. <b>This is purely educational, and it is free.</b> <b data-ws="when-line"></b></p>
+      <ul class="see">
+        <li><b>The most common problems.</b> What I find again and again when I audit a consulting business.</li>
+        <li><b>How we fixed them using AI.</b> Real fixes, shown live.</li>
+        <li><b>What the fixes led to.</b> Higher capacity, higher profit margins and higher revenue.</li>
+      </ul>
+      <div class="card" id="rsvp">
+    <div id="form-wrap">
+      <h2>Save your spot</h2>
+      <p class="when" data-ws="when-line"></p>
+      <form id="ws-form" novalidate>
+        <div><label class="l" for="f-name">Full name</label><input type="text" id="f-name" name="full_name" autocomplete="name" required></div>
+        <div><label class="l" for="f-email">Email</label><input type="email" id="f-email" name="email" autocomplete="email" required></div>
+        <div><label class="l" for="f-type">Industry</label>
+          <select id="f-type" name="business_type" required>
+            <option value="">Pick one</option>
+            <option>Coaching</option>
+            <option>Consulting</option>
+            <option>Agency (marketing, creative, web)</option>
+            <option>Bookkeeping, accounting, or tax</option>
+            <option>Real estate or mortgage</option>
+            <option>Health, wellness, or fitness</option>
+            <option>Legal</option>
+            <option>Design, photo, or video</option>
+            <option>Other</option>
+          </select></div>
+        <div id="other-wrap" style="display:none"><label class="l" for="f-other">Tell me what you do</label><input type="text" id="f-other" name="business_type_other" maxlength="120"></div>
+        <div><label class="l" for="f-rev">Monthly revenue</label>
+          <select id="f-rev" name="monthly_revenue" required>
+            <option value="">Pick one</option>
+            <option>$0 to $10k/mo</option><option>$10k to $15k/mo</option><option>$15k to $30k/mo</option><option>$30k to $50k/mo</option><option>$50k to $75k/mo</option><option>$75k to $100k/mo</option><option>$100k to $150k/mo</option><option>$150k to $250k/mo</option><option>$250k to $500k/mo</option><option>$500k+/mo</option>
+          </select></div>
+        <div><label class="l" for="f-phone">Phone <span class="opt">(optional)</span></label><input type="tel" id="f-phone" name="phone" autocomplete="tel"></div>
+        <label class="sms"><input type="checkbox" id="f-sms" name="sms_consent" value="yes"><span><b>Text me</b> (optional). I agree to get texts from Puja Patel LLC about this live session and Puja&#x27;s programs, including marketing texts sent with automated technology. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. <a href="/terms/" target="_blank" rel="noopener">Terms</a> · <a href="/privacy.html" target="_blank" rel="noopener">Privacy</a></span></label>
         <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-        <button class="btn" id="vip-go" type="submit">Join the VIP list <span class="arw">→</span></button>
-        <p id="vip-err" style="display:none;color:#A24A28;margin:0">Please add your name and a real email.</p>
+        <button class="btn" id="f-go" type="submit">Save my spot</button>
+        <p class="err" id="f-err">Please add your full name, a real email, your industry and your monthly revenue.</p>
       </form>
-      <form id="vip-form2" novalidate style="display:none;gap:16px;margin-top:18px">
-        <div class="promise-box" style="margin:0"><p class="mono" style="margin:0 0 6px;color:var(--accent)">Step 2 of 2</p><p style="margin:0"><b>Thanks, <span class="vip-n">there</span>. Now tell me a little about your business</b>, so I can get your seat ready.</p></div>
-        <div><label for="vip-phone" style="display:block;font-weight:700;margin:0 0 6px;font-size:15px">Phone</label><input type="tel" name="phone" id="vip-phone" autocomplete="tel" required style="padding:14px;border:1px solid #DED3C4;border-radius:10px;font-size:16px;width:100%;box-sizing:border-box;background:#fff;font-family:inherit"></div>
-        <label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;margin:2px 0 6px;opacity:.9;color:inherit"><input type="checkbox" name="sms_consent" id="vip-sms" value="yes" style="margin-top:2px;width:18px;height:18px;flex:none"><span><b>Text me</b> (optional). I agree to get texts from Puja Patel LLC about the bootcamp and Puja&#x27;s programs, including marketing texts sent with automated technology. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. <a href="/terms/" target="_blank" rel="noopener">Terms</a> · <a href="/privacy.html" target="_blank" rel="noopener">Privacy</a></span></label>
-        <div><label for="vip-biz" style="display:block;font-weight:700;margin:0 0 6px;font-size:15px">Business name</label><input type="text" name="business_name" id="vip-biz" autocomplete="organization" required style="padding:14px;border:1px solid #DED3C4;border-radius:10px;font-size:16px;width:100%;box-sizing:border-box;background:#fff;font-family:inherit"></div>
-        <div><label for="vip-site" style="display:block;font-weight:700;margin:0 0 6px;font-size:15px">Business website <span style="font-weight:400;color:#8A7C6E">(optional)</span></label><input type="url" name="website" id="vip-site" autocomplete="url" placeholder="yourbusiness.com" style="padding:14px;border:1px solid #DED3C4;border-radius:10px;font-size:16px;width:100%;box-sizing:border-box;background:#fff;font-family:inherit"></div>
-        <div><label for="vip-rev" style="display:block;font-weight:700;margin:0 0 6px;font-size:15px">Monthly revenue</label><select name="monthly_revenue" id="vip-rev" required style="padding:14px;border:1px solid #DED3C4;border-radius:10px;font-size:16px;width:100%;box-sizing:border-box;background:#fff;font-family:inherit">
-          <option value="">Pick one</option><option>Under $10k/mo</option><option>$10k to $25k/mo</option><option>$25k to $50k/mo</option><option>$50k to $100k/mo</option><option>$100k+/mo</option></select></div>
-        <div><label for="vip-hope" style="display:block;font-weight:700;margin:0 0 6px;font-size:15px">What do you hope this bootcamp will help you with?</label><textarea name="hope" id="vip-hope" rows="3" required style="padding:14px;border:1px solid #DED3C4;border-radius:10px;font-size:16px;width:100%;box-sizing:border-box;background:#fff;font-family:inherit;resize:vertical"></textarea></div>
-        <div><label for="vip-when" style="display:block;font-weight:700;margin:0 0 6px;font-size:15px">How soon would you like to do this?</label><select name="timing" id="vip-when" required style="padding:14px;border:1px solid #DED3C4;border-radius:10px;font-size:16px;width:100%;box-sizing:border-box;background:#fff;font-family:inherit">
-          <option value="">Pick one</option><option>The January group (starts Jan 11)</option><option>In the next 1 to 3 months</option><option>Later this year</option></select></div>
-        <div><label for="vip-src" style="display:block;font-weight:700;margin:0 0 6px;font-size:15px">Where did you find me?</label><select name="found_via" id="vip-src" required style="padding:14px;border:1px solid #DED3C4;border-radius:10px;font-size:16px;width:100%;box-sizing:border-box;background:#fff;font-family:inherit"><option value="">Pick one</option><option>TikTok</option><option>TikTok Live</option><option>Instagram</option><option>A Facebook or Instagram ad</option><option>YouTube</option><option>LinkedIn</option><option>Google search</option><option>A friend or colleague</option><option>Your emails</option><option>Systems Club</option><option>Other</option></select></div>
-        <label style="display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4"><input type="checkbox" name="investment_ok" id="vip-inv" required style="margin-top:3px;width:18px;height:18px;flex:none"><span>I know the bootcamp is $997, and if it's what I'm looking for, I'm in a position to make that investment.</span></label>
-        <button class="btn" id="vip-go2" type="submit">Save my answers <span class="arw">→</span></button>
-        <p id="vip-err2" style="display:none;color:#A24A28;margin:0">Please fill in every field (the website is optional) and tick the box.</p>
-      </form>
-      <div id="vip-done" style="display:none;margin-top:18px" class="promise-box"><p><b>You're on the VIP list, <span id="vip-name">there</span>.</b> Watch your email on Mon Jan 4 for your early link.</p></div>
+    </div>
+    <div class="done" id="done">
+      <h2>You're in, <span id="done-name">there</span>.</h2>
+      <p><b data-ws="when-line"></b></p>
+      <p class="fine">Watch your email. I will send the link and a reminder before we start.</p>
+      <div class="cal" id="cal"></div>
+    </div>
+    <div class="done" id="done-ind" style="display:none">
+      <h2>Thanks, <span id="ind-name">there</span>.</h2>
+      <p>This session is built for consultants. I'm running one for your industry too, and I'll let you know when the live session for your industry is set.</p>
+      <p><a class="btn" id="ind-link" href="/bootcamp/">See the bootcamp for your industry</a></p>
+      <p class="fine">Taking you there in a few seconds.</p>
+    </div>
+    <div class="done" id="done-out" style="display:none">
+      <h2>Thanks, <span id="out-name">there</span>.</h2>
+      <p>This session is built for consultants, so I have not saved you a seat for this one. I kept your details and I'll let you know when I run something for your kind of business.</p>
+      <p><a class="btn" href="/map/">Get the free Systems Map</a></p>
+    </div>
+  </div>
     </div>
   </section>
 <script>
+/* ===== ONE PLACE TO SET THE WORKSHOP DATE AND TIME (Puja, Dec 23: Tue Jan 5 2027, 2pm ET) ===== */
+var WORKSHOP = {
+  date: '2027-01-05',          /* YYYY-MM-DD */
+  dateLabel: 'Tue Jan 5',      /* shown on the page */
+  time: '14:00',               /* 24h Eastern; null = "time coming by email" */
+  timeLabel: '2pm ET',
+  tzOffset: '-05:00',          /* Eastern standard time in January */
+  durationMin: 60,             /* ASSUMED 60 min; not set by Puja */
+  title: 'How to use AI to actually grow your consulting business (free live session with Puja Patel)',
+  group: '2027-01-05-workshop'
+};
+/* ===== QUALIFICATION RULE (single place): Consultant AND revenue $10K-$100K ===== */
+var QUALIFIED_REVENUE = ['$10k to $15k/mo','$15k to $30k/mo','$30k to $50k/mo','$50k to $75k/mo','$75k to $100k/mo'];
+/* Right revenue, different industry: not an RSVP for this workshop. Send them to their industry's bootcamp page (Puja Dec 23). */
+var INDUSTRY_PAGE = { 'Agency (marketing, creative, web)':'/bootcamp/agencies/', 'Bookkeeping, accounting, or tax':'/bootcamp/bookkeepers/', 'Real estate or mortgage':'/bootcamp/mortgage/' };
+var INDUSTRY_PAGE_DEFAULT = '/bootcamp/services/';
+function isOtherIndustryFit(type, rev){ return type!=='Consulting' && QUALIFIED_REVENUE.indexOf(rev)>-1; }
+function isQualified(type, rev){ return type==='Consulting' && QUALIFIED_REVENUE.indexOf(rev)>-1; }
+
 (function(){
-  /* Puja Dec 18: step 2 no longer says "You're on the VIP list"; it shows only after step 2 is saved (vip-done). Fields and rules unchanged.
-     Step 1 still saves them to Customer.io right away. */
-  /* Puja Dec 16 (Cash Spike L24): 2 steps. Step 1 = name + email = on the VIP list (Customer.io bootcamp_vip). Step 2 = her
-     questions (all required but website; no skip, Puja Dec 16); Meta BootcampVIP + Lead fire only when step 2 says $10K-$100K. */
-  var f=document.getElementById('vip-form'), f2=document.getElementById('vip-form2'); if(!f||!f2) return;
-  var st={ name:'', first:'', email:'' }, Q=new URLSearchParams(location.search);
-  /* Puja Dec 16: fill in what they already gave the map (same browser only, localStorage; nothing in a URL). Consent boxes are never pre-ticked. */
-  (function(){
-    try{
-      var L=JSON.parse(localStorage.getItem('pp_lead')||'{}')||{}, em=localStorage.getItem('pp_email')||'', band=localStorage.getItem('pp_band')||'';
-      var put=function(el,val){ if(el && val && !el.value) el.value=val; };
-      put(f.name, L.name); put(f.email, em); put(f2.phone, L.phone);
-      if(band && f2.monthly_revenue && !f2.monthly_revenue.value){
-        var n=parseInt((band.match(/\$(\d+)k/)||[])[1]||'',10), pick='';
-        if(/^Under/i.test(band)) pick='Under $10k/mo';
-        else if(!isNaN(n)) pick = n<25 ? '$10k to $25k/mo' : n<50 ? '$25k to $50k/mo' : n<75 ? '$50k to $100k/mo' : '$100k+/mo';
-        if(pick) f2.monthly_revenue.value=pick;
-      }
-    }catch(x){}
-  })();
-  function fsend(fields, subject){ try{ var fd=new FormData(); for(var k in fields) fd.append(k, fields[k]); fd.append('_subject',subject); fd.append('_captcha','false');
-    fetch('https://formsubmit.co/ajax/info@puja-patel.com',{ method:'POST', headers:{ 'Accept':'application/json' }, body:fd }).catch(function(){}); }catch(x){} }
-  function done(){ var n=document.getElementById('vip-name'); if(n) n.textContent=st.first||'there'; f.style.display='none'; f2.style.display='none'; document.getElementById('vip-done').style.display='block'; }
-  f.addEventListener('submit',function(e){
+  var whenLine = WORKSHOP.dateLabel + (WORKSHOP.timeLabel ? ' at ' + WORKSHOP.timeLabel + ', live online.' : ', live online. Time coming by email.');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ws="when-line"]'), function(n){ n.textContent = whenLine; });
+
+  var f=document.getElementById('ws-form'), Q=new URLSearchParams(location.search);
+  var type=f.business_type, other=document.getElementById('other-wrap');
+  type.addEventListener('change', function(){ other.style.display = type.value==='Other' ? 'block' : 'none'; });
+  /* Prefill from a past sign-up in this browser only (same pattern as the bootcamp page). Consent is never pre-ticked. */
+  try{ var em=localStorage.getItem('pp_email')||'', L=JSON.parse(localStorage.getItem('pp_lead')||'{}')||{};
+    if(em && !f.email.value) f.email.value=em; if(L.name && !f.full_name.value) f.full_name.value=String(L.name); }catch(x){}
+
+  function icsLink(){
+    if(!WORKSHOP.time) return null;
+    var s=new Date(WORKSHOP.date+'T'+WORKSHOP.time+':00'+WORKSHOP.tzOffset), e=new Date(s.getTime()+WORKSHOP.durationMin*60000);
+    var z=function(x){ return x.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''); };
+    var ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:'+WORKSHOP.group+'@puja-patel.com\r\nDTSTART:'+z(s)+'\r\nDTEND:'+z(e)+'\r\nSUMMARY:'+WORKSHOP.title+'\r\nDESCRIPTION:The link comes by email.\r\nEND:VEVENT\r\nEND:VCALENDAR';
+    return 'data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
+  }
+  function showDone(first){
+    document.getElementById('done-name').textContent=first||'there';
+    document.getElementById('form-wrap').style.display='none';
+    document.getElementById('done').style.display='block';
+    var cal=document.getElementById('cal'), href=icsLink();
+    cal.innerHTML = href ? '<a href="'+href+'" download="live-session.ics">Add it to your calendar</a>' : 'Add-to-calendar comes with your confirmation email.';
+    try{ document.getElementById('rsvp').scrollIntoView({block:'start'}); }catch(x){}
+  }
+
+  f.addEventListener('submit', function(e){
     e.preventDefault();
     var v=function(n){ return (f[n] && f[n].value || '').trim(); };
-    var name=v('name'), email=v('email').toLowerCase();
-    if(!(name && email.indexOf('@')>0 && email.indexOf('.')>0)){ document.getElementById('vip-err').style.display='block'; return; }
-    document.getElementById('vip-err').style.display='none'; document.getElementById('vip-go').disabled=true;
-    st={ name:name, first:name.split(/\s+/)[0]||'', email:email };
-    try{ localStorage.setItem('pp_email', email); var L0=JSON.parse(localStorage.getItem('pp_lead')||'{}')||{}; if(!L0.name){ L0.name=name; localStorage.setItem('pp_lead', JSON.stringify(L0)); } }catch(x){}
-    if(!f._honey.value){
-      var now=Math.floor(Date.now()/1000);
-      try{ if(window._cio){ _cio.identify({ id:email, email:email, first_name:st.first, name:name, bootcamp_vip:true, bootcamp_vip_at:now, bootcamp_vip_group:'2027-01-11-consultants', bootcamp_industry:'consultants' });
-        _cio.track('bootcamp_vip',{ group:'2027-01-11-consultants', step:1, page:location.pathname, utm_source:Q.get('utm_source')||'', utm_campaign:Q.get('utm_campaign')||'' }); } }catch(x){}
-      fsend({ name:name, email:email, step:'1 of 2 (name + email)', page:location.pathname }, 'Bootcamp VIP list: '+name+' (step 1)');
-    }
-    Array.prototype.forEach.call(document.querySelectorAll('.vip-n'),function(x){ x.textContent=st.first||'there'; });
-    f.style.display='none'; f2.style.display='grid'; try{ f2.scrollIntoView({block:'start'}); }catch(x){}
-  });
-  f2.addEventListener('submit',function(e){
-    e.preventDefault();
-    var v=function(n){ return (f2[n] && f2[n].value || '').trim(); };
-    var phone=v('phone'), biz=v('business_name'), site=v('website'), rev=v('monthly_revenue'), hope=v('hope'), timing=v('timing'), src=v('found_via'),
-        inv=!!f2.investment_ok.checked, sms=!!f2.sms_consent.checked, digits=phone.replace(/\D/g,'');
-    var ok=digits.length>=10 && biz && rev && hope && timing && src && inv;
-    if(!ok){ document.getElementById('vip-err2').style.display='block'; return; }
-    document.getElementById('vip-err2').style.display='none'; document.getElementById('vip-go2').disabled=true;
-    var email=st.email, now=Math.floor(Date.now()/1000);
-    var qualified=(rev==='$10k to $25k/mo'||rev==='$25k to $50k/mo'||rev==='$50k to $100k/mo');
-    if(!f._honey.value && email){
-      try{ if(window._cio){ _cio.identify({ id:email, phone:phone, business_name:biz, website:site, bootcamp_vip_revenue:rev, bootcamp_vip_hope:hope.slice(0,500),
-        bootcamp_vip_timing:timing, found_via:src, bootcamp_vip_investment_ok:inv, bootcamp_vip_qualified:qualified, mobile_phone:phone, bootcamp_vip_details_at:now });
-        if(sms) _cio.identify({ id:email, sms_consent:true, sms_consent_at:now, sms_consent_source:'bootcamp_vip', sms_consent_version:'sms-v1-bootcamp-2026-12-16' });
-        _cio.track('bootcamp_vip_details',{ group:'2027-01-11-consultants', revenue:rev, timing:timing, qualified:qualified, page:location.pathname, utm_source:Q.get('utm_source')||'', utm_campaign:Q.get('utm_campaign')||'' }); } }catch(x){}
-      try{ if(window.fbq && qualified){ fbq('init','1358901016182853',{ em:email, fn:st.first.toLowerCase(), ph:digits }); fbq('trackCustom','BootcampVIP'); fbq('track','Lead',{ content_name:'bootcamp_vip_consultants' }); } }catch(x){}
-      fsend({ name:st.name, email:email, phone:phone, business:biz, website:site||'-', revenue:rev, hopes:hope, timing:timing, found_via:src, text_ok:sms?'yes':'no', investment_ok:inv?'yes':'no', page:location.pathname },
-        'Bootcamp VIP list: '+st.name+' ('+rev+', '+timing+')');
-    }
-    done();
+    var full=v('full_name').replace(/\s+/g,' '), first=full.split(' ')[0], last=full.split(' ').slice(1).join(' '), email=v('email').toLowerCase(), btype=v('business_type'), rev=v('monthly_revenue'),
+        btOther=v('business_type_other'), phone=v('phone'), sms=!!f.sms_consent.checked, digits=phone.replace(/\D/g,'');
+    if(!(first && email.indexOf('@')>0 && email.indexOf('.')>0 && btype && rev)){ document.getElementById('f-err').style.display='block'; return; }
+    document.getElementById('f-err').style.display='none'; document.getElementById('f-go').disabled=true;
+    try{ localStorage.setItem('pp_email', email); }catch(x){}
+    if(f._honey.value){ showDone(first); return; }   /* bots: look done, send nothing */
+
+    var qualified=isQualified(btype, rev), now=Math.floor(Date.now()/1000);
+    var otherFit=isOtherIndustryFit(btype, rev), indUrl=INDUSTRY_PAGE[btype]||INDUSTRY_PAGE_DEFAULT;
+    var notIn=(btype!=='Consulting' && !otherFit);   /* not a consultant, outside the range: keep the data, no seat (Puja Dec 23) */
+    /* Dedup id: same person + same workshop = same id, for the pixel now and a server copy later. */
+    var evId='ws-'+WORKSHOP.group+'-'+email;
+
+    /* Customer.io (same _cio.identify/track pattern as /bootcamp/consultants/) */
+    try{ if(window._cio){
+      var attrs={ id:email, email:email, name:full, first_name:first,
+        business_type:btype, industry:(btype==='Other' && btOther ? btOther.slice(0,80) : btype), monthly_revenue:rev, workshop_qualified:qualified };
+      if(last) attrs.last_name=last;
+      if(otherFit){ attrs.industry_workshop_waitlist=true; attrs.industry_workshop_waitlist_at=now; }
+      else if(notIn){ attrs.workshop_not_admitted=true; attrs.workshop_not_admitted_at=now; }
+      else { attrs.workshop_rsvp=true; attrs.workshop_rsvp_at=now; attrs.workshop_date=WORKSHOP.date; attrs.workshop_group=WORKSHOP.group; }
+      if(btype==='Other' && btOther) attrs.business_type_other=btOther.slice(0,120);
+      if(phone){ attrs.phone=phone; attrs.mobile_phone=phone; }
+      _cio.identify(attrs);
+      if(sms) _cio.identify({ id:email, sms_consent:true, sms_consent_at:now, sms_consent_source:'workshop_rsvp', sms_consent_version:'sms-v1-workshop-2026-12-23' });
+      _cio.track(otherFit ? 'industry_workshop_waitlist' : notIn ? 'workshop_not_admitted' : 'workshop_rsvp',{ group:WORKSHOP.group, workshop_date:WORKSHOP.date, business_type:btype, revenue:rev, qualified:qualified, page:location.pathname, utm_source:Q.get('utm_source')||'', utm_campaign:Q.get('utm_campaign')||'' });
+    } }catch(x){}
+
+    /* Meta. THE RULE: standard Lead + QualifiedConsultantLead ONLY if Consultant AND $10K-$100K. Everyone else: WorkshopSignupUnqualified only. */
+    try{ if(window.fbq){
+      fbq('init','1358901016182853',{ em:email, fn:first.toLowerCase(), ln:(last?last.toLowerCase():undefined), ph:digits||undefined });
+      if(qualified){
+        fbq('track','Lead',{ content_name:'workshop_rsvp_qualified', business_type:btype, revenue:rev },{ eventID:evId+'-lead' });
+        fbq('trackCustom','QualifiedConsultantLead',{ content_name:'workshop_rsvp', business_type:btype, revenue:rev },{ eventID:evId+'-qcl' });
+      } else {
+        fbq('trackCustom', otherFit ? 'WorkshopOtherIndustryFit' : 'WorkshopSignupUnqualified',{ content_name:'workshop_rsvp', business_type:btype, revenue:rev },{ eventID:evId+'-unq' });
+      }
+    } }catch(x){}
+    try{ if(window.gtag) gtag('event','workshop_rsvp',{ qualified:qualified }); }catch(x){}
+    if(otherFit){
+      document.getElementById('ind-name').textContent=first||'there';
+      document.getElementById('ind-link').href=indUrl;
+      document.getElementById('form-wrap').style.display='none';
+      document.getElementById('done-ind').style.display='block';
+      setTimeout(function(){ location.href=indUrl; }, 6000);
+    } else if(notIn){
+      document.getElementById('out-name').textContent=first||'there';
+      document.getElementById('form-wrap').style.display='none';
+      document.getElementById('done-out').style.display='block';
+    } else { showDone(first); }
   });
 })();
 </script>
@@ -1060,10 +1147,9 @@ s.parentNode.insertBefore(t,s)})();
           <p class="get-lede">In 10 days, I help you build an AI operating system on your own business, so your AI drafts your proposals, client updates and replies to your team.</p>
           <div class="seat-box" id="c-seat"><p class="when">Mon Jan 11 to Fri Jan 22</p><p class="meta">10 live sessions at 2pm ET · 10 seats · Doors open Tue Jan 5 · Registration closes Fri Jan 8</p></div>
           <div class="tier-tag" style="margin-top:4px">What you get</div>
-          <ul class="get-ul"><li><span class="ck">✓</span><span><b>You&#x27;ll have your entire business mapped out</b>: your offers, clients, prices, frameworks and how you decide.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll know exactly where your hours go</b>, with your top 5 time drains named.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll have all your data in one place</b>: email, calendar, client files and CRM, connected.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll start every day with a briefing</b>: today&#x27;s calls, client deadlines and follow-ups due, on one screen.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll have your bottlenecks removed</b>, starting with the one that costs you the most hours.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll have client emails drafted in your voice</b>, so your inbox stops running your day.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll have every call&#x27;s action items done automatically</b>, and a recap email sent minutes after you hang up.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll get a constant feed of marketing ideas from your sales calls, workshops and client wins</b>, without naming your clients.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll have a week of content from one client win</b>: posts and a newsletter, in your voice.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll have proposals drafted from your sales calls</b>, then turned into contracts.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll never forget a follow-up again</b>, with your pipeline tracked for you.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll have your method out of your head</b>: your frameworks and templates written down, so your AI works the way you do.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll have a team of agents working on your behalf 24/7</b>: one gathers the files, one drafts, one checks the work against your method.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll know how to manage that team</b>, and create feedback loops that make it better every week.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll onboard every client the same way</b>, with a checklist, not from memory.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll send client updates on time, every week</b>, without writing them from scratch.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll have client questions answered from your own rules</b>, so you&#x27;re not the only one who knows the answer.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll have an understanding of your own finances</b>: invoices, collections, and which clients actually make you money.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll know your real rate on every client</b>: your hours next to your fees.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll have the ability to create your own tools</b>, such as a client portal, or one that turns a client spreadsheet into findings you can present.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll have your team on the same rules and handoffs</b>, so work keeps moving when you step away.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll have a small group of business owners in the exact same boat</b>, up to 10, learning from each other.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll have me live every weekday for 10 days</b>, 1 hour a day at 2pm ET, plus answers in our private group between sessions. (Recorded, in case you miss one.)</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll never start from a blank page</b>: ready-made prompts and templates for every day.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll own all of it</b>: it lives in your own files and your own Claude account.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll keep building after Day 10 through my membership program</b>: 6 months free if you register on VIP early access day. (<a href="#vip">Join the VIP list</a> to get that.)</span></li></ul>
-          <div class="vip-bonus"><p class="vb-tag">VIP day bonus · Mon Jan 4 only</p><p><b>Buy on VIP day and get 6 months of my membership free</b> ($582 value: $97 a month × 6). After that, stay for $97 a month if you want.</p><p class="vb-fine">Only for the VIP list, only on Mon Jan 4. From Tue Jan 5 the bootcamp is $997 without it.</p></div>
+          <ul class="get-ul"><li><span class="ck">✓</span><span><b>You&#x27;ll have your entire business mapped out</b>: your offers, clients, prices, frameworks and how you decide.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll know exactly where your hours go</b>, with your top 5 time drains named.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll have all your data in one place</b>: email, calendar, client files and CRM, connected.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll start every day with a briefing</b>: today&#x27;s calls, client deadlines and follow-ups due, on one screen.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll have your bottlenecks removed</b>, starting with the one that costs you the most hours.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll have client emails drafted in your voice</b>, so your inbox stops running your day.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll have every call&#x27;s action items done automatically</b>, and a recap email sent minutes after you hang up.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll get a constant feed of marketing ideas from your sales calls, workshops and client wins</b>, without naming your clients.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll have a week of content from one client win</b>: posts and a newsletter, in your voice.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll have proposals drafted from your sales calls</b>, then turned into contracts.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll never forget a follow-up again</b>, with your pipeline tracked for you.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll have your method out of your head</b>: your frameworks and templates written down, so your AI works the way you do.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll have a team of agents working on your behalf 24/7</b>: one gathers the files, one drafts, one checks the work against your method.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll know how to manage that team</b>, and create feedback loops that make it better every week.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll onboard every client the same way</b>, with a checklist, not from memory.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll send client updates on time, every week</b>, without writing them from scratch.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll have client questions answered from your own rules</b>, so you&#x27;re not the only one who knows the answer.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll have an understanding of your own finances</b>: invoices, collections, and which clients actually make you money.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll know your real rate on every client</b>: your hours next to your fees.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll have the ability to create your own tools</b>, such as a client portal, or one that turns a client spreadsheet into findings you can present.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll have your team on the same rules and handoffs</b>, so work keeps moving when you step away.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll have a small group of business owners in the exact same boat</b>, up to 10, learning from each other.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll have me live every weekday for 10 days</b>, 1 hour a day at 2pm ET, plus answers in our private group between sessions. (Recorded, in case you miss one.)</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll never start from a blank page</b>: ready-made prompts and templates for every day.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll own all of it</b>: it lives in your own files and your own Claude account.</span></li><li><span class="ck">✓</span><span><b>You&#x27;ll keep building after Day 10 through my membership program</b>.</span></li></ul>
           <div class="tier-cta">
-            <a class="btn" href="#vip" data-track="bootcamp-c-price-vip">Join the VIP list <span class="arw">→</span></a>
+            <a class="btn" href="#vip" data-track="bootcamp-c-price-vip">Save my free spot <span class="arw">→</span></a>
           </div>
           <p class="plan-note">Or pay monthly: 2 payments of $547, 3 of $397, or 4 of $327. You pay the first one when you join, then one a month. You pick your plan at checkout. <b>Monthly plans for the January group end Wed Jan 6 at 11:59 PM ET. Thu Jan 7 and Fri Jan 8, it&#x27;s pay in full only.</b></p>
           <div class="need">
@@ -1092,7 +1178,7 @@ s.parentNode.insertBefore(t,s)})();
       <h2>1 hour a day for 10 days.</h2>
       <p class="body">Get your business out of your head, and your AI doing the work.</p>
       <div class="final-cta">
-        <a class="btn" href="#vip" data-track="bootcamp-c-final-vip">Join the VIP list <span class="arw">→</span></a>
+        <a class="btn" href="#vip" data-track="bootcamp-c-final-vip">Save my free spot <span class="arw">→</span></a>
         <div class="kw">Mon Jan 11 to Fri Jan 22. 10 seats. Doors open Tue Jan 5. Registration closes Fri Jan 8.</div>
       </div>
     </div>
