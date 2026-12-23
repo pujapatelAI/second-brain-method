@@ -83,7 +83,7 @@ s.parentNode.insertBefore(t,s)})();
       <h2>Save your spot</h2>
       <p class="when" data-ws="when-line"></p>
       <form id="ws-form" novalidate>
-        <div><label class="l" for="f-name">First name</label><input type="text" id="f-name" name="first_name" autocomplete="given-name" required></div>
+        <div><label class="l" for="f-name">Full name</label><input type="text" id="f-name" name="full_name" autocomplete="name" required></div>
         <div><label class="l" for="f-email">Email</label><input type="email" id="f-email" name="email" autocomplete="email" required></div>
         <div><label class="l" for="f-type">Industry</label>
           <select id="f-type" name="business_type" required>
@@ -108,7 +108,7 @@ s.parentNode.insertBefore(t,s)})();
         <label class="sms"><input type="checkbox" id="f-sms" name="sms_consent" value="yes"><span><b>Text me</b> (optional). I agree to get texts from Puja Patel LLC about this live session and Puja&#x27;s programs, including marketing texts sent with automated technology. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. <a href="/terms/" target="_blank" rel="noopener">Terms</a> · <a href="/privacy.html" target="_blank" rel="noopener">Privacy</a></span></label>
         <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
         <button class="btn" id="f-go" type="submit">Save my spot</button>
-        <p class="err" id="f-err">Please add your first name, a real email, your business type and your monthly revenue.</p>
+        <p class="err" id="f-err">Please add your full name, a real email, your industry and your monthly revenue.</p>
       </form>
     </div>
     <div class="done" id="done">
@@ -162,7 +162,7 @@ function isQualified(type, rev){ return type==='Consulting' && QUALIFIED_REVENUE
   type.addEventListener('change', function(){ other.style.display = type.value==='Other' ? 'block' : 'none'; });
   /* Prefill from a past sign-up in this browser only (same pattern as the bootcamp page). Consent is never pre-ticked. */
   try{ var em=localStorage.getItem('pp_email')||'', L=JSON.parse(localStorage.getItem('pp_lead')||'{}')||{};
-    if(em && !f.email.value) f.email.value=em; if(L.name && !f.first_name.value) f.first_name.value=String(L.name).split(/\s+/)[0]; }catch(x){}
+    if(em && !f.email.value) f.email.value=em; if(L.name && !f.full_name.value) f.full_name.value=String(L.name); }catch(x){}
 
   function icsLink(){
     if(!WORKSHOP.time) return null;
@@ -183,7 +183,7 @@ function isQualified(type, rev){ return type==='Consulting' && QUALIFIED_REVENUE
   f.addEventListener('submit', function(e){
     e.preventDefault();
     var v=function(n){ return (f[n] && f[n].value || '').trim(); };
-    var first=v('first_name'), email=v('email').toLowerCase(), btype=v('business_type'), rev=v('monthly_revenue'),
+    var full=v('full_name').replace(/\s+/g,' '), first=full.split(' ')[0], last=full.split(' ').slice(1).join(' '), email=v('email').toLowerCase(), btype=v('business_type'), rev=v('monthly_revenue'),
         btOther=v('business_type_other'), phone=v('phone'), sms=!!f.sms_consent.checked, digits=phone.replace(/\D/g,'');
     if(!(first && email.indexOf('@')>0 && email.indexOf('.')>0 && btype && rev)){ document.getElementById('f-err').style.display='block'; return; }
     document.getElementById('f-err').style.display='none'; document.getElementById('f-go').disabled=true;
@@ -198,8 +198,9 @@ function isQualified(type, rev){ return type==='Consulting' && QUALIFIED_REVENUE
 
     /* Customer.io (same _cio.identify/track pattern as /bootcamp/consultants/) */
     try{ if(window._cio){
-      var attrs={ id:email, email:email, first_name:first,
+      var attrs={ id:email, email:email, name:full, first_name:first,
         business_type:btype, industry:(btype==='Other' && btOther ? btOther.slice(0,80) : btype), monthly_revenue:rev, workshop_qualified:qualified };
+      if(last) attrs.last_name=last;
       if(otherFit){ attrs.industry_workshop_waitlist=true; attrs.industry_workshop_waitlist_at=now; }
       else if(notIn){ attrs.workshop_not_admitted=true; attrs.workshop_not_admitted_at=now; }
       else { attrs.workshop_rsvp=true; attrs.workshop_rsvp_at=now; attrs.workshop_date=WORKSHOP.date; attrs.workshop_group=WORKSHOP.group; }
@@ -212,7 +213,7 @@ function isQualified(type, rev){ return type==='Consulting' && QUALIFIED_REVENUE
 
     /* Meta. THE RULE: standard Lead + QualifiedConsultantLead ONLY if Consultant AND $10K-$100K. Everyone else: WorkshopSignupUnqualified only. */
     try{ if(window.fbq){
-      fbq('init','1358901016182853',{ em:email, fn:first.toLowerCase(), ph:digits||undefined });
+      fbq('init','1358901016182853',{ em:email, fn:first.toLowerCase(), ln:(last?last.toLowerCase():undefined), ph:digits||undefined });
       if(qualified){
         fbq('track','Lead',{ content_name:'workshop_rsvp_qualified', business_type:btype, revenue:rev },{ eventID:evId+'-lead' });
         fbq('trackCustom','QualifiedConsultantLead',{ content_name:'workshop_rsvp', business_type:btype, revenue:rev },{ eventID:evId+'-qcl' });
