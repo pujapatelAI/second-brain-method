@@ -152,6 +152,8 @@ var INDUSTRY_PAGE = { 'Agency (marketing, creative, web)':'/bootcamp/agencies/',
 var INDUSTRY_PAGE_DEFAULT = '/bootcamp/services/';
 function isOtherIndustryFit(type, rev){ return type!=='Consulting' && QUALIFIED_REVENUE.indexOf(rev)>-1; }
 function isQualified(type, rev){ return type==='Consulting' && QUALIFIED_REVENUE.indexOf(rev)>-1; }
+/* META RULE (Puja Dec 23, later): every consultant gets a seat; Meta is told only about consultants at $10K+ (no top limit). */
+function isMetaQualified(type, rev){ return type==='Consulting' && !!rev && rev!=='$0 to $10k/mo'; }
 
 (function(){
   var whenLine = WORKSHOP.dateLabel + (WORKSHOP.timeLabel ? ' at ' + WORKSHOP.timeLabel + ', live online.' : ', live online. Time coming by email.');
@@ -211,10 +213,10 @@ function isQualified(type, rev){ return type==='Consulting' && QUALIFIED_REVENUE
       _cio.track(otherFit ? 'industry_workshop_waitlist' : notIn ? 'workshop_not_admitted' : 'workshop_rsvp',{ group:WORKSHOP.group, workshop_date:WORKSHOP.date, business_type:btype, revenue:rev, qualified:qualified, page:location.pathname, utm_source:Q.get('utm_source')||'', utm_campaign:Q.get('utm_campaign')||'' });
     } }catch(x){}
 
-    /* Meta. THE RULE: standard Lead + QualifiedConsultantLead ONLY if Consultant AND $10K-$100K. Everyone else: WorkshopSignupUnqualified only. */
+    /* Meta. THE RULE: standard Lead + QualifiedConsultantLead ONLY if Consultant AND $10K or more. Everyone else: WorkshopSignupUnqualified only. */
     try{ if(window.fbq){
       fbq('init','1358901016182853',{ em:email, fn:first.toLowerCase(), ln:(last?last.toLowerCase():undefined), ph:digits||undefined });
-      if(qualified){
+      if(isMetaQualified(btype, rev)){
         fbq('track','Lead',{ content_name:'workshop_rsvp_qualified', business_type:btype, revenue:rev },{ eventID:evId+'-lead' });
         fbq('trackCustom','QualifiedConsultantLead',{ content_name:'workshop_rsvp', business_type:btype, revenue:rev },{ eventID:evId+'-qcl' });
       } else {
