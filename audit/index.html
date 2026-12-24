@@ -160,7 +160,7 @@ s.parentNode.insertBefore(t,s)})();
 
   <div class="intro">
     <div class="eyebrow" data-v="w" hidden>AIOS Transformation · 5 spots for Q1</div><div class="eyebrow" data-v="p" hidden>The 14-Day Owner Absence Test</div>
-    <h1>Your 2027 plan is built on hours your best people do not have.</h1>
+    <h1>Your Q1 goals are built on hours your best people do not have.</h1>
     <p class="lead">Every goal in it lands on the same two or three people. <b>They're already full.</b></p>
     <p class="src" style="margin-top:10px">For owners of service firms with a team of 6 or more.</p>
     <p class="cta" data-v="p" hidden><a class="btn" href="#test">Take the 3-minute test &rarr;</a></p>
@@ -275,7 +275,7 @@ s.parentNode.insertBefore(t,s)})();
   <h2>Why a waitlist</h2>
   <div class="two">
     <div class="card"><h3>I have 5 spots for Q1.</h3><p>I talk to your team myself and I write the plan myself. Five is what I can do well.</p></div>
-    <div class="card"><h3>The waitlist picks first.</h3><p data-phase="before" hidden>On <b>Mon Jan 4 at 9 AM ET</b>, people on this list get my calendar before anyone else. The first two start Tue Jan 19 and Mon Jan 25, so your plan is in your hands in February, while 2027 is still new.</p><p data-phase="open" hidden>My calendar is open through <b>Thu Jan 7</b>. The first two start Tue Jan 19 and Mon Jan 25, so your plan is in your hands in February, while 2027 is still new. The first step is the test below.</p><p data-phase="after" hidden>The first two are closed. The next two open in February, and people on this list get my calendar before anyone else.</p></div>
+    <div class="card"><h3>The waitlist picks first.</h3><p data-phase="before" hidden>On <b>Mon Jan 4 at 9 AM ET</b>, people on this list get my calendar before anyone else. The first audits start the week of Jan 19, so the work is underway while Q1 is still new.</p><p data-phase="open" hidden>My calendar is open through <b>Thu Jan 7</b>. The first audits start the week of Jan 19, so the work is underway while Q1 is still new. The first step is the test below.</p><p data-phase="after" hidden>The first two are closed. The next two open in February, and people on this list get my calendar before anyone else.</p></div>
   </div>
   </div>
 
@@ -285,7 +285,7 @@ s.parentNode.insertBefore(t,s)})();
 
   <div class="result" id="pick" hidden>
     <div class="eyebrow">Pick a time</div>
-    <p>It's a 30-minute call. The first two start Tue Jan 19 and Mon Jan 25.</p>
+    <p>It's a 30-minute call. The first audits start the week of Jan 19.</p>
     <div class="cal" id="cal0"></div>
     <p class="fine"><a id="cal0-link" href="#" target="_blank" rel="noopener">Open the calendar in a new tab &rarr;</a></p>
     <p class="booked" id="booked0" hidden><b>You're booked.</b> Check your email for the time and one short thing to do before we talk.</p>
@@ -405,7 +405,7 @@ var AUDIT=(function(){
   function score(ans){ var t=0; STEPS.forEach(function(s){ if(s.t==='test' && ans[s.k]) t+=ans[s.k].v; }); return t; }
   function band(t){
     if(t>=13) return {key:'runs', title:'It runs fine without you.', read:'Rare, and good. Your plan has somewhere to land. The next question is how much more it can hold.'};
-    if(t>=9) return {key:'calls', title:'It gets through, with a few calls to you.', read:'The business works. It still leans on two or three people for answers. Their hours are what your 2027 plan is counting on.'};
+    if(t>=9) return {key:'calls', title:'It gets through, with a few calls to you.', read:'The business works. It still leans on two or three people for answers. Their hours are what your Q1 goals are counting on.'};
     if(t>=5) return {key:'waits', title:'Things slow down and wait for you.', read:'Work stacks up behind you and your best people. Every new goal joins the same line.'};
     return {key:'day3', title:'It wouldn\'t make it to day three.', read:'Right now you are the system. Anything you add in 2027 gets added to you.'};
   }
