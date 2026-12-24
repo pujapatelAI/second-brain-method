@@ -1798,7 +1798,10 @@ s.parentNode.insertBefore(t,s)})();
        ahead of every other screen. The map stays unlocked on this browser and its email has the link. */
     if(live){
       var lb=f.querySelector('button[type="submit"]'); if(lb){ lb.disabled=true; lb.textContent='taking you there…'; }
-      setTimeout(function(){ location.href='/bootcamp/?from=map-live'; }, 900);
+      /* Puja, Dec 23 2026: a TikTok Live tick from a qualified consultant (Consulting, $10k-$100k a month on this form's
+         bands) goes straight to the free live session sign-up. Everyone else with the tick still goes to /bootcamp/. */
+      var liveQual=(ind==='Consulting' && ['$15k to $30k/mo','$30k to $50k/mo','$50k to $75k/mo'].indexOf(rev)>-1);
+      setTimeout(function(){ location.href = liveQual ? '/workshop/?utm_source=map&utm_medium=site&utm_campaign=session_jan5&utm_content=map_live' : '/bootcamp/?from=map-live'; }, 900);
       return;
     }
     /* Yes to $250: straight to the membership page. The map stays unlocked on this browser and its email has the link.
