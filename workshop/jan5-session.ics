@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Puja Patel//Jan 5 session//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:jan5-session-2027@puja-patel.com
+DTSTAMP:20261225T230000Z
+DTSTART:20270105T190000Z
+DTEND:20270105T200000Z
+SUMMARY:Puja Patel live: How to use AI to actually grow your consulting business
+DESCRIPTION:Free live session. Tuesday\, January 5 at 2pm ET. Puja emails the link to join that morning.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Today at 2pm ET: Puja Patel live session. The link is in your email.
+TRIGGER:-PT5H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Starts in 5 minutes: Puja Patel live session. The link is in your email.
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
