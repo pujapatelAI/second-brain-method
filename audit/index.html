@@ -275,7 +275,7 @@ s.parentNode.insertBefore(t,s)})();
   <h2>Why a waitlist</h2>
   <div class="two">
     <div class="card"><h3>I have 5 spots for Q1.</h3><p>I talk to your team myself and I write the plan myself. Five is what I can do well.</p></div>
-    <div class="card"><h3>The waitlist picks first.</h3><p data-phase="before" hidden>On <b>Mon Jan 4 at 9 AM ET</b>, people on this list get my calendar before anyone else. The first audits start the week of Jan 19, so the work is underway while Q1 is still new.</p><p data-phase="open" hidden>My calendar is open through <b>Thu Jan 7</b>. The first audits start the week of Jan 19, so the work is underway while Q1 is still new. The first step is the test below.</p><p data-phase="after" hidden>The first two are closed. The next two open in February, and people on this list get my calendar before anyone else.</p></div>
+    <div class="card"><h3>The waitlist picks first.</h3><p data-phase="before" hidden>People on this list hear first. I'll email you the day the next step opens. The first audits start the week of Jan 19, so the work is underway while Q1 is still new.</p><p data-phase="open" hidden>My calendar is open through <b>Thu Jan 7</b>. The first audits start the week of Jan 19, so the work is underway while Q1 is still new. The first step is the test below.</p><p data-phase="after" hidden>The first two are closed. The next two open in February, and people on this list get my calendar before anyone else.</p></div>
   </div>
   </div>
 
@@ -378,8 +378,8 @@ var AUDIT=(function(){
     DEFAULT_VERSION:'p',                      /* 'p' = the problem step (test + score). 'w' only once the launch version is ready. */
     LAUNCH_READY:false,                       /* Dec 19: the launch version's words are being redone (private session, 5 spots for Q1).
                                                  While false, every visit gets the problem step: no offer, no price, no calendar, no waitlist write. */
-    OPEN_AT:'2027-01-04T09:00:00-05:00',      /* Mon Jan 4, 9 AM ET: the calendar opens (Puja Dec 19: before the bootcamp group starts Jan 11) */
-    CLOSE_AT:'2027-01-08T00:00:00-05:00',     /* end of Thu Jan 7 ET: the calendar closes (calls Jan 4 to 8; none Jan 12 to 19) */
+    OPEN_AT:'2099-01-01T09:00:00-05:00',   /* HUB Dec 25 2026 (Puja: 'fix the clashes'): no call date is confirmed, so the calendar never opens by itself. Was 2027-01-04T09:00:00-05:00. */      /* Mon Jan 4, 9 AM ET: the calendar opens (Puja Dec 19: before the bootcamp group starts Jan 11) */
+    CLOSE_AT:'2099-01-05T00:00:00-05:00',  /* was 2027-01-08T00:00:00-05:00 */     /* end of Thu Jan 7 ET: the calendar closes (calls Jan 4 to 8; none Jan 12 to 19) */
     CAL_URL:'https://calendly.com/puja-patel-info/30min'      /* BEFORE GO-LIVE: swap in a Calendly event that is open only Jan 4 to Jan 8 (Puja's tap). This one is the old always-open event. */
   };
   var INVEST=[['Yes'],['Depends on what\'s included'],['Not right now']];
@@ -455,8 +455,8 @@ var AUDIT=(function(){
   function nextFor(v, isHot, nowMs){
     if(v==='p') return {kind:'score', text:'Then I email you the next step.'};
     var ph=phase(nowMs);
-    if(ph==='before') return isHot ? {kind:'wait', text:'You\'re on the waitlist. On Mon Jan 4 at 9 AM ET you get my calendar before anyone else.'}
-                                   : {kind:'wait', text:'You\'re on the waitlist. I\'ll email you your next step the week of Jan 4.'};
+    if(ph==='before') return isHot ? {kind:'wait', text:'You\'re on the waitlist. I\'ll email you the day your next step opens.'}
+                                   : {kind:'wait', text:'You\'re on the waitlist. I\'ll email you your next step soon.'};
     if(ph==='open') return isHot ? {kind:'pick', text:'My calendar is open through Thu Jan 7. Pick a time for a 30-minute call.'}
                                  : {kind:'list', text:'You\'re on the list. I\'ll email you what I\'d start with.'};
     return {kind:'closed', text:'You\'re on the waitlist. The first two are closed. The next two open in February, and the waitlist picks first.'};
