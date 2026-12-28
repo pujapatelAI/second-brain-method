@@ -451,7 +451,7 @@ window.APPLY_CONFIG = {
       }catch(x){}
       try{
         var fd=new FormData();
-        fd.append('_subject','Consulting application: '+band+(route==='call'?' (booking)':route==='owner'?' (not the decision maker)':route==='vip'?' (sent to VIP)':' (sent to SBM)')); fd.append('_captcha','false');
+        fd.append('_subject','Consulting application: '+band+(route==='call'?' (booking)':route==='owner'?' (not the decision maker)':route==='vip'?' (sent to audit waitlist)':' (sent to home)')); fd.append('_captcha','false');
         fd.append('name',name); fd.append('email',email); fd.append('phone',tel); fd.append('website',site);
         fd.append('decision_maker',dm); fd.append('annual_revenue',band); fd.append('heard_from',heard); fd.append('route',route);
         fd.append('sms_consent', sms ? 'yes (ticked the text box, sms-v1-2026-11-20)' : 'no');
@@ -467,7 +467,7 @@ window.APPLY_CONFIG = {
       /* Under $3M: their own page. Short pause so the pixel/GA4/Customer.io calls above go out first. */
       try{ sessionStorage.setItem('apply_first', first); }catch(x){}
       document.getElementById('submit').innerHTML='One moment&hellip;';
-      setTimeout(function(){ location.href=(route==='vip' ? '/vip/?k=m6' : CFG.SBM_URL); }, 700);
+      setTimeout(function(){ location.href=(route==='vip' ? '/audit/?from=apply' : '/?from=apply'); /* Puja Dec 28 2026 ('Yes, change it'): VIP and SBM are closed to new people. $1M-$3M a year -> audit waitlist, under $1M -> home. */ }, 700);
     }
   });
   /* First-touch UTM capture (same key as the homepage). */
