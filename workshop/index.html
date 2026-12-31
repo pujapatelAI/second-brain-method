@@ -150,7 +150,9 @@ var QUALIFIED_REVENUE = ['$10k to $15k/mo','$15k to $30k/mo','$30k to $50k/mo','
 /* Right revenue, different industry: not an RSVP for this workshop. Send them to their industry's bootcamp page (Puja Dec 23). */
 var INDUSTRY_PAGE = { 'Agency (marketing, creative, web)':'/bootcamp/agencies/', 'Bookkeeping, accounting, or tax':'/bootcamp/bookkeepers/', 'Real estate or mortgage':'/bootcamp/mortgage/' };
 var INDUSTRY_PAGE_DEFAULT = '/bootcamp/services/';
-function isOtherIndustryFit(type, rev){ return type!=='Consulting' && QUALIFIED_REVENUE.indexOf(rev)>-1; }
+/* Puja Dec 31: "if they choose coaching, let them get a seat, but consider them as not qualified". */
+function hasSeat(type){ return type==='Consulting' || type==='Coaching'; }
+function isOtherIndustryFit(type, rev){ return !hasSeat(type) && QUALIFIED_REVENUE.indexOf(rev)>-1; }
 function isQualified(type, rev){ return type==='Consulting' && QUALIFIED_REVENUE.indexOf(rev)>-1; }
 /* META RULE (Puja Dec 23, later): every consultant gets a seat; Meta is told only about consultants at $10K+ (no top limit). */
 function isMetaQualified(type, rev){ return type==='Consulting' && !!rev && rev!=='$0 to $10k/mo'; }
@@ -194,7 +196,7 @@ function isMetaQualified(type, rev){ return type==='Consulting' && !!rev && rev!
 
     var qualified=isQualified(btype, rev), now=Math.floor(Date.now()/1000);
     var otherFit=isOtherIndustryFit(btype, rev), indUrl=INDUSTRY_PAGE[btype]||INDUSTRY_PAGE_DEFAULT;
-    var notIn=(btype!=='Consulting' && !otherFit);   /* not a consultant, outside the range: keep the data, no seat (Puja Dec 23) */
+    var notIn=(!hasSeat(btype) && !otherFit);   /* not a consultant, outside the range: keep the data, no seat (Puja Dec 23) */
     /* Dedup id: same person + same workshop = same id, for the pixel now and a server copy later. */
     var evId='ws-'+WORKSHOP.group+'-'+email;
 
